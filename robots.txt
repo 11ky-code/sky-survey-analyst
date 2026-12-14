@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://11ky-code.github.io/sky-survey-analyst/sitemap.xml

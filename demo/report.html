@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于服务质量、满意度与忠诚度的问卷调查分析报告</title>
+<style>
+:root {
+  --ink: #1f2933;
+  --muted: #5b6770;
+  --accent: #28557d;
+  --line: #c9d2dc;
+  --soft: #f5f8fb;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: #eef1f5;
+  color: var(--ink);
+  font-family: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", SimSun, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+.page {
+  max-width: 980px;
+  margin: 0 auto;
+  background: #ffffff;
+  padding: 56px 64px 64px;
+  box-shadow: 0 8px 30px rgba(31, 41, 51, 0.08);
+}
+h1, h2, h3, .cover-title, .cover-subtitle, .cover-kicker, .table-caption, figcaption {
+  font-family: "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", "PingFang SC", "Droid Sans Fallback", sans-serif;
+}
+.cover {
+  min-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 24px 0 56px;
+  border-bottom: 2px solid var(--accent);
+  margin-bottom: 28px;
+}
+.cover-kicker {
+  color: var(--accent);
+  letter-spacing: 0.16em;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.cover-title {
+  font-size: 2.15rem;
+  line-height: 1.35;
+  margin: 0 0 14px;
+  color: #14293d;
+  font-weight: 700;
+}
+.cover-subtitle {
+  font-size: 1.08rem;
+  color: var(--muted);
+  margin: 0 0 38px;
+  font-weight: 400;
+}
+.cover-meta {
+  display: grid;
+  gap: 6px;
+  color: #34424e;
+  font-size: 0.98rem;
+}
+.cover-meta span {
+  color: var(--muted);
+  display: inline-block;
+  min-width: 5.5em;
+}
+main > h2 {
+  font-size: 1.38rem;
+  color: #16324f;
+  margin: 2.3rem 0 0.9rem;
+  padding-bottom: 0.38rem;
+  border-bottom: 1px solid var(--line);
+  font-weight: 700;
+  break-after: avoid;
+}
+main h3 {
+  font-size: 1.08rem;
+  color: #24425c;
+  margin: 1.6rem 0 0.6rem;
+  font-weight: 600;
+  break-after: avoid;
+}
+p { margin: 0.55rem 0; }
+p.small {
+  font-size: 0.85rem;
+  color: var(--muted);
+  word-break: break-word;
+  background: var(--soft);
+  padding: 10px 12px;
+  border-radius: 4px;
+}
+.interp {
+  background: var(--soft);
+  border-left: 3px solid var(--accent);
+  padding: 10px 16px;
+  margin: 0.7rem 0 1.1rem;
+  font-size: 0.97rem;
+  line-height: 1.85;
+  break-inside: avoid;
+}
+.interp p { margin: 0.3rem 0; }
+ul {
+  margin: 0.5rem 0 0.9rem;
+  padding-left: 1.35rem;
+}
+li { margin: 0.25rem 0; }
+.table-wrap {
+  margin: 0.8rem 0 1.25rem;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  break-inside: avoid;
+}
+.table-caption {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #16324f;
+  margin-bottom: 0.35rem;
+  line-height: 1.5;
+}
+table.three-line {
+  width: 100%;
+  border-collapse: collapse;
+  border-top: 1.6px solid #1f2933;
+  border-bottom: 1.6px solid #1f2933;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  font-variant-numeric: tabular-nums;
+  background: #ffffff;
+}
+table.three-line thead th {
+  border-bottom: 1px solid #1f2933;
+  padding: 7px 9px;
+  font-weight: 600;
+  color: #1b2c3d;
+  background: #f7f9fb;
+  text-align: center;
+  white-space: nowrap;
+}
+table.three-line tbody td {
+  padding: 6px 9px;
+  text-align: center;
+  border: none;
+  word-break: break-word;
+}
+.table-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.35rem;
+  line-height: 1.55;
+}
+figure.chart {
+  margin: 1.2rem 0 1.5rem;
+  text-align: center;
+  break-inside: avoid;
+}
+figure.chart img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto 0.5rem;
+  border: 1px solid #e3e8ee;
+  border-radius: 3px;
+  background: #ffffff;
+}
+figcaption {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #16324f;
+  line-height: 1.5;
+}
+.figure-source, .chart-note {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+}
+footer.report-end {
+  margin-top: 2.8rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-align: center;
+}
+@media (max-width: 720px) {
+  body { font-size: 15px; }
+  .page { padding: 28px 18px 36px; box-shadow: none; }
+  .cover { min-height: auto; padding: 18px 0 34px; }
+  .cover-title { font-size: 1.62rem; }
+  .cover-subtitle { margin-bottom: 24px; }
+  main > h2 { font-size: 1.2rem; margin-top: 1.8rem; }
+  table.three-line { font-size: 0.8rem; }
+  table.three-line thead th, table.three-line tbody td { padding: 5px 6px; }
+}
+@media print {
+  @page { size: A4; margin: 18mm 16mm; }
+  body { background: #ffffff; font-size: 11.5pt; line-height: 1.65; }
+  .page { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+  .cover { min-height: auto; padding: 35mm 0 0; border-bottom: 2px solid #28557d; page-break-after: always; break-after: page; }
+  .cover-title { font-size: 22pt; }
+  main > h2 { font-size: 15pt; }
+  main h3 { font-size: 12pt; }
+  .table-wrap, figure.chart, .interp, tr { break-inside: avoid; page-break-inside: avoid; }
+  main > h2, main h3 { break-after: avoid; page-break-after: avoid; }
+  thead { display: table-header-group; }
+  table.three-line { font-size: 9pt; }
+  .interp, p.small, table.three-line thead th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  footer.report-end { margin-top: 16mm; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+<section class="cover">
+<div class="cover-kicker">SurveyStat 0.1.0 · 问卷数据分析报告</div>
+<h1 class="cover-title">关于服务质量、满意度与忠诚度的问卷调查分析报告</h1>
+<p class="cover-subtitle">基于仿真问卷的统计分析演示</p>
+<div class="cover-meta">
+<div><span>作者</span>SurveyStat Demo</div>
+<div><span>日期</span>2026-12-15</div>
+<div><span>数据文件</span>demo_survey.xlsx</div>
+</div>
+</section>
+<h2>摘要</h2>
+<div class="interp"><p>1. 原始样本 N = 320，清洗后有效样本 N = 307（删除重复 5 行、直线作答 8 行、无效值 0 行）。</p><p>2. 信度：服务品质 α = 0.860（信度良好），满意度 α = 0.845（信度良好），忠诚度 α = 0.844（信度良好）。</p><p>3. 效度：KMO = 0.856，Bartlett χ²(66) = 1588.97，p = 2.295e-288（显著），EFA 提取 3 个因子，累计解释方差 69.27%；Harman 第一主成分解释方差 37.39%（低于 40.00% 阈值）。</p><p>4. 差异检验：性别 → 满意度 t-test p = 0.0003（显著）；学历 → 忠诚度 anova p = 0.6434（不显著）；性别 → 学历 chi-square p = 0.5709（不显著）。</p><p>5. 相关：达到显著（p &lt; 0.05）的配对包括 服务品质–满意度 r = 0.310（p = 4.136e-08）；服务品质–忠诚度 r = 0.272（p = 1.522e-06）；满意度–忠诚度 r = 0.354（p = 1.906e-10）。</p><p>6. 模型检验：回归（忠诚度）R² = 0.164，p = 2.284e-11；中介 服务品质→满意度→忠诚度 间接效应 = 0.090，95% CI [0.049, 0.138]（不含 0）；调节交互项（服务品质×满意度）b = -0.001，p = 0.9922（不显著）。</p></div>
+<h2>1 数据与方法</h2>
+<p>本报告由 SurveyStat 0.1.0 生成；数据文件为 demo_survey.xlsx；原始样本 320 份，清洗后纳入分析 307 份。</p>
+<div class="table-wrap">
+<div class="table-caption">表1 数据质量与清洗概况</div>
+<table class="three-line">
+<thead><tr><th>指标</th><th>数值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>原始样本量</td><td>320</td><td>原始回收问卷数</td></tr>
+<tr><td>有效样本量</td><td>307</td><td>清洗后纳入分析的有效样本数</td></tr>
+<tr><td>删除重复作答</td><td>5</td><td>完全重复的作答记录</td></tr>
+<tr><td>删除直线作答</td><td>8</td><td>同一量表内作答完全相同的记录</td></tr>
+<tr><td>删除无效作答</td><td>0</td><td>无效或不满足纳入标准的记录</td></tr>
+<tr><td>缺失单元格数</td><td>12</td><td>参与分析的全部变量合计</td></tr>
+<tr><td>缺失单元格占比</td><td>0.26%</td><td>占全部数据单元格的比例</td></tr>
+</tbody></table>
+<div class="table-note">注：分变量缺失计数：年龄=4、学历=2、Q1=1、Q2=1、Q3=1、Q4=1、Q5=1、Q6=1</div>
+</div>
+<ul><li>效度：样本量 n = 301，满足 ≥ 10 × 题项数（120）的常用经验要求。</li><li>按全部原始列识别完全重复行 5 行，已删除。</li><li>删除直线作答 8 行（同一量表内全部题目作答相同且题数≥3）。</li><li>反向计分：量表“服务品质”的 Q4 按 6 - v 转换。</li><li>缺失值不做插补；各分析基于相应变量的完整病例（相关分析为成对完整）。</li><li>描述统计中的偏度与峰度为 pandas 口径（偏度 G1、峰度为超额峰度 Fisher，均做 n-1 校正）。</li><li>统计结论基于横断面问卷数据，变量间的相关与回归结果不能直接解释为因果关系。</li></ul>
+<h3>分析提示</h3>
+<ul><li>n=307，满足样本量要求（≥ 10 × 题项数）</li></ul>
+<h2>2 样本特征</h2>
+<div class="table-wrap">
+<div class="table-caption">表2 样本人口学特征（分类变量）</div>
+<table class="three-line">
+<thead><tr><th>变量</th><th>类别</th><th>频数</th><th>百分比(%)</th></tr></thead>
+<tbody>
+<tr><td>性别</td><td>女</td><td>165</td><td>53.75</td></tr>
+<tr><td>性别</td><td>男</td><td>142</td><td>46.25</td></tr>
+<tr><td>学历</td><td>本科</td><td>137</td><td>44.92</td></tr>
+<tr><td>学历</td><td>大专</td><td>67</td><td>21.97</td></tr>
+<tr><td>学历</td><td>硕士及以上</td><td>62</td><td>20.33</td></tr>
+<tr><td>学历</td><td>高中及以下</td><td>39</td><td>12.79</td></tr>
+<tr><td>学历</td><td>缺失</td><td>2</td><td>—</td></tr>
+</tbody></table>
+</div>
+<div class="table-wrap">
+<div class="table-caption">表3 样本人口学特征（数值变量）</div>
+<table class="three-line">
+<thead><tr><th>变量</th><th>N</th><th>均值</th><th>标准差</th><th>最小值</th><th>最大值</th><th>缺失</th></tr></thead>
+<tbody>
+<tr><td>年龄</td><td>303</td><td>31.95</td><td>8.11</td><td>18.00</td><td>55.00</td><td>4</td></tr>
+</tbody></table>
+</div>
+<h2>3 描述统计</h2>
+<div class="table-wrap">
+<div class="table-caption">表4 量表描述统计</div>
+<table class="three-line">
+<thead><tr><th>量表</th><th>题项数</th><th>N</th><th>均值</th><th>标准差</th><th>最小值</th><th>最大值</th></tr></thead>
+<tbody>
+<tr><td>服务品质</td><td>4</td><td>303</td><td>3.07</td><td>0.82</td><td>1.00</td><td>5.00</td></tr>
+<tr><td>满意度</td><td>4</td><td>305</td><td>3.16</td><td>0.83</td><td>1.25</td><td>4.75</td></tr>
+<tr><td>忠诚度</td><td>4</td><td>307</td><td>3.10</td><td>0.79</td><td>1.25</td><td>4.75</td></tr>
+</tbody></table>
+</div>
+<figure class="chart">
+<img src="charts/descriptives.png" alt="各量表均值（误差线为 SD）">
+<figcaption>图1 各量表均值（误差线为 SD）</figcaption>
+<div class="figure-source">数据来源：本次问卷数据</div>
+</figure>
+<div class="table-wrap">
+<div class="table-caption">表5 题项描述统计</div>
+<table class="three-line">
+<thead><tr><th>题项</th><th>量表</th><th>N</th><th>均值</th><th>标准差</th><th>最小值</th><th>最大值</th><th>中位数</th><th>偏度</th><th>峰度</th></tr></thead>
+<tbody>
+<tr><td>Q1</td><td>服务品质</td><td>306</td><td>3.09</td><td>0.98</td><td>1.00</td><td>5.00</td><td>3.00</td><td>0.07</td><td>-0.41</td></tr>
+<tr><td>Q2</td><td>服务品质</td><td>306</td><td>3.03</td><td>1.00</td><td>1.00</td><td>5.00</td><td>3.00</td><td>-0.11</td><td>-0.57</td></tr>
+<tr><td>Q3</td><td>服务品质</td><td>306</td><td>3.05</td><td>0.99</td><td>1.00</td><td>5.00</td><td>3.00</td><td>-0.02</td><td>-0.35</td></tr>
+<tr><td>Q4</td><td>服务品质</td><td>306</td><td>3.14</td><td>0.94</td><td>1.00</td><td>5.00</td><td>3.00</td><td>-0.04</td><td>-0.50</td></tr>
+<tr><td>Q5</td><td>满意度</td><td>306</td><td>3.19</td><td>1.02</td><td>1.00</td><td>5.00</td><td>3.00</td><td>-0.07</td><td>-0.50</td></tr>
+<tr><td>Q6</td><td>满意度</td><td>306</td><td>3.18</td><td>0.99</td><td>1.00</td><td>5.00</td><td>3.00</td><td>-0.26</td><td>-0.39</td></tr>
+<tr><td>Q7</td><td>满意度</td><td>307</td><td>3.17</td><td>1.00</td><td>1.00</td><td>5.00</td><td>3.00</td><td>-0.31</td><td>-0.31</td></tr>
+<tr><td>Q8</td><td>满意度</td><td>307</td><td>3.09</td><td>0.99</td><td>1.00</td><td>5.00</td><td>3.00</td><td>-0.01</td><td>-0.52</td></tr>
+<tr><td>Q9</td><td>忠诚度</td><td>307</td><td>3.08</td><td>0.99</td><td>1.00</td><td>5.00</td><td>3.00</td><td>-0.21</td><td>-0.26</td></tr>
+<tr><td>Q10</td><td>忠诚度</td><td>307</td><td>3.07</td><td>0.94</td><td>1.00</td><td>5.00</td><td>3.00</td><td>-0.19</td><td>-0.34</td></tr>
+<tr><td>Q11</td><td>忠诚度</td><td>307</td><td>3.13</td><td>0.94</td><td>1.00</td><td>5.00</td><td>3.00</td><td>-0.13</td><td>-0.38</td></tr>
+<tr><td>Q12</td><td>忠诚度</td><td>307</td><td>3.12</td><td>0.96</td><td>1.00</td><td>5.00</td><td>3.00</td><td>-0.05</td><td>-0.28</td></tr>
+</tbody></table>
+</div>
+<h2>4 信度</h2>
+<div class="interp"><p>量表“服务品质”（4 题，n = 303）的 Cronbach's α = 0.860，信度良好；McDonald's ω = 0.860。量表“满意度”（4 题，n = 305）的 Cronbach's α = 0.845，信度良好；McDonald's ω = 0.845。量表“忠诚度”（4 题，n = 307）的 Cronbach's α = 0.844，信度良好；McDonald's ω = 0.845。</p></div>
+<div class="table-wrap">
+<div class="table-caption">表6 信度分析摘要</div>
+<table class="three-line">
+<thead><tr><th>量表</th><th>题项数</th><th>N</th><th>Cronbach's α</th><th>McDonald's ω</th></tr></thead>
+<tbody>
+<tr><td>服务品质</td><td>4</td><td>303</td><td>0.860</td><td>0.860</td></tr>
+<tr><td>满意度</td><td>4</td><td>305</td><td>0.845</td><td>0.845</td></tr>
+<tr><td>忠诚度</td><td>4</td><td>307</td><td>0.844</td><td>0.845</td></tr>
+</tbody></table>
+</div>
+<div class="table-wrap">
+<div class="table-caption">表7 题项分析（CITC 与删除后 α）</div>
+<table class="three-line">
+<thead><tr><th>量表</th><th>题项</th><th>均值</th><th>标准差</th><th>CITC</th><th>删除后 α</th><th>是否删除</th></tr></thead>
+<tbody>
+<tr><td>服务品质</td><td>Q1</td><td>3.08</td><td>0.98</td><td>0.693</td><td>0.826</td><td>否</td></tr>
+<tr><td>服务品质</td><td>Q2</td><td>3.02</td><td>1.00</td><td>0.718</td><td>0.816</td><td>否</td></tr>
+<tr><td>服务品质</td><td>Q3</td><td>3.04</td><td>0.99</td><td>0.699</td><td>0.824</td><td>否</td></tr>
+<tr><td>服务品质</td><td>Q4</td><td>3.13</td><td>0.94</td><td>0.711</td><td>0.819</td><td>否</td></tr>
+<tr><td>满意度</td><td>Q5</td><td>3.19</td><td>1.02</td><td>0.704</td><td>0.793</td><td>否</td></tr>
+<tr><td>满意度</td><td>Q6</td><td>3.18</td><td>0.99</td><td>0.666</td><td>0.809</td><td>否</td></tr>
+<tr><td>满意度</td><td>Q7</td><td>3.17</td><td>1.00</td><td>0.678</td><td>0.804</td><td>否</td></tr>
+<tr><td>满意度</td><td>Q8</td><td>3.09</td><td>1.00</td><td>0.672</td><td>0.806</td><td>否</td></tr>
+<tr><td>忠诚度</td><td>Q9</td><td>3.08</td><td>0.99</td><td>0.626</td><td>0.826</td><td>否</td></tr>
+<tr><td>忠诚度</td><td>Q10</td><td>3.07</td><td>0.94</td><td>0.681</td><td>0.801</td><td>否</td></tr>
+<tr><td>忠诚度</td><td>Q11</td><td>3.13</td><td>0.94</td><td>0.690</td><td>0.798</td><td>否</td></tr>
+<tr><td>忠诚度</td><td>Q12</td><td>3.12</td><td>0.96</td><td>0.722</td><td>0.783</td><td>否</td></tr>
+</tbody></table>
+</div>
+<h2>5 效度</h2>
+<div class="interp"><p>KMO = 0.856（良好，n = 301，12 题），达到 0.60 的常用参考标准，适合进行因子分析。Bartlett 球形检验 χ²(66) = 1588.97，p = 2.295e-288，达到显著（p &lt; 0.05）。探索性因子分析（principal component analysis + varimax，Kaiser (eigenvalue &gt; 1)）提取 3 个因子，累计解释方差 69.27%；各题项共同度在 0.62–0.73 之间。Harman 单因子检验：未旋转第一主成分解释方差 37.39%，低于 40.00% 的常用判断标准，未发现明显的共同方法偏差。</p></div>
+<div class="table-wrap">
+<div class="table-caption">表8 KMO 与 Bartlett 球形检验</div>
+<table class="three-line">
+<thead><tr><th>检验</th><th>指标</th><th>数值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>KMO 取样适切性量数</td><td>总体 KMO</td><td>0.856</td><td>达到常用标准（≥0.60）</td></tr>
+<tr><td>KMO 取样适切性量数</td><td>样本量 N</td><td>301</td><td>参与分析的样本量</td></tr>
+<tr><td>KMO 取样适切性量数</td><td>题项数</td><td>12</td><td>参与 KMO 计算的题项数</td></tr>
+<tr><td>Bartlett 球形检验</td><td>χ²</td><td>1588.97</td><td>df=66</td></tr>
+<tr><td>Bartlett 球形检验</td><td>p 值</td><td><0.001***</td><td>显著，适合因子分析</td></tr>
+</tbody></table>
+<div class="table-note">注：* p<.05, ** p<.01, *** p<.001。</div>
+</div>
+<div class="table-wrap">
+<div class="table-caption">表9 题项 KMO 值</div>
+<table class="three-line">
+<thead><tr><th>题项</th><th>KMO 值</th><th>评价</th></tr></thead>
+<tbody>
+<tr><td>Q1</td><td>0.879</td><td>良好</td></tr>
+<tr><td>Q2</td><td>0.840</td><td>良好</td></tr>
+<tr><td>Q3</td><td>0.873</td><td>良好</td></tr>
+<tr><td>Q4</td><td>0.823</td><td>良好</td></tr>
+<tr><td>Q5</td><td>0.845</td><td>良好</td></tr>
+<tr><td>Q6</td><td>0.871</td><td>良好</td></tr>
+<tr><td>Q7</td><td>0.876</td><td>良好</td></tr>
+<tr><td>Q8</td><td>0.853</td><td>良好</td></tr>
+<tr><td>Q9</td><td>0.881</td><td>良好</td></tr>
+<tr><td>Q10</td><td>0.867</td><td>良好</td></tr>
+<tr><td>Q11</td><td>0.838</td><td>良好</td></tr>
+<tr><td>Q12</td><td>0.841</td><td>良好</td></tr>
+</tbody></table>
+</div>
+<p>提取方法：principal component analysis + varimax；旋转方法：varimax；因子保留准则：Kaiser (eigenvalue &gt; 1)；N = 301；题项数 = 12；提取因子数 = 3。</p>
+<div class="table-wrap">
+<div class="table-caption">表10 EFA 特征值与方差解释率</div>
+<table class="three-line">
+<thead><tr><th>成分</th><th>特征值</th><th>方差解释率(%)</th></tr></thead>
+<tbody>
+<tr><td>成分 1</td><td>4.49</td><td>22.85</td></tr>
+<tr><td>成分 2</td><td>2.06</td><td>23.61</td></tr>
+<tr><td>成分 3</td><td>1.76</td><td>22.80</td></tr>
+<tr><td>成分 4</td><td>0.55</td><td>—</td></tr>
+<tr><td>成分 5</td><td>0.48</td><td>—</td></tr>
+<tr><td>成分 6</td><td>0.45</td><td>—</td></tr>
+<tr><td>成分 7</td><td>0.43</td><td>—</td></tr>
+<tr><td>成分 8</td><td>0.42</td><td>—</td></tr>
+<tr><td>成分 9</td><td>0.39</td><td>—</td></tr>
+<tr><td>成分 10</td><td>0.36</td><td>—</td></tr>
+<tr><td>成分 11</td><td>0.33</td><td>—</td></tr>
+<tr><td>成分 12</td><td>0.29</td><td>—</td></tr>
+</tbody></table>
+</div>
+<p>累计方差解释率：69.27%。</p>
+<div class="table-wrap">
+<div class="table-caption">表11 因子载荷矩阵</div>
+<table class="three-line">
+<thead><tr><th>题项</th><th>因子1</th><th>因子2</th><th>因子3</th><th>共同度</th></tr></thead>
+<tbody>
+<tr><td>Q1</td><td>0.137</td><td>0.807</td><td>0.136</td><td>0.689</td></tr>
+<tr><td>Q2</td><td>0.076</td><td>0.836</td><td>0.136</td><td>0.723</td></tr>
+<tr><td>Q3</td><td>0.088</td><td>0.812</td><td>0.168</td><td>0.696</td></tr>
+<tr><td>Q4</td><td>0.113</td><td>0.841</td><td>0.045</td><td>0.722</td></tr>
+<tr><td>Q5</td><td>0.187</td><td>0.128</td><td>0.812</td><td>0.711</td></tr>
+<tr><td>Q6</td><td>0.127</td><td>0.110</td><td>0.802</td><td>0.672</td></tr>
+<tr><td>Q7</td><td>0.122</td><td>0.153</td><td>0.799</td><td>0.678</td></tr>
+<tr><td>Q8</td><td>0.135</td><td>0.106</td><td>0.803</td><td>0.673</td></tr>
+<tr><td>Q9</td><td>0.770</td><td>0.086</td><td>0.136</td><td>0.619</td></tr>
+<tr><td>Q10</td><td>0.808</td><td>0.176</td><td>0.096</td><td>0.693</td></tr>
+<tr><td>Q11</td><td>0.815</td><td>0.078</td><td>0.177</td><td>0.701</td></tr>
+<tr><td>Q12</td><td>0.838</td><td>0.088</td><td>0.153</td><td>0.734</td></tr>
+</tbody></table>
+</div>
+<p>共同方法偏差（Harman 单因子）：第一主成分方差解释率 37.4%（阈值 40%，通过）</p>
+<ul><li>样本量 n = 301，满足 ≥ 10 × 题项数（120）的常用经验要求。</li></ul>
+<h2>6 差异检验</h2>
+<div class="interp"><p>按 性别 分组比较 满意度：女 n = 165，M = 3.31，SD = 0.80，男 n = 140，M = 2.97，SD = 0.82；t(303) = 3.66，p = 0.0002976，Student t 检验，Cohen's d = 0.421；差异具有统计学意义（p &lt; 0.05）。按 学历 分组比较 忠诚度：大专 n = 67，M = 3.03，SD = 0.77，本科 n = 137，M = 3.14，SD = 0.74，硕士及以上 n = 62，M = 3.03，SD = 0.88，高中及以下 n = 39，M = 3.17，SD = 0.86；F(3, 301) = 0.56，p = 0.6434，eta squared = 0.006；整体差异无统计学意义（p ≥ 0.05）。性别 与 学历 的卡方检验：χ²(3) = 2.01，p = 0.5709，Cramér's V = 0.081；未发现统计学关联（p ≥ 0.05）。</p></div>
+<div class="table-wrap">
+<div class="table-caption">表12 差异检验结果汇总</div>
+<table class="three-line">
+<thead><tr><th>分组变量</th><th>结果变量</th><th>方法</th><th>N</th><th>统计量</th><th>df</th><th>p</th><th>效应量</th></tr></thead>
+<tbody>
+<tr><td>性别</td><td>满意度</td><td>独立样本 t 检验</td><td>305</td><td>t = 3.66</td><td>303</td><td><0.001***</td><td>Cohen's d = 0.421</td></tr>
+<tr><td>学历</td><td>忠诚度</td><td>单因素方差分析</td><td>305</td><td>F = 0.56</td><td>3, 301</td><td>0.643</td><td>eta squared = 0.006</td></tr>
+<tr><td>性别</td><td>学历</td><td>卡方检验</td><td>305</td><td>χ² = 2.01</td><td>3</td><td>0.571</td><td>Cramér's V = 0.081</td></tr>
+</tbody></table>
+<div class="table-note">注：* p<.05, ** p<.01, *** p<.001</div>
+</div>
+<h3>性别与满意度的差异检验</h3>
+<div class="table-wrap">
+<div class="table-caption">表13 性别—满意度分组描述统计</div>
+<table class="three-line">
+<thead><tr><th>分组变量</th><th>组别</th><th>N</th><th>均值</th><th>标准差</th></tr></thead>
+<tbody>
+<tr><td>性别</td><td>女</td><td>165</td><td>3.31</td><td>0.80</td></tr>
+<tr><td>性别</td><td>男</td><td>140</td><td>2.97</td><td>0.82</td></tr>
+</tbody></table>
+</div>
+<p>方差齐性检验（Levene）：统计量 = 0.064，p = 0.800。</p>
+<p>注：Levene 方差齐性检验 p = 0.8004，方差齐性成立，采用 Student t 检验（等方差假定）。 Cohen's d = 第一组均值减第二组均值后除以合并标准差。</p>
+<h3>学历与忠诚度的差异检验</h3>
+<div class="table-wrap">
+<div class="table-caption">表14 学历—忠诚度分组描述统计</div>
+<table class="three-line">
+<thead><tr><th>分组变量</th><th>组别</th><th>N</th><th>均值</th><th>标准差</th></tr></thead>
+<tbody>
+<tr><td>学历</td><td>大专</td><td>67</td><td>3.03</td><td>0.77</td></tr>
+<tr><td>学历</td><td>本科</td><td>137</td><td>3.14</td><td>0.74</td></tr>
+<tr><td>学历</td><td>硕士及以上</td><td>62</td><td>3.03</td><td>0.88</td></tr>
+<tr><td>学历</td><td>高中及以下</td><td>39</td><td>3.17</td><td>0.86</td></tr>
+</tbody></table>
+</div>
+<p>方差齐性检验（Levene）：统计量 = 1.044，p = 0.373。</p>
+<p>注：Levene 方差齐性检验 p = 0.3734。整体 F 检验未达显著，未进行事后比较。</p>
+<h2>7 相关</h2>
+<div class="interp"><p>Pearson 相关分析（成对完整病例，有效样本量见各对 n；全变量列表完整病例 n = 301）：服务品质 与 满意度：r = 0.310，p = 4.136e-08，n = 301，正相关，相关具有统计学意义（p &lt; 0.05）。服务品质 与 忠诚度：r = 0.272，p = 1.522e-06，n = 303，正相关，相关具有统计学意义（p &lt; 0.05）。满意度 与 忠诚度：r = 0.354，p = 1.906e-10，n = 305，正相关，相关具有统计学意义（p &lt; 0.05）。</p></div>
+<p>相关分析方法：Pearson 积差相关，N = 301。</p>
+<div class="table-wrap">
+<div class="table-caption">表15 变量间相关系数矩阵</div>
+<table class="three-line">
+<thead><tr><th>变量</th><th>服务品质</th><th>满意度</th><th>忠诚度</th></tr></thead>
+<tbody>
+<tr><td>服务品质</td><td>1.00</td><td>0.31***</td><td>0.27***</td></tr>
+<tr><td>满意度</td><td>0.31***</td><td>1.00</td><td>0.35***</td></tr>
+<tr><td>忠诚度</td><td>0.27***</td><td>0.35***</td><td>1.00</td></tr>
+</tbody></table>
+<div class="table-note">注：* p<.05, ** p<.01, *** p<.001；对角线为 1.00。</div>
+</div>
+<figure class="chart">
+<img src="charts/correlation_heatmap.png" alt="相关系数热图（* p&lt;.05, ** p&lt;.01, *** p&lt;.001）">
+<figcaption>图2 相关系数热图（* p<.05, ** p<.01, *** p<.001）</figcaption>
+<div class="figure-source">数据来源：本次问卷数据</div>
+</figure>
+<div class="table-wrap">
+<div class="table-caption">表16 相关系数对明细</div>
+<table class="three-line">
+<thead><tr><th>变量 A</th><th>变量 B</th><th>r</th><th>p</th><th>N</th></tr></thead>
+<tbody>
+<tr><td>服务品质</td><td>满意度</td><td>0.31</td><td><0.001***</td><td>301</td></tr>
+<tr><td>服务品质</td><td>忠诚度</td><td>0.27</td><td><0.001***</td><td>303</td></tr>
+<tr><td>满意度</td><td>忠诚度</td><td>0.35</td><td><0.001***</td><td>305</td></tr>
+</tbody></table>
+<div class="table-note">注：* p<.05, ** p<.01, *** p<.001</div>
+</div>
+<h2>8 回归</h2>
+<div class="interp"><p>以 忠诚度 为因变量、服务品质、满意度 为自变量（控制变量：年龄）的 OLS 回归（n = 297）：R² = 0.164，调整 R² = 0.155，F(3, 293) = 19.15，p = 2.284e-11，Durbin-Watson = 2.14。回归系数：服务品质 b = 0.173（β = 0.178），p = 0.001952；满意度 b = 0.291（β = 0.301），p = 1.777e-07；年龄 b = 0.005（β = 0.054），p = 0.3227。其中 服务品质、满意度 的回归系数达到显著（p &lt; 0.05）。各自变量 VIF 最大值为 1.14，未见明显多重共线性（VIF &lt; 10）。</p></div>
+<h3>忠诚度的回归分析</h3>
+<p>自变量：服务品质、满意度；控制变量：年龄。</p>
+<div class="table-wrap">
+<div class="table-caption">表17 忠诚度回归模型摘要</div>
+<table class="three-line">
+<thead><tr><th>因变量</th><th>N</th><th>R²</th><th>调整 R²</th><th>F</th><th>p</th><th>DW</th></tr></thead>
+<tbody>
+<tr><td>忠诚度</td><td>297</td><td>0.164</td><td>0.155</td><td>19.15</td><td><0.001***</td><td>2.14</td></tr>
+</tbody></table>
+<div class="table-note">注：* p<.05, ** p<.01, *** p<.001</div>
+</div>
+<div class="table-wrap">
+<div class="table-caption">表18 忠诚度回归系数</div>
+<table class="three-line">
+<thead><tr><th>变量</th><th>B</th><th>SE</th><th>β</th><th>t</th><th>p</th><th>95% CI</th><th>VIF</th></tr></thead>
+<tbody>
+<tr><td>服务品质</td><td>0.173</td><td>0.055</td><td>0.178</td><td>3.126</td><td>0.002**</td><td>[0.064, 0.282]</td><td>1.14</td></tr>
+<tr><td>满意度</td><td>0.291</td><td>0.054</td><td>0.301</td><td>5.350</td><td><0.001***</td><td>[0.184, 0.398]</td><td>1.11</td></tr>
+<tr><td>年龄</td><td>0.005</td><td>0.005</td><td>0.054</td><td>0.991</td><td>0.323</td><td>[-0.005, 0.016]</td><td>1.03</td></tr>
+<tr><td>(常量)</td><td>1.478</td><td>0.247</td><td>—</td><td>5.984</td><td><0.001***</td><td>[0.992, 1.965]</td><td>—</td></tr>
+</tbody></table>
+<div class="table-note">注：* p<.05, ** p<.01, *** p<.001</div>
+</div>
+<p>注：各自变量 VIF 最大值为 1.14，未见明显多重共线性（VIF &lt; 10）。</p>
+<h2>9 中介</h2>
+<div class="interp"><p>以 服务品质 为自变量、满意度 为中介变量、忠诚度 为因变量的简单中介分析（n = 301，Bootstrap 5000 次）：a 路径 b = 0.311（p = 4.136e-08），b 路径 b = 0.288（p = 2.068e-07），总效应 c = 0.263（p = 1.763e-06），直接效应 c′ = 0.174（p = 0.00154）；间接效应 a×b = 0.090，95% Bootstrap CI [0.049, 0.138]，置信区间不包含 0，间接效应具有统计学意义。控制中介变量后直接效应仍显著，提示可能存在部分中介（横断面数据不能据此确认因果路径）。</p></div>
+<h3>服务品质 → 满意度 → 忠诚度 的中介效应</h3>
+<p>N = 301，Bootstrap 次数 = 5000。</p>
+<div class="table-wrap">
+<div class="table-caption">表19 中介效应路径系数</div>
+<table class="three-line">
+<thead><tr><th>路径</th><th>系数</th><th>SE</th><th>t</th><th>p</th></tr></thead>
+<tbody>
+<tr><td>a：服务品质 → 满意度</td><td>0.311</td><td>0.055</td><td>5.631</td><td><0.001***</td></tr>
+<tr><td>b：满意度 → 忠诚度</td><td>0.288</td><td>0.054</td><td>5.317</td><td><0.001***</td></tr>
+<tr><td>c：服务品质 → 忠诚度（总效应）</td><td>0.263</td><td>0.054</td><td>4.876</td><td><0.001***</td></tr>
+<tr><td>c′：服务品质 → 忠诚度（直接效应）</td><td>0.174</td><td>0.054</td><td>3.197</td><td>0.002**</td></tr>
+</tbody></table>
+<div class="table-note">注：* p<.05, ** p<.01, *** p<.001</div>
+</div>
+<div class="table-wrap">
+<div class="table-caption">表20 中介效应间接效应检验</div>
+<table class="three-line">
+<thead><tr><th>效应</th><th>效应值</th><th>Bootstrap SE</th><th>95% CI 下限</th><th>95% CI 上限</th><th>是否显著</th></tr></thead>
+<tbody>
+<tr><td>间接效应（a×b）</td><td>0.090</td><td>0.023</td><td>0.049</td><td>0.138</td><td>是</td></tr>
+</tbody></table>
+</div>
+<p>注：Bootstrap 百分位法 95% CI（5000 次重抽样，seed=20261214）；n 为 x、m、y 的完整病例数。</p>
+<h2>10 调节</h2>
+<div class="interp"><p>以 忠诚度 为因变量，服务品质 × 满意度 的调节模型（变量已中心化，n = 301，R² = 0.154）：交互项 b = -0.001，t = -0.01，p = 0.9922，ΔR² = 0.000，交互项未达到显著（p ≥ 0.05）。简单斜率：低 (-1SD)（W = 2.32）时 slope = 0.174（p = 0.02542）；均值（W = 3.15）时 slope = 0.174（p = 0.001593）；高 (+1SD)（W = 3.98）时 slope = 0.173（p = 0.01872）。由于交互项未达显著，简单斜率差异不作为调节效应成立的证据。</p></div>
+<h3>服务品质 × 满意度 → 忠诚度 的调节效应</h3>
+<div class="table-wrap">
+<div class="table-caption">表21 调节效应检验</div>
+<table class="three-line">
+<thead><tr><th>模型</th><th>N</th><th>R²</th><th>交互项 B</th><th>交互项 SE</th><th>t</th><th>p</th><th>ΔR²</th></tr></thead>
+<tbody>
+<tr><td>服务品质 × 满意度 → 忠诚度</td><td>301</td><td>0.154</td><td>-0.001</td><td>0.063</td><td>-0.010</td><td>0.992</td><td>0.000</td></tr>
+</tbody></table>
+<div class="table-note">注：* p<.05, ** p<.01, *** p<.001</div>
+</div>
+<div class="table-wrap">
+<div class="table-caption">表22 简单斜率分析</div>
+<table class="three-line">
+<thead><tr><th>水平</th><th>W 取值</th><th>斜率</th><th>t</th><th>p</th></tr></thead>
+<tbody>
+<tr><td>低 (-1SD)</td><td>2.32</td><td>0.174</td><td>2.246</td><td>0.025*</td></tr>
+<tr><td>均值</td><td>3.15</td><td>0.174</td><td>3.187</td><td>0.002**</td></tr>
+<tr><td>高 (+1SD)</td><td>3.98</td><td>0.173</td><td>2.364</td><td>0.019*</td></tr>
+</tbody></table>
+<div class="table-note">注：* p<.05, ** p<.01, *** p<.001</div>
+</div>
+<p>注：x 与 w 已按均值中心化；简单斜率在 W 的均值及 ±1 SD 处估计（OLS 标准误，df = 297）。交互项未达显著（p = 0.9922），简单斜率组间差异不应解读为调节效应。</p>
+<h2>11 结论与建议</h2>
+<p>本报告基于有效样本（N = 307）的数据，呈现了数据与方法、样本特征、描述统计、信度、效度、差异检验、相关、回归、中介、调节等分析结果。</p>
+<p>结果要点（数字均来自本报告表格，自动归纳，供写作参考）：</p>
+<ul><li>有效样本 N=307；原始 N=320；剔除：重复作答 5 份、直线作答 8 份；缺失单元格 0.26%。</li><li>信度：服务品质 α=0.860、满意度 α=0.845、忠诚度 α=0.844。</li><li>效度：KMO=0.856，Bartlett p<0.001，EFA 提取 3 个因子，累计方差解释率 69.27%。</li><li>共同方法偏差（Harman 单因子）：第一主成分解释率 37.39%（阈值 40.0%），低于阈值，未见明显共同方法偏差。</li><li>差异检验：性别 → 满意度，p<0.001（显著），效应量 Cohen's d = 0.421。</li><li>差异检验：学历 → 忠诚度，p=0.643（不显著），效应量 eta squared = 0.006。</li><li>差异检验：性别 → 学历，p=0.571（不显著），效应量 Cramér's V = 0.081。</li><li>相关：满意度–忠诚度 r=0.35, p<0.001；服务品质–满意度 r=0.31, p<0.001；服务品质–忠诚度 r=0.27, p<0.001。</li><li>回归（因变量 忠诚度）：R²=0.164，调整 R²=0.155，F 检验 p<0.001；显著预测变量：服务品质（β=0.18，p=0.002）、满意度（β=0.30，p<0.001）。</li><li>中介：服务品质 → 满意度 → 忠诚度 的间接效应 0.090，95% CI [0.049, 0.138]（显著），控制中介后直接效应 p=0.002。</li><li>调节：服务品质 × 满意度 对 忠诚度 的交互项 b=-0.001，p=0.992（不显著）。</li></ul>
+<p>写作与后续分析建议：</p>
+<ul><li>写作时请同时报告效应量（Cohen's d、η²、β）与 95% 置信区间，不要只报告 p 值或星号。</li><li>中介/调节基于横断面数据只说明统计关联，不能证明因果；若要主张因果，需要纵向设计或实验。</li><li>结论请回到研究问题与理论，不要把统计显著等同于实践重要；本工具不替代导师/统计顾问的复核。</li></ul>
+<p>对结果的解读应关注效应量与置信区间的实际意义，并结合研究设计、抽样方式与专业判断，不宜将统计关联直接推断为因果关系。</p>
+<h2>附录</h2>
+<h3>附录 A 变量与维度表</h3>
+<div class="table-wrap">
+<div class="table-caption">表23 变量与维度表</div>
+<table class="three-line">
+<thead><tr><th>维度/量表</th><th>题项数</th><th>题项</th><th>反向计分题</th></tr></thead>
+<tbody>
+<tr><td>服务品质</td><td>4</td><td>Q1、Q2、Q3、Q4</td><td>Q4</td></tr>
+<tr><td>满意度</td><td>4</td><td>Q5、Q6、Q7、Q8</td><td>—</td></tr>
+<tr><td>忠诚度</td><td>4</td><td>Q9、Q10、Q11、Q12</td><td>—</td></tr>
+</tbody></table>
+</div>
+<div class="table-wrap">
+<div class="table-caption">表24 样本变量一览</div>
+<table class="three-line">
+<thead><tr><th>变量</th><th>类型</th><th>取值/类别</th></tr></thead>
+<tbody>
+<tr><td>性别</td><td>分类变量</td><td>女、男</td></tr>
+<tr><td>年龄</td><td>数值变量</td><td>连续变量</td></tr>
+<tr><td>学历</td><td>分类变量</td><td>本科、大专、硕士及以上、高中及以下</td></tr>
+</tbody></table>
+</div>
+<h3>附录 B 分析参数</h3>
+<div class="table-wrap">
+<div class="table-caption">表25 分析参数</div>
+<table class="three-line">
+<thead><tr><th>参数</th><th>值</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>结果模式</td><td>surveystat.result.v1</td><td>结果 JSON 契约版本</td></tr>
+<tr><td>分析工具</td><td>SurveyStat 0.1.0</td><td>生成结果的软件与版本</td></tr>
+<tr><td>生成时间</td><td>2026-12-15T00:21:34+08:00</td><td>结果文件生成时间</td></tr>
+<tr><td>数据文件</td><td>demo_survey.xlsx</td><td>分析所用原始数据文件</td></tr>
+<tr><td>原始样本量</td><td>320</td><td>原始回收问卷数</td></tr>
+<tr><td>有效样本量</td><td>307</td><td>纳入分析的有效样本数</td></tr>
+<tr><td>随机种子</td><td>20261214</td><td>随机化与重抽样种子</td></tr>
+<tr><td>相关分析方法</td><td>pearson</td><td>相关系数计算方法</td></tr>
+<tr><td>EFA 提取方法</td><td>principal component analysis + varimax</td><td>效度分析因子提取方法</td></tr>
+<tr><td>EFA 旋转方法</td><td>varimax</td><td>因子旋转方法</td></tr>
+<tr><td>因子保留准则</td><td>Kaiser (eigenvalue &gt; 1)</td><td>因子个数保留标准</td></tr>
+<tr><td>提取因子数</td><td>3</td><td>EFA 提取的因子个数</td></tr>
+<tr><td>中介 Bootstrap 次数</td><td>5000</td><td>Bootstrap 重抽样次数</td></tr>
+<tr><td>信度指标</td><td>Cronbach's α、McDonald's ω</td><td>内部一致性信度</td></tr>
+</tbody></table>
+</div>
+<p class="small">配置摘要（JSON）：{"scales":{"服务品质":{"items":["Q1","Q2","Q3","Q4"],"reverse":["Q4"],"likert_points":5},"满意度":{"items":["Q5","Q6","Q7","Q8"],"reverse":[],"likert_points":5},"忠诚度":{"items":["Q9","Q10","Q11","Q12"],"reverse":[],"likert_points":5}},"demographics":["性别","年龄","学历"],"analyses":{"descriptives":true,"reliability":true,"validity":true,"correlations":["服务品质","满意度","忠诚度"]}}</p>
+<h3>附录 C 免责声明与隐私声明</h3>
+<p>统计结论仅供研究参考；请结合研究设计、抽样方式与专业判断解读；不得用于伪造或篡改研究数据。</p>
+<p>数据仅在本机处理，不上传至任何服务器。</p>
+<p>本报告中的表格与图表均由结果文件直接格式化生成，未对分析结果进行修改或重算。</p>
+<footer class="report-end">本报告由结果文件在本机离线生成 · 统计结论仅供研究参考</footer>
+</div>
+</body>
+</html>

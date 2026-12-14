@@ -70,6 +70,17 @@ details p{color:#46535f;font-size:14.5px;margin:8px 0 0}
 footer{background:#13202c;color:#b9c7d4;padding:28px 0;font-size:13.5px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer strong{color:#fff}
+
+.buy{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
+.buy-row{display:grid;grid-template-columns:1fr 220px;gap:18px;align-items:start}
+.buy-cta ol{margin:14px 0 0;padding-left:20px;color:#3d4a55}
+.buy-cta li{margin:7px 0}
+.buy-cta a{word-break:break-all}
+.buy-qr{text-align:center}
+.buy-qr img{width:100%;max-width:220px;border:1px solid var(--line);border-radius:10px;display:block;margin:0 auto 6px}
+.buy-qr small{color:var(--muted)}
+.fine{color:var(--muted);font-size:12.5px;margin:12px 0 0}
+@media (max-width:820px){.buy-row{grid-template-columns:1fr}.buy-qr{order:-1}}
 @media (max-width:820px){.grid,.strip,.shots,.steps,.price{grid-template-columns:1fr}ul.checks{grid-template-columns:1fr}h1{font-size:31px}.nav-links{display:none}}
 </style>
 </head>
@@ -94,7 +105,7 @@ footer strong{color:#fff}
     <h1>把问卷数据，变成一份<br><em>论文级统计报告</em>。</h1>
     <p class="sub">信度、效度、差异、相关、回归、中介、调节，一次算完并写成中文报告。全部由 Python（scipy / statsmodels）计算，可复现、可核对；数据只在你本机，不上传。不编数据，不“调显著”。</p>
     <div class="cta">
-      <a class="btn primary" href="#price">¥9.9 买断 · 上架后这里放购买入口</a>
+      <a class="btn primary" href="#buy">¥9.9 买断 · 微信支付 →</a>
       <a class="btn ghost" href="./demo/report.html" target="_blank" rel="noopener">先看一份样例报告 →</a>
     </div>
     <div class="strip">
@@ -170,7 +181,24 @@ python3 scripts/survey_cli.py analyze --data data.xlsx --config config.yaml --ou
           <li>本地运行，数据不上传；可反复使用</li>
           <li>后续 1.x 小版本更新免费</li>
         </ul>
-        <div class="note">购买入口（支付宝 SkillPay）将在上架后放在这里；也可以通过 agent 搜索“问卷数据分析官 SurveyStat”购买。上架前想先看，用上面的样例报告。<br><br>想先免费试：在腾讯 SkillHub 搜 <strong>「问卷数据体检 SurveyCheck」</strong> 安装免费版——数据质量 + Cronbach α + KMO / Bartlett / Harman 一次体检（不上传数据）。</div>
+        <div class="buy" id="buy">
+  <h3 style="margin:0 0 10px">现在购买 · ¥9.9 买断</h3>
+  <div class="buy-row">
+    <div class="buy-cta">
+      <a class="btn primary" href="https://payapp.wechatpay.cn/sjt/qr/AQEFPeb9TsBx07uYA6XgQy5z" target="_blank" rel="noopener">打开微信支付 ¥9.9 →</a>
+      <ol>
+        <li>点左边按钮（或微信扫右侧码）付款 <b>¥9.9</b>（金额请填 <b>9.90</b>）。</li>
+        <li>付款后把「付款成功」页截图发邮件到<br><a href="mailto:25007729+sky@siswa.um.edu.my?subject=SurveyStat%20%E4%BB%98%E6%AC%BE%E6%88%AA%E5%9B%BE">25007729+sky@siswa.um.edu.my</a>，标题写 <b>SurveyStat</b>。</li>
+        <li>系统核对后约 10 分钟内自动回复完整版 zip（含安装说明）；没收到就发件追问。</li>
+      </ol>
+      <p class="fine">收款方：微信支付商户「Gold digger 经营」。任何问题同一邮箱联系。想先免费试：腾讯 SkillHub 搜 <strong>「问卷数据体检 SurveyCheck」</strong>。</p>
+    </div>
+    <div class="buy-qr">
+      <img src="./assets/wxpay-qr.png" alt="微信支付收款码（Gold digger 经营）">
+      <small>微信扫码支付 ¥9.9</small>
+    </div>
+  </div>
+</div>
       </div>
       <div class="box">
         <h3 style="margin-top:0">便宜，但不廉价</h3>
@@ -184,6 +212,7 @@ python3 scripts/survey_cli.py analyze --data data.xlsx --config config.yaml --ou
 <section id="faq">
   <div class="wrap">
     <h2>常见问题</h2>
+    <details open><summary>怎么买？</summary><p>在 <a href="#buy">价格区</a> 点「打开微信支付 ¥9.9」，或用微信扫收款码付 ¥9.9（金额填 9.90）；付款后把付款成功页截图发到 25007729+sky@siswa.um.edu.my（标题 SurveyStat），约 10 分钟内自动回复完整版 zip。暂时没有上 SkillPay，以本页二维码为准。</p></details>
     <details open><summary>我的数据是问卷星导出的，能用吗？</summary><p>能。工具自动识别问卷星的两行表头（题干 + 选项标签），文本选项自动映射为数字；也可以在配置里自定义映射。普通 Excel/CSV 也可以。</p></details>
     <details><summary>需要装 SPSS 或联网吗？</summary><p>不需要 SPSS。需要 Python 3.10+ 与几个开源包（pandas、scipy、statsmodels、matplotlib、python-docx 等）。分析过程完全在本机，不联网、不上传。</p></details>
     <details><summary>α 低于 0.7 怎么办？</summary><p>报告会给每个题的 CITC 和“删题后的 α”，并给方法学建议。删题要有理论依据；工具不会替你硬删，更不会改数据。</p></details>

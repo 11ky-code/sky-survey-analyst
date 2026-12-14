@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>问卷数据分析自查清单（毕业论文/课题适用）· SurveyStat</title>
+<meta name="description" content="问卷/量表数据分析自查清单：数据清洗、Cronbach α、CITC、KMO、Bartlett、EFA、Harman、t检验/方差分析、相关、回归、中介 Bootstrap、调节简单斜率；附写作句式与常见错误。">
+<style>
+body{margin:0;background:#f4f6f9;color:#1f2933;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.85}
+.wrap{max-width:820px;margin:0 auto;padding:34px 22px 60px;background:#fff}
+h1{font-size:30px;line-height:1.35;margin:0 0 8px}
+h2{font-size:21px;margin:34px 0 8px;border-left:4px solid #28557d;padding-left:10px}
+h3{font-size:17px;margin:18px 0 4px}
+p,li{font-size:15.5px;color:#2f3a44}
+.small{color:#5b6770;font-size:13.5px}
+.box{background:#f5f8fb;border:1px solid #d7dee6;border-radius:10px;padding:12px 16px;margin:14px 0}
+.cta{background:#28557d;color:#fff;border-radius:14px;padding:20px 22px;margin:30px 0}
+.cta a{color:#fff}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:14px}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14.5px}
+th,td{border-bottom:1px solid #d7dee6;padding:8px 6px;text-align:left;vertical-align:top}
+th{border-top:2px solid #1f2933;background:#f5f8fb}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>问卷数据分析自查清单</h1>
+<p class="small">毕业论文 / 课题 / 市场调研通用 · 2026-12 · SurveyStat 整理</p>
+
+<p>这份清单按论文里"数据分析"一章的顺序排。每一条后面是你应该看到的结果、以及常见的坑。全部做到，答辩时被问"你的数据怎么处理的"基本不会慌。</p>
+
+<h2>1. 数据清洗（先做，别跳）</h2>
+<ul>
+  <li><b>重复作答</b>：完全相同的整行记录要去掉，报告里写清楚删了几份。</li>
+  <li><b>直线作答</b>：同一量表的题全部选同一个选项（如 12 题全选 3）。这是明显的乱答，可剔除，但要写规则（如"同一维度所有题作答相同且题数≥3"）。</li>
+  <li><b>缺失值</b>：报告每个变量的缺失率。分析时说明用"成对删除"还是"整行删除"，并给出每个分析的 n。</li>
+  <li><b>反向题</b>：反向计分公式 = 最小分值 + 最大分值 − 原始分（5 点量表：6 − x）。<b>不处理反向题，信度会直接变负。</b></li>
+  <li><b>作答时间</b>（可选）：明显过短（如 &lt; 60 秒）的问卷可作为剔除依据之一，需说明。</li>
+</ul>
+
+<h2>2. 描述统计与样本特征</h2>
+<ul>
+  <li>人口学变量：频数 + 百分比（性别、年龄、学历等）；数值变量给均值/标准差/最小/最大。</li>
+  <li>量表题：均值、标准差、偏度、峰度；维度分 = 题项均分（反向题处理后可加总或取均值）。</li>
+  <li>常见坑：把 Likert 变量当连续变量用 parametric 方法——本科论文常见做法，但要在局限里说明。</li>
+</ul>
+
+<h2>3. 信度（Cronbach's α）</h2>
+<table>
+  <tr><th>指标</th><th>怎么看</th></tr>
+  <tr><td>α</td><td>≥ .70 可接受；≥ .80 良好；≥ .90 优秀。α &gt; .95 警惕题目重复</td></tr>
+  <tr><td>CITC（校正项总相关）</td><td>≥ .30 通常保留；&lt; .30 先检查题干是否反向/归属错维度</td></tr>
+  <tr><td>删除该项后的 α</td><td>明显高于当前 α 才考虑删题；删题必须有理论依据</td></tr>
+  <tr><td>McDonald's ω</td><td>α 的补充（不假设tau等价）；两者接近说明信度稳健</td></tr>
+</table>
+<div class="box">常见坑：只报一个总量表的 α。要<b>逐维度</b>报，再报总量表；每个维度的题项数不同，α 不可比。</div>
+
+<h2>4. 效度（KMO / Bartlett / EFA）</h2>
+<ul>
+  <li><b>KMO</b>：≥ .70 适合做因子分析；.60–.70 勉强；&lt; .60 不宜。</li>
+  <li><b>Bartlett 球形检验</b>：p &lt; .05 才继续；不显著说明变量间相关性不足。</li>
+  <li><b>探索性因子分析（EFA）</b>：常用主成分法 + 方差最大化正交旋转（varimax）；Kaiser 准则（特征值 &gt; 1）或固定因子数；载荷一般要求 ≥ .40（严格 .50）；累计方差解释率一般 ≥ 60%。</li>
+  <li><b>因子数要和理论维度对得上</b>：提取出 4 个因子但你只有 3 个维度 → 检查题项归属/反向题；别硬删数据凑结果。</li>
+  <li><b>共同方法偏差</b>：Harman 单因子检验——未旋转第一主成分解释率 &lt; 40% 视为可接受；超过就在局限里说明，并补程序控制或统计补救。</li>
+  <li>样本量：至少 5 倍题项数（最好 10 倍）；n=100 做 12 题 EFA 基本不够。</li>
+</ul>
+
+<h2>5. 差异检验（t 检验 / 方差分析 / 卡方）</h2>
+<ul>
+  <li>两组连续变量：t 检验（先看方差齐性 Levene；不齐用 Welch）。</li>
+  <li>三组及以上：单因素方差分析（ANOVA）+ 事后比较（Tukey HSD）；显著了才做事后。</li>
+  <li>两个分类变量：卡方检验（看期望频数 ≥ 5；不满足用 Fisher 精确检验）。</li>
+  <li><b>必须报效应量</b>：t 检验报 Cohen's d；ANOVA 报 η²（.01 小/.06 中/.14 大）；相关/卡方报 r/φ/Cramér's V。</li>
+</ul>
+
+<h2>6. 相关分析</h2>
+<ul>
+  <li>Pearson（正态/连续）或 Spearman（等级/偏态）；报 r、p、n；矩阵表 + 显著性星号。</li>
+  <li>相关不等于因果；r 的绝对值 .1/.3/.5 一般对应小/中/大。</li>
+</ul>
+
+<h2>7. 多元线性回归</h2>
+<ul>
+  <li>报告：R²、调整 R²、F(df1, df2)、p；每个自变量的 b、SE、β、t、p、95% CI。</li>
+  <li>共线性：VIF &lt; 5（严格 &lt; 3）；DW 接近 2 表示残差独立。</li>
+  <li>分类自变量要哑变量编码（k 类 → k−1 个哑变量）；连续变量可中心化后做交互。</li>
+</ul>
+
+<h2>8. 中介效应</h2>
+<ul>
+  <li>报 a 路径、b 路径、总效应 c、直接效应 c′；<b>间接效应</b>用 Bootstrap（常用 5000 次）的 95% 置信区间，<b>CI 不含 0 即显著</b>。</li>
+  <li>不要只靠"三步法"（Baron & Kenny）判断；Bootstrap CI 是现在审稿人更认的做法。</li>
+  <li>横截面数据的中介只能算"统计上支持"，不能证明因果——论文里要写清。</li>
+</ul>
+
+<h2>9. 调节效应</h2>
+<ul>
+  <li>连续自变量/调节变量先中心化；构造乘积项；报交互项的 b、t、p、ΔR²。</li>
+  <li>显著后画简单斜率：调节变量 −1SD / 均值 / +1SD 处，自变量对因变量的斜率。</li>
+  <li>不要只说"有调节"，要解释方向：高/低调节变量下，X→Y 的斜率谁更强。</li>
+</ul>
+
+<h2>10. 写作模板（可直接改）</h2>
+<div class="box">
+"对 X 量表的信度分析显示，Cronbach's α = 0.86（≥ 0.70），各题项 CITC 均大于 0.30，说明内部一致性良好。KMO = 0.86，Bartlett 球形检验 χ²(66) = 1588.97，p &lt; .001，适合进行因子分析。探索性因子分析提取 3 个因子，累计方差解释率为 69.27%。回归分析表明，服务品质（β = .18，p = .002）与满意度（β = .30，p &lt; .001）显著正向预测忠诚度，模型 R² = .16，F 检验显著。中介分析显示，间接效应为 0.090，Bootstrap 5000 次的 95% CI 为 [0.049, 0.138]，不包含 0，支持部分中介作用。"
+</div>
+
+<h2>11. 常见错误清单</h2>
+<ul>
+  <li>反向题没重编码 → α 变负 / 因子结构乱。</li>
+  <li>只有 p &lt; .05 的变量才报；不显著的不提 → 选择性报告。</li>
+  <li>把"不显著"说成"没有影响"（应为"未发现显著关联"）。</li>
+  <li>相关性/回归样本量每张表不一样，却不解释缺失处理。</li>
+  <li>EFA 与理论维度不一致，却硬写"验证了维度结构"。</li>
+  <li>用横截面数据下因果结论。</li>
+  <li>找代做"调显著" → 学术不端；抽查/盲审一旦发现，后果比写不好严重得多。</li>
+</ul>
+
+<div class="cta">
+  <b>想省掉上面这些手工步骤？</b><br>
+  问卷数据分析官 SurveyStat 把这些步骤做进一个本地工具：问卷星 xlsx 直接读，自动算 α/KMO/EFA/差异/相关/回归/中介/调节，输出 Word 三线表 + HTML 报告 + 图表；数据不上传，不编数据。<br>
+  <a href="./demo/report.html">看样例报告</a> · <a href="./buy.html">¥9.9 买断 / 人工代分析 ¥39.9</a> · <a href="./">产品页</a>
+</div>
+
+<p class="small">本清单为通用方法学提示，不替代你的导师/统计顾问意见；不同期刊/学校可能有具体规范。最后更新：2026-12-15。</p>
+</div>
+</body>
+</html>

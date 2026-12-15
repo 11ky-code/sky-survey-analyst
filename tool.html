@@ -291,6 +291,10 @@ footer p{margin:0 0 4px}
       <h3>建议</h3>
       <ul class="suggestions" id="suggestList"></ul>
       <p class="hint cleaning" id="cleanNote"></p>
+      <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <button type="button" id="copySummary" style="background:#28557d;color:#fff;border:none;border-radius:8px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer">复制体检摘要（带链接）</button>
+        <span class="small" id="copySummaryMsg"></span>
+      </div>
     </section>
 
     <section class="cta" id="cta" aria-labelledby="ctaTitle">
@@ -1846,6 +1850,24 @@ footer p{margin:0 0 4px}
 
   window.addEventListener('error', function (e) {
     if (e && e.message) setLoadMsg('脚本错误：' + e.message, false);
+  });
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('copySummary'); if(!btn) return;
+  btn.addEventListener('click', function(){
+    var res=window.__surveyLastResult;
+    if(!res){ document.getElementById('copySummaryMsg').textContent='先上传数据跑出结果'; return; }
+    var alphas=(res.reliability||[]).map(function(r){return r.scale+' α='+(r.alpha==null?'—':r.alpha.toFixed(3));}).join('、');
+    var kmo=(res.kmo==null)?'—':res.kmo.toFixed(3);
+    var bart='—';
+    if(res.bartlett){ var p=res.bartlett.p; bart='χ²('+res.bartlett.df+')='+res.bartlett.chi2.toFixed(2)+', p'+(p<0.001?'<0.001':'='+p.toFixed(3)); }
+    var harman=(res.harman==null)?'—':res.harman.toFixed(2)+'%';
+    var text='我做了个免费问卷数据体检：N='+res.n_used+'（清洗后）；'+alphas+'；KMO='+kmo+'；Bartlett '+bart+'；Harman 第一主成分 '+harman+'。\n免费在线测（不上传数据）：https://11ky-code.github.io/sky-survey-analyst/tool.html';
+    function ok(){ document.getElementById('copySummaryMsg').textContent='已复制，可粘贴到群里'; setTimeout(function(){document.getElementById('copySummaryMsg').textContent='';},3000); }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok).catch(function(){ window.prompt('复制下面的摘要：', text); }); }
+    else window.prompt('复制下面的摘要：', text);
   });
 })();
 </script>

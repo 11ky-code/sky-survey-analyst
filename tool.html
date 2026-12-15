@@ -329,6 +329,7 @@ footer p{margin:0 0 4px}
       <p class="hint cleaning" id="cleanNote"></p>
       <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
         <button type="button" id="copySummary" style="background:#28557d;color:#fff;border:none;border-radius:8px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer">复制体检摘要（带链接）</button>
+        <button type="button" id="saveCard" style="background:#fff;color:#28557d;border:1px solid #28557d;border-radius:8px;padding:9px 16px;font-size:14px;font-weight:700;cursor:pointer">保存结果卡片（发群/朋友圈）</button>
         <span class="small" id="copySummaryMsg"></span>
       </div>
     </section>
@@ -2320,6 +2321,70 @@ footer p{margin:0 0 4px}
     function ok(){ document.getElementById('copySummaryMsg').textContent='已复制，可粘贴到群里'; setTimeout(function(){document.getElementById('copySummaryMsg').textContent='';},3000); }
     if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok).catch(function(){ window.prompt('复制下面的摘要：', text); }); }
     else window.prompt('复制下面的摘要：', text);
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var btn=document.getElementById('saveCard'); if(!btn) return;
+  function drawCard(res, cb){
+    var W=1080,H=1440, c=document.createElement('canvas'); c.width=W; c.height=H;
+    var x=c.getContext('2d');
+    x.fillStyle='#f4f6f9'; x.fillRect(0,0,W,H);
+    x.fillStyle='#28557d'; x.fillRect(0,0,W,18);
+    x.fillStyle='#13202c'; x.font='700 54px "Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+    x.fillText('问卷数据体检',70,110);
+    x.fillStyle='#5b6770'; x.font='400 30px "Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+    x.fillText('Cronbach α · KMO · Bartlett · Harman · EFA',72,160);
+    x.fillStyle='#1f2933'; x.font='700 78px "Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+    x.fillText('N = '+res.n_used,70,260);
+    x.fillStyle='#5b6770'; x.font='400 26px "Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+    x.fillText('清洗后有效样本（原始 '+res.n_raw+'，重复 '+res.duplicates+' / 直线 '+res.straightliners+' 已剔除）',72,300);
+    var y=390;
+    x.fillStyle='#28557d'; x.font='700 34px "Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+    x.fillText('逐维度 Cronbach α',70,y); y+=52;
+    x.font='400 30px "Noto Sans CJK SC","Microsoft YaHei",sans-serif'; x.fillStyle='#1f2933';
+    (res.reliability||[]).slice(0,4).forEach(function(r){
+      var a=(r.alpha==null)?'无法计算':r.alpha.toFixed(3);
+      x.fillText((r.scale||'').slice(0,14)+'　α = '+a+'　（n='+r.n+'）',86,y); y+=44;
+    });
+    y+=24; x.fillStyle='#28557d'; x.font='700 34px "Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+    x.fillText('效度与前置检验',70,y); y+=52;
+    x.font='400 30px "Noto Sans CJK SC","Microsoft YaHei",sans-serif'; x.fillStyle='#1f2933';
+    var kmo=(res.kmo==null)?'不适用':res.kmo.toFixed(3);
+    var bart='不适用'; if(res.bartlett){bart='χ²('+res.bartlett.df+')='+res.bartlett.chi2.toFixed(2)+'，p '+(res.bartlett.p<0.001?'< 0.001':'= '+res.bartlett.p.toFixed(3));}
+    var harm=(res.harman==null)?'不适用':res.harman.toFixed(2)+'%';
+    x.fillText('KMO = '+kmo,86,y); y+=42;
+    x.fillText('Bartlett '+bart,86,y); y+=42;
+    x.fillText('Harman 第一主成分 = '+harm,86,y); y+=42;
+    if(res.efa){ x.fillText('EFA：'+res.efa.n_factors+' 个因子，累计方差 '+res.efa.cumulative_variance.toFixed(2)+'%',86,y); y+=42; }
+    // URL + QR at bottom
+    x.fillStyle='#eef4fa'; x.fillRect(0,1200,W,240);
+    x.fillStyle='#13202c'; x.font='700 30px "Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+    x.fillText('免费在线体检（浏览器本地计算，不上传）',70,1260);
+    x.fillStyle='#28557d'; x.font='400 25px "Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+    x.fillText('11ky-code.github.io/sky-survey-analyst/tool.html',70,1305);
+    x.fillStyle='#5b6770'; x.font='400 23px "Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+    x.fillText('完整报告（EFA/差异/相关/回归/中介/调节 + Word 三线表）：页面里有 ¥39.9 代分析',70,1352);
+    var qr=new Image();
+    qr.onload=function(){ x.drawImage(qr,850,1220,150,150); cb(c); };
+    qr.onerror=function(){ cb(c); };
+    qr.src='./assets/tool-qr.png';
+  }
+  btn.addEventListener('click', function(){
+    var res=window.__surveyLastResult;
+    if(!res){ document.getElementById('copySummaryMsg').textContent='先上传数据跑出结果'; return; }
+    document.getElementById('copySummaryMsg').textContent='生成卡片中…';
+    drawCard(res, function(c){
+      c.toBlob(function(blob){
+        if(!blob){ document.getElementById('copySummaryMsg').textContent='生成失败，请截图'; return; }
+        var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='survey-check-card.png'; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+        document.getElementById('copySummaryMsg').textContent='已保存卡片，可发群/朋友圈';
+        setTimeout(function(){ document.getElementById('copySummaryMsg').textContent=''; }, 4000);
+      },'image/png');
+    });
   });
 })();
 </script>

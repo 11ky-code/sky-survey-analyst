@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>中介效应怎么做：Bootstrap 5000 次、间接效应 CI 与三步法的坑 · SurveyStat</title>
+<meta name="description" content="中介效应检验：Bootstrap 5000 次、95% CI 不含 0 的判读、a/b/c′ 路径报告、SPSS PROCESS Model 4，以及三步法的常见误用与合成示例。">
+<link rel="canonical" href="https://11ky-code.github.io/sky-survey-analyst/qa/mediation-bootstrap.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:#1f2933;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.85}
+.wrap{max-width:840px;margin:0 auto;padding:28px 22px 56px;background:#fff}
+.crumb{font-size:14px;margin-bottom:14px;color:#5b6770}
+.crumb a{color:#28557d;text-decoration:none;margin-right:14px;white-space:nowrap}
+h1{font-size:28px;line-height:1.4;margin:4px 0 6px;color:#16222e}
+h2{font-size:20px;margin:30px 0 8px;border-left:4px solid #28557d;padding-left:10px}
+h3{font-size:17px;margin:18px 0 4px}
+p,li{font-size:15.5px;color:#2f3a44}
+ul,ol{padding-left:22px}
+.small{color:#5b6770;font-size:13.5px}
+.box{background:#f5f8fb;border:1px solid #d7dee6;border-radius:10px;padding:12px 16px;margin:14px 0}
+.formula{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:10px 14px;font-family:Consolas,Menlo,monospace;font-size:14.5px;overflow-x:auto;margin:10px 0}
+.warn{background:#fff7ec;border:1px solid #e9d3b0;border-radius:10px;padding:12px 16px;margin:14px 0}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:14px}
+pre{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;padding:0}
+.table-wrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid #d7dee6;padding:8px 8px;text-align:left;vertical-align:top}
+th{border-top:2px solid #1f2933;background:#f5f8fb;font-weight:600}
+.note{color:#5b6770;font-size:13.5px;margin:4px 0 0}
+.rel a{color:#28557d}
+.cta-line{background:#f5f8fb;border:1px solid #d7dee6;border-left:4px solid #28557d;border-radius:8px;padding:10px 14px;margin:26px 0 10px;font-size:14.5px}
+.cta-line a{color:#28557d}
+.disclaimer{color:#5b6770;font-size:13.5px}
+@media (max-width:600px){.wrap{padding:18px 15px 44px}h1{font-size:23px}h2{font-size:18px}p,li{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb" aria-label="页面导航"><a href="../index.html">← 返回产品页</a><a href="../checklist.html">自查清单</a><a href="../demo/report.html">样例报告</a></nav>
+<h1>中介效应怎么做：Bootstrap 5000 次、间接效应 CI 与三步法的坑</h1>
+
+<p class="small">中介与调节 · 示例数据均为合成</p>
+<p>中介效应回答的是“X 为什么会影响 Y”：X 先改变 M，M 再改变 Y。它需要理论支撑，不是跑一次软件就能“发现”的。下面说清当前更被接受的做法，以及三步法容易踩的坑。</p>
+
+<h2>模型与符号</h2>
+<div class="formula">X → M → Y　｜　间接效应 = a × b　｜　总效应 c = c′ + a·b</div>
+<p>a 是 X 对 M 的效应；b 是控制 X 后 M 对 Y 的效应；c′ 是控制 M 后 X 对 Y 的直接效应；c 是不含 M 时的总效应。模型里要不要放控制变量，要基于理论与文献，并在所有路径中保持一致。</p>
+
+<h2>推荐做法</h2>
+<ol>
+<li>先写清理论机制：为什么 X 会先改变 M，再由 M 影响 Y。</li>
+<li>用 Bootstrap 检验间接效应 ab：常用 5000 次（也可 10000 次），取 95% 置信区间；使用偏差校正（BC）或百分位（percentile）CI，并在文中写明。</li>
+<li>看 a、b 的系数与显著性，但间接效应的推断以 Bootstrap CI 为准。</li>
+<li>CI 不包含 0：统计上支持中介效应；CI 包含 0：未发现显著间接效应（不等于“没有效应”，可能受样本量限制）。</li>
+<li>报告 a、b、c′、c 以及 ab 的点估计、Boot SE、95% CI；设置随机种子以保证结果可重复。</li>
+</ol>
+<p>SPSS 可用 PROCESS 宏的 Model 4，R 用 lavaan/mediation，Python 可用 pingouin 或自定义 Bootstrap。报告表格建议列：路径 / 系数 / SE / t 或 z / p / 95% CI；间接效应单独一行，注明 Boot SE 与 Boot CI。</p>
+
+<h2>三步法的坑</h2>
+<ul>
+<li><b>先要求总效应 c 显著</b>：不必要。总效应不显著时，间接效应仍可能显著（Hayes, 2009；Zhao et al., 2010）。c 不显著就停止，会漏掉真实的中介。</li>
+<li><b>用 c′ 不显著判定“完全中介”</b>：不显著只是“未能拒绝直接效应为 0”，不等于直接效应真的为 0；样本量低时尤其不可靠。而且当 ab 与 c′ 方向相反时，总效应可能接近 0，即“不一致中介”。现在较少使用“完全/部分中介”的二分说法，直接报告直接效应、间接效应及 CI 更稳妥。</li>
+<li><b>三步法当唯一检验</b>：逐年检验的统计功效低，Bootstrap 更直接。</li>
+<li><b>控制变量不一致</b>：不同模型里换控制变量，a、b、c′ 就不可比。</li>
+<li><b>因果语言</b>：即使是 Bootstrap，横截面数据也只能说“与中介机制一致”，证明时间顺序需要纵向设计或实验。</li>
+</ul>
+
+<h2>合成示例</h2>
+<div class="box">“以 X 为自变量、M 为中介、Y 为因变量，Bootstrap 5000 次（偏差校正 95% CI）。结果显示：a = 0.46，SE = 0.06，p &lt; .001；b = 0.38，SE = 0.07，p &lt; .001；间接效应 ab = 0.175，Boot SE = 0.043，95% CI [0.097, 0.268]，不包含 0；直接效应 c′ = 0.14，p = .063；总效应 c = 0.32，p &lt; .001。结果与 M 起中介作用的假设一致。由于是横截面数据，不能作因果推断。”n = 240，以上为合成示例。</div>
+
+<h2>样本量与稳健性</h2>
+<ul>
+<li>中介效应检验的效能取决于 a、b 路径大小；样本量小、效应弱时，CI 容易包含 0。可用 Monte Carlo 模拟估计所需样本量，或参考在相同设计下已发表研究的样本量。</li>
+<li>缺失值处理方式要一致；删除案例后各模型 n 相同，否则路径系数不在同一数据集上。</li>
+<li>有测量误差时，潜变量中介模型（SEM）比观测变量回归更少偏差。</li>
+<li>稳健性：换 Bootstrap 次数/CI 类型、加/减控制变量、换测量指标，结论方向是否一致。</li>
+</ul>
+
+
+<h2>别和调节搞混</h2>
+<p>中介关心“X 影响 Y 的机制（通过 M）”，调节关心“X 对 Y 的影响在什么条件（W 水平）下更强或更弱”。回归里加入交互项并检验其系数，才是调节；只放 W 的主效应不是。两者可以同时存在（有调节的中介，PROCESS 的 Model 7/8 等），但要有清楚的理论假设，不要一次把所有变量都塞进模型。</p>
+<p>多重中介（并行或链式）要报告每条间接路径的 Bootstrap CI，并说明理论上的区分。样本量不足时，模型越复杂估计越不稳定，宁可少而清楚。</p>
+
+<h2>相关阅读</h2>
+<ul class="rel">
+<li><a href="moderation-simple-slopes.html">调节效应与简单斜率</a></li><li><a href="multiple-regression-table.html">多元回归结果表怎么看、怎么写</a></li><li><a href="thesis-data-analysis-section.html">毕业论文“数据分析”一节怎么写</a></li>
+</ul>
+<p class="cta-line">需要现成工具时再看：<a href="../demo/report.html">样例报告</a> · <a href="../buy.html">SurveyStat（¥9.9 买断，另有人工代分析 ¥39.9）</a> · <a href="../checklist.html">免费自查清单</a>。上面所有步骤都可以自己手工完成。</p>
+<p class="small disclaimer">统计结论仅供研究参考，不替代导师/统计顾问意见。</p>
+</div>
+</body>
+</html>

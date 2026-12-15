@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>调节效应与简单斜率：中心化、交互项和 −1SD/+1SD · SurveyStat</title>
+<meta name="description" content="调节效应检验：中心化与交互项构造、ΔR² 报告、简单斜率在 −1SD/均值/+1SD 的算法、PROCESS Model 1 与合成示例，以及连续变量不要二分。">
+<link rel="canonical" href="https://11ky-code.github.io/sky-survey-analyst/qa/moderation-simple-slopes.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:#1f2933;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.85}
+.wrap{max-width:840px;margin:0 auto;padding:28px 22px 56px;background:#fff}
+.crumb{font-size:14px;margin-bottom:14px;color:#5b6770}
+.crumb a{color:#28557d;text-decoration:none;margin-right:14px;white-space:nowrap}
+h1{font-size:28px;line-height:1.4;margin:4px 0 6px;color:#16222e}
+h2{font-size:20px;margin:30px 0 8px;border-left:4px solid #28557d;padding-left:10px}
+h3{font-size:17px;margin:18px 0 4px}
+p,li{font-size:15.5px;color:#2f3a44}
+ul,ol{padding-left:22px}
+.small{color:#5b6770;font-size:13.5px}
+.box{background:#f5f8fb;border:1px solid #d7dee6;border-radius:10px;padding:12px 16px;margin:14px 0}
+.formula{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:10px 14px;font-family:Consolas,Menlo,monospace;font-size:14.5px;overflow-x:auto;margin:10px 0}
+.warn{background:#fff7ec;border:1px solid #e9d3b0;border-radius:10px;padding:12px 16px;margin:14px 0}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:14px}
+pre{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;padding:0}
+.table-wrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid #d7dee6;padding:8px 8px;text-align:left;vertical-align:top}
+th{border-top:2px solid #1f2933;background:#f5f8fb;font-weight:600}
+.note{color:#5b6770;font-size:13.5px;margin:4px 0 0}
+.rel a{color:#28557d}
+.cta-line{background:#f5f8fb;border:1px solid #d7dee6;border-left:4px solid #28557d;border-radius:8px;padding:10px 14px;margin:26px 0 10px;font-size:14.5px}
+.cta-line a{color:#28557d}
+.disclaimer{color:#5b6770;font-size:13.5px}
+@media (max-width:600px){.wrap{padding:18px 15px 44px}h1{font-size:23px}h2{font-size:18px}p,li{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb" aria-label="页面导航"><a href="../index.html">← 返回产品页</a><a href="../checklist.html">自查清单</a><a href="../demo/report.html">样例报告</a></nav>
+<h1>调节效应与简单斜率：中心化、交互项和 −1SD/+1SD</h1>
+
+<p class="small">中介与调节 · 示例数据均为合成</p>
+<p>调节效应不是“按某个变量分组再比较”，而是问：X 对 Y 的效应，是否随 W 的水平变化？核心是检验交互项，然后用简单斜率把“怎么变”说清楚。以下按“建模—检验—解释”三步走。</p>
+
+<h2>模型</h2>
+<div class="formula">Y = b₀ + b₁X + b₂W + b₃XW + e</div>
+<p>b₃ 是交互项系数，也是调节效应的核心：b₃ 显著且不为 0，说明 X 对 Y 的斜率随 W 改变。b₁ 是 W = 0（若已中心化，即 W 取均值）时 X 的效应；b₂ 是 X = 0（或取均值）时 W 的效应。不要把 b₁ 或 b₂ 的显著性当作调节假设的检验结果，调节假设看 b₃。</p>
+
+<h2>中心化与交互项</h2>
+<p>把 X、W 各自减去均值（X′ = X − Mx，W′ = W − Mw），再用 X′ × W′ 构造乘积项。中心化有两个好处：降低 X、W 与交互项之间的非本质共线性；让低阶项更可解释。它不改变 b₃ 的数值与检验（数学上等价），也不会“制造”调节效应。需要比较不同变量相对作用时，可再做标准化（z 分数），并写明是否中心化/标准化。</p>
+<div class="warn">连续调节变量不要按中位数切成“高/低”两组再比较。二分会损失信息、降低检验力，并可能扭曲交互效应（MacCallum et al., 2002）；如果 W 本身是分类变量，才用哑变量编码（k 个类别编 k−1 个），再与 X 构造交互项。</div>
+
+<h2>分层回归与报告</h2>
+<p>第一层放控制变量、X、W；第二层加入 XW。报告两层模型的决定系数变化：ΔR²、ΔF 及其显著性，再报告 b₃、SE、t、p 和 95% CI。控制变量在各步保持一致。</p>
+<p><b>合成示例</b>：n = 276，已对 X、W 中心化并按 SD 缩放。加入交互项后 ΔR² = .025，ΔF(1, 269) = 6.92，p = .009；b₃ = 0.21，SE = 0.08，t = 2.63，p = .009。说明 W 水平越高，X→Y 的正向斜率越大。</p>
+
+<h2>简单斜率</h2>
+<div class="formula">在 W = w 处，X → Y 的斜率 = b₁ + b₃·w</div>
+<p>通常取 W 的均值 −1SD、均值、+1SD 三个点，分别报告斜率、SE、t、p。若有控制变量，仍是在同样控制下计算。</p>
+<div class="table-wrap"><table>
+<tr><th>W 水平</th><th>斜率 b</th><th>SE</th><th>t</th><th>p</th></tr>
+<tr><td>−1SD</td><td>0.09</td><td>0.071</td><td>1.27</td><td>.205</td></tr>
+<tr><td>均值</td><td>0.30</td><td>0.058</td><td>5.17</td><td>&lt; .001</td></tr>
+<tr><td>+1SD</td><td>0.51</td><td>0.085</td><td>6.00</td><td>&lt; .001</td></tr>
+</table></div>
+<p class="note">合成示例：b₁ = 0.30，b₃ = 0.21，W 已中心化并按 SD 缩放；与上文模型数字一致。</p>
+<p>把结果画成图：横轴为 X，纵轴为 Y，画三条线分别对应 W 的低、中、高。图上标出斜率与显著性。若想找“从哪个 W 值开始斜率显著”，可用 Johnson-Neyman 法；论文里报告显著区间即可，不必展开算法细节。</p>
+
+<h2>软件操作与写作</h2>
+<ul>
+<li>SPSS：先计算中心化变量与乘积项，再做分层回归；PROCESS 的 Model 1 可直接检验 X×W，按所用版本的说明设置中心化，并勾选简单斜率/绘图。</li>
+<li>R：<code>lm(Y ~ Xc*Wc + controls)</code>，简单斜率可用 interactions、emmeans 等包。</li>
+<li>结果段写清：研究问题、变量如何编码与中心化、ΔR²、b₃、简单斜率模式、图的含义。</li>
+<li>解释方向要具体：“高 W 时 X→Y 斜率更大（b = 0.51，p &lt; .001），低 W 时不显著（b = 0.09，p = .205）”，而不是只说“存在调节作用”。</li>
+</ul>
+
+<h2>常见问题</h2>
+<ul>
+<li>只报交互项显著、不报简单斜率，读者不知道调节的方向。</li>
+<li>把“分组回归分别显著”当作调节证据；应直接检验交互项。</li>
+<li>交互项不显著就宣称“没有调节”过于绝对，可能是效能不足。</li>
+<li>把调节说成中介，或宣称“调节了中介”却没有检验有调节的中介模型。</li>
+<li>横截面数据只能说明“统计上存在交互关联”，因果推断要谨慎。</li>
+</ul>
+
+
+<h2>效能与报告细节</h2>
+<p>交互项的检验效能通常低于主效应，所需样本更大；交互不显著时，报告系数、CI 和简单斜率，不要写“呈边缘显著的趋势”这类模糊表述。中心化不是万能药：如果变量尺度差异很大，先检查录入错误与异常值。简单斜率图的纵轴范围从实际数据出发即可，但要在图注写明坐标范围，避免视觉夸张。若 W 是分类变量，报告各组简单斜率并在图中分线；文中写清每组样本量。</p>
+
+<h2>相关阅读</h2>
+<ul class="rel">
+<li><a href="mediation-bootstrap.html">中介效应怎么做：Bootstrap 5000 次与间接效应 CI</a></li><li><a href="multiple-regression-table.html">多元回归结果表怎么看、怎么写</a></li><li><a href="thesis-data-analysis-section.html">毕业论文“数据分析”一节怎么写</a></li>
+</ul>
+<p class="cta-line">需要现成工具时再看：<a href="../demo/report.html">样例报告</a> · <a href="../buy.html">SurveyStat（¥9.9 买断，另有人工代分析 ¥39.9）</a> · <a href="../checklist.html">免费自查清单</a>。上面所有步骤都可以自己手工完成。</p>
+<p class="small disclaimer">统计结论仅供研究参考，不替代导师/统计顾问意见。</p>
+</div>
+</body>
+</html>

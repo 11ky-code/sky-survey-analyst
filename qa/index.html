@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>问卷数据分析问答与教程（12 篇）· SurveyStat</title>
+<meta name="description" content="问卷与量表数据分析的 12 篇中文问答教程：Cronbach's α、KMO 与 Bartlett、EFA、反向题、t 检验/ANOVA/卡方、中介 Bootstrap、调节与简单斜率、多元回归表、Harman 检验、问卷星数据清洗、样本量与论文数据分析写法。">
+<link rel="canonical" href="https://11ky-code.github.io/sky-survey-analyst/qa/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:#1f2933;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.85}
+.wrap{max-width:840px;margin:0 auto;padding:28px 22px 56px;background:#fff}
+.crumb{font-size:14px;margin-bottom:14px;color:#5b6770}
+.crumb a{color:#28557d;text-decoration:none;margin-right:14px;white-space:nowrap}
+h1{font-size:28px;line-height:1.4;margin:4px 0 6px;color:#16222e}
+h2{font-size:20px;margin:30px 0 8px;border-left:4px solid #28557d;padding-left:10px}
+h3{font-size:17px;margin:18px 0 4px}
+p,li{font-size:15.5px;color:#2f3a44}
+ul,ol{padding-left:22px}
+.small{color:#5b6770;font-size:13.5px}
+.box{background:#f5f8fb;border:1px solid #d7dee6;border-radius:10px;padding:12px 16px;margin:14px 0}
+.formula{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:10px 14px;font-family:Consolas,Menlo,monospace;font-size:14.5px;overflow-x:auto;margin:10px 0}
+.warn{background:#fff7ec;border:1px solid #e9d3b0;border-radius:10px;padding:12px 16px;margin:14px 0}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:14px}
+pre{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;padding:0}
+.table-wrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid #d7dee6;padding:8px 8px;text-align:left;vertical-align:top}
+th{border-top:2px solid #1f2933;background:#f5f8fb;font-weight:600}
+.note{color:#5b6770;font-size:13.5px;margin:4px 0 0}
+.rel a{color:#28557d}
+.cta-line{background:#f5f8fb;border:1px solid #d7dee6;border-left:4px solid #28557d;border-radius:8px;padding:10px 14px;margin:26px 0 10px;font-size:14.5px}
+.cta-line a{color:#28557d}
+.disclaimer{color:#5b6770;font-size:13.5px}
+@media (max-width:600px){.wrap{padding:18px 15px 44px}h1{font-size:23px}h2{font-size:18px}p,li{font-size:15px}}
+
+.qa-list{list-style:none;padding:0;margin:18px 0}
+.card{border:1px solid #d7dee6;border-radius:10px;padding:14px 16px;margin:12px 0;background:#fbfcfd}
+.card a{color:#28557d;text-decoration:none;font-size:17px}
+.card p{margin:6px 0 0;font-size:14.5px;color:#4b5862}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb" aria-label="页面导航"><a href="../index.html">← 返回产品页</a><a href="../checklist.html">自查清单</a><a href="../demo/report.html">样例报告</a></nav>
+<h1>问卷数据分析问答与教程</h1>
+<p class="small">12 篇 · 写作日期 2026-12 · 示例数据均为合成</p>
+<p>这里把问卷/量表数据分析里最常被问到的问题拆成 12 篇短文，每篇都给可操作的步骤、判断标准和示例表格。适合正在写毕业论文、课程论文或做课题调研的人按需查阅。</p>
+<h2>全部文章</h2>
+<ol class="qa-list">
+<li class="card"><a href="cronbach-alpha-below-07.html"><b>Cronbach&#x27;s α 低于 0.7 怎么办：排查步骤与处理</b></a><p>Cronbach&#x27;s α 低于 0.7 不一定要删题。按反向题、维度拆分、CITC、删除后 α、题项数量逐步排查，附合成示例表格与论文写法。</p></li>
+<li class="card"><a href="kmo-bartlett-guide.html"><b>KMO 和 Bartlett 球形检验怎么看：门槛、样本量与使用边界</b></a><p>KMO 0.6/0.7 怎么判读，Bartlett 显著是否就适合因子分析，样本量要多少，哪些情况不该做因子分析；含合成示例与报告句式。</p></li>
+<li class="card"><a href="efa-step-by-step.html"><b>探索性因子分析（EFA）怎么做：主成分、varimax、因子数与载荷</b></a><p>EFA 全流程：数据准备、KMO/Bartlett、主成分+方差最大化旋转、因子数选择（特征值/碎石图/理论）、载荷标准、累计方差与合成示例报表。</p></li>
+<li class="card"><a href="reverse-coded-items.html"><b>反向题怎么计分：公式、常见错误与 α 变负</b></a><p>反向题计分公式（6−x / 8−x）、常见错误、α 变负的排查，以及 Excel/SPSS/R/Python 操作与合成示例。</p></li>
+<li class="card"><a href="t-test-anova-chi-square.html"><b>t 检验、方差分析、卡方怎么选：决策表与效应量</b></a><p>两组连续变量 t 检验（Levene/Welch）、三组以上 ANOVA + Tukey、分类变量卡方与 Fisher 精确检验，附 Cohen&#x27;s d、η²、Cramér&#x27;s V 与合成示例。</p></li>
+<li class="card"><a href="mediation-bootstrap.html"><b>中介效应怎么做：Bootstrap 5000 次、间接效应 CI 与三步法的坑</b></a><p>中介效应检验：Bootstrap 5000 次、95% CI 不含 0 的判读、a/b/c′ 路径报告、SPSS PROCESS Model 4，以及三步法的常见误用与合成示例。</p></li>
+<li class="card"><a href="moderation-simple-slopes.html"><b>调节效应与简单斜率：中心化、交互项和 −1SD/+1SD</b></a><p>调节效应检验：中心化与交互项构造、ΔR² 报告、简单斜率在 −1SD/均值/+1SD 的算法、PROCESS Model 1 与合成示例，以及连续变量不要二分。</p></li>
+<li class="card"><a href="multiple-regression-table.html"><b>多元回归结果表怎么看、怎么写：β、R²、调整 R²、VIF、DW</b></a><p>多元线性回归报告清单：R²/调整 R²、F、B/β/SE/t/p/95%CI、VIF 与 DW，三线表示例、残差诊断与常见误读（含合成示例）。</p></li>
+<li class="card"><a href="harman-single-factor-test.html"><b>共同方法偏差的 Harman 单因子检验：40% 阈值与超过怎么办</b></a><p>Harman 单因子检验怎么做（未旋转主成分）、40% 阈值怎么读、为什么它只是弱检验、超过 40% 的处理与写作句式（合成示例）。</p></li>
+<li class="card"><a href="wenjuanxing-export-cleaning.html"><b>问卷星导出数据怎么分析：两行表头、文本选项与清洗步骤</b></a><p>问卷星 xlsx/CSV 导出后的结构、两行表头与文本选项处理、无效问卷清洗、反向题与缺失值，附 Python 读取示例与本地工具路线。</p></li>
+<li class="card"><a href="sample-size-questionnaire.html"><b>问卷需要多少样本量：5–10 倍法则、组别与因子分析</b></a><p>问卷样本量估算：题项 5–10 倍、t 检验/ANOVA/相关/回归/因子分析所需样本、G*Power 与经验法则的局限，附合成计算示例。</p></li>
+<li class="card"><a href="thesis-data-analysis-section.html"><b>毕业论文“数据分析”一节怎么写：结构、表格范式与答辩问题</b></a><p>问卷论文数据分析章节写法：小节顺序、三线表范式、结果叙述句式、常见的答辩/退稿问题与可改写示例（合成示例）。</p></li>
+</ol>
+<p class="cta-line">需要现成工具时再看：<a href="../demo/report.html">样例报告</a> · <a href="../buy.html">SurveyStat（¥9.9 买断，另有人工代分析 ¥39.9）</a> · <a href="../checklist.html">免费自查清单</a>。文中所有步骤都可以自己手工完成。</p>
+<p class="small disclaimer">统计结论仅供研究参考，不替代导师/统计顾问意见。</p>
+</div>
+</body>
+</html>

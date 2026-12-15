@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>反向题怎么计分：公式、常见错误与 α 变负 · SurveyStat</title>
+<meta name="description" content="反向题计分公式（6−x / 8−x）、常见错误、α 变负的排查，以及 Excel/SPSS/R/Python 操作与合成示例。">
+<link rel="canonical" href="https://11ky-code.github.io/sky-survey-analyst/qa/reverse-coded-items.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:#1f2933;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.85}
+.wrap{max-width:840px;margin:0 auto;padding:28px 22px 56px;background:#fff}
+.crumb{font-size:14px;margin-bottom:14px;color:#5b6770}
+.crumb a{color:#28557d;text-decoration:none;margin-right:14px;white-space:nowrap}
+h1{font-size:28px;line-height:1.4;margin:4px 0 6px;color:#16222e}
+h2{font-size:20px;margin:30px 0 8px;border-left:4px solid #28557d;padding-left:10px}
+h3{font-size:17px;margin:18px 0 4px}
+p,li{font-size:15.5px;color:#2f3a44}
+ul,ol{padding-left:22px}
+.small{color:#5b6770;font-size:13.5px}
+.box{background:#f5f8fb;border:1px solid #d7dee6;border-radius:10px;padding:12px 16px;margin:14px 0}
+.formula{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:10px 14px;font-family:Consolas,Menlo,monospace;font-size:14.5px;overflow-x:auto;margin:10px 0}
+.warn{background:#fff7ec;border:1px solid #e9d3b0;border-radius:10px;padding:12px 16px;margin:14px 0}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:14px}
+pre{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;padding:0}
+.table-wrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid #d7dee6;padding:8px 8px;text-align:left;vertical-align:top}
+th{border-top:2px solid #1f2933;background:#f5f8fb;font-weight:600}
+.note{color:#5b6770;font-size:13.5px;margin:4px 0 0}
+.rel a{color:#28557d}
+.cta-line{background:#f5f8fb;border:1px solid #d7dee6;border-left:4px solid #28557d;border-radius:8px;padding:10px 14px;margin:26px 0 10px;font-size:14.5px}
+.cta-line a{color:#28557d}
+.disclaimer{color:#5b6770;font-size:13.5px}
+@media (max-width:600px){.wrap{padding:18px 15px 44px}h1{font-size:23px}h2{font-size:18px}p,li{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb" aria-label="页面导航"><a href="../index.html">← 返回产品页</a><a href="../checklist.html">自查清单</a><a href="../demo/report.html">样例报告</a></nav>
+<h1>反向题怎么计分：公式、常见错误与 α 变负</h1>
+
+<p class="small">数据准备 · 示例数据均为合成</p>
+<p>反向题（反向表述的题项）不处理，是最常见的低级错误之一：它会让题总相关变负、α 掉到很低甚至为负，也会把因子结构搅乱。处理本身很简单，难的是别忘了、别做错、别做两次。</p>
+
+<h2>公式：min + max − x</h2>
+<div class="formula">反向计分 = 最小分值 + 最大分值 − 原始分</div>
+<p>5 点量表（1–5）就是 <b>6 − x</b>。7 点量表（1–7）是 <b>8 − x</b>；4 点量表是 5 − x。若量表从 0 开始，则用 10 − x（0–10 时）等对应公式，先看清量表端点。</p>
+<div class="table-wrap"><table>
+<tr><th>原始分（1–5）</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><th>反向计分</th><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr>
+</table></div>
+
+<h2>常见错误</h2>
+<ol>
+<li><b>忘记反向</b>：未处理时，反向题的 CITC 常接近 0 或为负，α 明显下降甚至为负。</li>
+<li><b>公式写错</b>：5 点量表却用 5 − x，会得到 0–4 分，与正向题不在同一量纲上。</li>
+<li><b>把正向题也反向</b>：只对反向表述的题操作，先逐题确认题干。</li>
+<li><b>反向两次</b>：等于恢复原样，常见于多人协作、边做边忘。</li>
+<li><b>不同点数量表混用公式</b>：一份问卷里既有 5 点又有 7 点，分别按各自端点转换。</li>
+<li><b>缺失值被算出结果</b>：缺失或“不适用”不能直接代入公式（如 6 − 空白被当成 6），先转为缺失再计算。</li>
+<li><b>只在输出里改了，分析用的数据没改</b>：确保后续 α、EFA、回归用的都是新变量。</li>
+</ol>
+
+<h2>α 变负：先查这一项</h2>
+<p><b>合成示例</b>：6 题 5 点量表，其中第 3、5 题为反向题。未处理时，第 3、5 题 CITC 分别为 −.28、−.31，α = .19；按 6 − x 转换后，α = .83，各题 CITC 均高于 .30。n = 180。</p>
+<p>反过来，如果重编码后 α 仍然低，就要查：该题是否根本不是反向题、题干是否有双重否定、题目是否测了别的维度、是否存在直线作答。</p>
+
+<h2>怎么做（选一种）</h2>
+<ul>
+<li><b>Excel</b>：在新列输入 <code>=6-B2</code>（B2 为原始分），向下填充；建议保留原始列，新列命名如 Q3r。</li>
+<li><b>SPSS</b>：转换 → 重新编码为不同变量（或“计算变量”），把新变量命名为 Q3r；不要覆盖原变量。</li>
+<li><b>R</b>：<code>df$Q3r &lt;- 6 - df$Q3</code>。</li>
+<li><b>Python</b>：<code>df["Q3r"] = 6 - df["Q3"]</code>。</li>
+</ul>
+<p>转换后核对：新变量的取值范围应与正向题一致（如都是 1–5），均值方向也与正向题同向。最后在论文方法部分写明“第 3、5 题采用反向计分，转换后纳入分析”。</p>
+
+<h2>重编码后还是不理想</h2>
+<ul>
+<li>反向题措辞绕（多重否定）会产生方法效应，即使重编码后 CITC 仍低；必要时在修订量表时简化题干。</li>
+<li>若该题在理论上重要，可保留并在局限中说明；若删题，说明是内容原因而非单纯为了 α。</li>
+<li>报告时给出转换前后的描述性统计或 α 对比，是加分项。</li>
+</ul>
+<div class="box">“量表含 2 道反向计分题（第 3、5 题），按 6 − 原始分转换后纳入分析。转换前 α = .19，第 3、5 题 CITC 为负；转换后 α = .83，各题 CITC 均高于 .30。”以上为合成示例。</div>
+
+
+<h2>怎么识别反向题</h2>
+<p>反向题通常含有否定或相反方向的表述，例如“我觉得这项服务没有什么用”“我不会再向朋友推荐”。但不能只靠“不”“没有”这类词判断：有些题是否定式提问但仍是正向测量，有些题是双重否定。最稳妥的做法是回到量表原本的维度定义，逐题判断“同意”是表示该构念更高还是更低，并与同维度其他题比较方向。预测试时，反向题若与同维度题目相关为负，就是提醒。</p>
+<p>反向题也不宜太多。过多反向表述会增加阅读负担、产生方法效应，让因子分析出现所谓的“反向题因子”。若反向题超过总题目的三分之一，修订时可以考虑减少，或在方法部分说明。</p>
+
+<h2>相关阅读</h2>
+<ul class="rel">
+<li><a href="cronbach-alpha-below-07.html">Cronbach&#x27;s α 低于 0.7 怎么办</a></li><li><a href="wenjuanxing-export-cleaning.html">问卷星导出数据怎么分析</a></li><li><a href="thesis-data-analysis-section.html">毕业论文“数据分析”一节怎么写</a></li>
+</ul>
+<p class="cta-line">需要现成工具时再看：<a href="../demo/report.html">样例报告</a> · <a href="../buy.html">SurveyStat（¥9.9 买断，另有人工代分析 ¥39.9）</a> · <a href="../checklist.html">免费自查清单</a>。上面所有步骤都可以自己手工完成。</p>
+<p class="small disclaimer">统计结论仅供研究参考，不替代导师/统计顾问意见。</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>探索性因子分析（EFA）怎么做：主成分、varimax、因子数与载荷 · SurveyStat</title>
+<meta name="description" content="EFA 全流程：数据准备、KMO/Bartlett、主成分+方差最大化旋转、因子数选择（特征值/碎石图/理论）、载荷标准、累计方差与合成示例报表。">
+<link rel="canonical" href="https://11ky-code.github.io/sky-survey-analyst/qa/efa-step-by-step.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:#1f2933;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.85}
+.wrap{max-width:840px;margin:0 auto;padding:28px 22px 56px;background:#fff}
+.crumb{font-size:14px;margin-bottom:14px;color:#5b6770}
+.crumb a{color:#28557d;text-decoration:none;margin-right:14px;white-space:nowrap}
+h1{font-size:28px;line-height:1.4;margin:4px 0 6px;color:#16222e}
+h2{font-size:20px;margin:30px 0 8px;border-left:4px solid #28557d;padding-left:10px}
+h3{font-size:17px;margin:18px 0 4px}
+p,li{font-size:15.5px;color:#2f3a44}
+ul,ol{padding-left:22px}
+.small{color:#5b6770;font-size:13.5px}
+.box{background:#f5f8fb;border:1px solid #d7dee6;border-radius:10px;padding:12px 16px;margin:14px 0}
+.formula{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:10px 14px;font-family:Consolas,Menlo,monospace;font-size:14.5px;overflow-x:auto;margin:10px 0}
+.warn{background:#fff7ec;border:1px solid #e9d3b0;border-radius:10px;padding:12px 16px;margin:14px 0}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:14px}
+pre{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;padding:0}
+.table-wrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid #d7dee6;padding:8px 8px;text-align:left;vertical-align:top}
+th{border-top:2px solid #1f2933;background:#f5f8fb;font-weight:600}
+.note{color:#5b6770;font-size:13.5px;margin:4px 0 0}
+.rel a{color:#28557d}
+.cta-line{background:#f5f8fb;border:1px solid #d7dee6;border-left:4px solid #28557d;border-radius:8px;padding:10px 14px;margin:26px 0 10px;font-size:14.5px}
+.cta-line a{color:#28557d}
+.disclaimer{color:#5b6770;font-size:13.5px}
+@media (max-width:600px){.wrap{padding:18px 15px 44px}h1{font-size:23px}h2{font-size:18px}p,li{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb" aria-label="页面导航"><a href="../index.html">← 返回产品页</a><a href="../checklist.html">自查清单</a><a href="../demo/report.html">样例报告</a></nav>
+<h1>探索性因子分析（EFA）怎么做：主成分、varimax、因子数与载荷</h1>
+
+<p class="small">效度分析 · 示例数据均为合成</p>
+<p>探索性因子分析（EFA）用来探索题项背后的潜在结构，不是“效度合格证”，也不能替代验证性因子分析（CFA）。下面按实际操作顺序走一遍，并给出一张可以直接照着排的结果表。</p>
+
+<h2>1. 分析前准备</h2>
+<ul>
+<li>样本量：至少为题项数的 5 倍，10 倍更稳；常见底线 n ≥ 100，200 以上结果更稳定。</li>
+<li>先处理反向题、缺失值和直线作答；确定题项–理论维度对照表。</li>
+<li>Likert 数据按连续变量处理是常见做法，但要在方法或局限里说明。</li>
+</ul>
+
+<h2>2. 先过 KMO 和 Bartlett</h2>
+<p>KMO ≥ .70 适合，.60–.70 勉强，&lt; .60 不宜；Bartlett p &lt; .05。详细判读见<a href="kmo-bartlett-guide.html">KMO 与 Bartlett 指南</a>。</p>
+
+<h2>3. 提取方法与旋转</h2>
+<p>中文论文最常见的组合是“主成分法 + 方差最大化正交旋转（varimax）”。主成分是变量的线性组合，严格的因子分析更常用主轴因子等共同因子提取法；两者在题项多、共同度高时结果接近，但报告时要写清用的是哪一种，不要混称。varimax 假设因子之间不相关；若理论上维度相关，可用斜交旋转（如 promax），并报告因子间相关。</p>
+
+<h2>4. 因子数怎么定</h2>
+<ul>
+<li>特征值 &gt; 1（Kaiser 准则）——常用，但容易高估因子数，题项多时尤甚。</li>
+<li>碎石图拐点 + 平行分析（parallel analysis）——比只看特征值更可靠。</li>
+<li>理论维度与可解释性：每个因子至少 3–4 题，且能合理命名。</li>
+<li>累计方差解释率：社会科学中常要求 50%–60% 以上，但它不是唯一标准，别为了凑到 60% 硬加因子。</li>
+</ul>
+<p><b>合成示例</b>：15 题，n = 260。特征值 5.31、2.74、1.86、0.94，前三个大于 1 且碎石图在第三因子后趋平，故取 3 个因子，累计方差解释率 66.07%。</p>
+
+<h2>5. 载荷看多少</h2>
+<ul>
+<li>主载荷一般 ≥ .40（严格 ≥ .50）；共同度（h²）≥ .40。</li>
+<li>某题在两个及以上的因子载荷都 &gt; .40，或主次载荷差 &lt; .20，视为交叉载荷，考虑删题。</li>
+<li>删题要一题一题删、每次重跑；先查反向题、双重题干、维度归属，再决定删不删。</li>
+<li>EFA 没有假设检验意义上的“显著载荷”，别把载荷当 p 值。</li>
+</ul>
+<div class="table-wrap"><table>
+<tr><th>题项</th><th>因子 1</th><th>因子 2</th><th>因子 3</th><th>h²</th></tr>
+<tr><td>Q1</td><td>.74</td><td>.12</td><td>.08</td><td>.57</td></tr>
+<tr><td>Q2</td><td>.78</td><td>.10</td><td>.09</td><td>.63</td></tr>
+<tr><td>Q3</td><td>.69</td><td>.15</td><td>.10</td><td>.51</td></tr>
+<tr><td>Q4</td><td>.11</td><td>.73</td><td>.12</td><td>.56</td></tr>
+<tr><td>Q5</td><td>.09</td><td>.77</td><td>.08</td><td>.61</td></tr>
+<tr><td>Q6</td><td>.14</td><td>.68</td><td>.15</td><td>.50</td></tr>
+<tr><td>Q7</td><td>.46</td><td>.44</td><td>.10</td><td>.41</td></tr>
+<tr><td>Q8</td><td>.07</td><td>.12</td><td>.75</td><td>.59</td></tr>
+</table></div>
+<p class="note">合成示例，仅节选部分题项；Q7 交叉载荷明显，应检查后决定是否删除并重跑。表中只列 ≥ .40 的载荷（文献中常见做法要注明）。</p>
+
+<h2>6. 结果怎么写</h2>
+<ul>
+<li>写明：提取方法、旋转方法、因子数依据、KMO、Bartlett、n。</li>
+<li>给出每题的载荷与共同度、各因子特征值、方差解释率与累计值。</li>
+<li>给因子命名并说明含义；若用维度均分做后续分析，报告每个维度的 α。</li>
+<li>“EFA 提取 3 个因子，与理论维度基本一致，累计解释 66.07%”——一致就说一致，不一致就检查原因，别硬写“验证了结构”。</li>
+</ul>
+
+
+<h2>7. SPSS 操作路径</h2>
+<ol>
+<li>分析 → 降维 → 因子。</li>
+<li>“描述”勾选 KMO 和 Bartlett；“抽取”选主成分（或主轴因子），勾选特征值 &gt; 1 或固定因子数。</li>
+<li>“旋转”选最大方差法（varimax）；“选项”按大小排序，可勾选隐藏 &lt; .40 的载荷。</li>
+<li>输出后检查旋转后成分矩阵、共同度、总方差解释表。</li>
+</ol>
+<p>因子命名要回到题目内容，不要用“因子 1/2/3”交差。命名后，若用维度均分做后续分析，记得报告维度 α 和题项归属；删过题，就在正文或附录列出最终题项。因子数、载荷和累积方差三者要能讲成同一个故事：为什么是这个数、哪些题撑起了哪个维度、删掉的题为什么不属于这里。</p>
+
+
+<p>若按维度分别做 EFA，每个维度都要单独满足题项倍数；不要把总样本量当成某个只有 4 题的维度的样本量。报告旋转后矩阵时，低于 .40 的载荷通常不显示，但要在表注里注明这一规则，否则读者会误以为所有未列出的载荷都是 0。</p>
+
+<h2>相关阅读</h2>
+<ul class="rel">
+<li><a href="kmo-bartlett-guide.html">KMO 和 Bartlett 球形检验怎么看</a></li><li><a href="cronbach-alpha-below-07.html">Cronbach&#x27;s α 低于 0.7 怎么办</a></li><li><a href="thesis-data-analysis-section.html">毕业论文“数据分析”一节怎么写</a></li>
+</ul>
+<p class="cta-line">需要现成工具时再看：<a href="../demo/report.html">样例报告</a> · <a href="../buy.html">SurveyStat（¥9.9 买断，另有人工代分析 ¥39.9）</a> · <a href="../checklist.html">免费自查清单</a>。上面所有步骤都可以自己手工完成。</p>
+<p class="small disclaimer">统计结论仅供研究参考，不替代导师/统计顾问意见。</p>
+</div>
+</body>
+</html>

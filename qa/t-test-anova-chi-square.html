@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>t 检验、方差分析、卡方怎么选：决策表与效应量 · SurveyStat</title>
+<meta name="description" content="两组连续变量 t 检验（Levene/Welch）、三组以上 ANOVA + Tukey、分类变量卡方与 Fisher 精确检验，附 Cohen&#x27;s d、η²、Cramér&#x27;s V 与合成示例。">
+<link rel="canonical" href="https://11ky-code.github.io/sky-survey-analyst/qa/t-test-anova-chi-square.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:#1f2933;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.85}
+.wrap{max-width:840px;margin:0 auto;padding:28px 22px 56px;background:#fff}
+.crumb{font-size:14px;margin-bottom:14px;color:#5b6770}
+.crumb a{color:#28557d;text-decoration:none;margin-right:14px;white-space:nowrap}
+h1{font-size:28px;line-height:1.4;margin:4px 0 6px;color:#16222e}
+h2{font-size:20px;margin:30px 0 8px;border-left:4px solid #28557d;padding-left:10px}
+h3{font-size:17px;margin:18px 0 4px}
+p,li{font-size:15.5px;color:#2f3a44}
+ul,ol{padding-left:22px}
+.small{color:#5b6770;font-size:13.5px}
+.box{background:#f5f8fb;border:1px solid #d7dee6;border-radius:10px;padding:12px 16px;margin:14px 0}
+.formula{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:10px 14px;font-family:Consolas,Menlo,monospace;font-size:14.5px;overflow-x:auto;margin:10px 0}
+.warn{background:#fff7ec;border:1px solid #e9d3b0;border-radius:10px;padding:12px 16px;margin:14px 0}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:14px}
+pre{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;padding:0}
+.table-wrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid #d7dee6;padding:8px 8px;text-align:left;vertical-align:top}
+th{border-top:2px solid #1f2933;background:#f5f8fb;font-weight:600}
+.note{color:#5b6770;font-size:13.5px;margin:4px 0 0}
+.rel a{color:#28557d}
+.cta-line{background:#f5f8fb;border:1px solid #d7dee6;border-left:4px solid #28557d;border-radius:8px;padding:10px 14px;margin:26px 0 10px;font-size:14.5px}
+.cta-line a{color:#28557d}
+.disclaimer{color:#5b6770;font-size:13.5px}
+@media (max-width:600px){.wrap{padding:18px 15px 44px}h1{font-size:23px}h2{font-size:18px}p,li{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb" aria-label="页面导航"><a href="../index.html">← 返回产品页</a><a href="../checklist.html">自查清单</a><a href="../demo/report.html">样例报告</a></nav>
+<h1>t 检验、方差分析、卡方怎么选：决策表与效应量</h1>
+
+<p class="small">差异检验 · 示例数据均为合成</p>
+<p>“该用 t 检验还是方差分析”取决于变量类型和组数，不取决于哪个看着高级。先看决策表，再记住两件事：方差齐性怎么处理，效应量必须报。</p>
+
+<h2>一张决策表</h2>
+<div class="table-wrap"><table>
+<tr><th>研究问题</th><th>自变量</th><th>因变量</th><th>方法</th></tr>
+<tr><td>两组均值差异</td><td>二分类</td><td>连续</td><td>独立样本 t；方差不齐用 Welch</td></tr>
+<tr><td>同一批人前后测</td><td>时间/配对</td><td>连续</td><td>配对样本 t</td></tr>
+<tr><td>三组及以上均值差异</td><td>多分类</td><td>连续</td><td>单因素 ANOVA + 事后比较</td></tr>
+<tr><td>两个分类变量的关联</td><td>分类</td><td>分类</td><td>卡方；期望频数不足用精确检验</td></tr>
+<tr><td>控制协变量后比较</td><td>分类 + 协变量</td><td>连续</td><td>ANCOVA</td></tr>
+</table></div>
+<p class="note">非参数替代：两组用 Mann-Whitney U，三组用 Kruskal-Wallis；不满足参数假设或数据为等级变量时使用，并报告相应效应量。</p>
+
+<h2>t 检验</h2>
+<p>先看 Levene 方差齐性检验：p &lt; .05 时用 Welch t 检验，报告校正后的自由度；p ≥ .05 时用常规 t。不要靠“哪个显著用哪个”来选。</p>
+<div class="formula">d = (M₁ − M₂) / s_pooled</div>
+<p>Cohen's d 的经验判读：.20 小、.50 中、.80 大；报告时同时给均值、标准差、n、t、df、p、d，最好加均值差的 95% CI。</p>
+<p><b>合成示例</b>：男 n = 98，M = 3.82，SD = 0.71；女 n = 112，M = 3.61，SD = 0.68。Levene F = 0.68，p = .411，选等方差 t：t(208) = 2.18，p = .030，d = 0.30，均值差 0.21，95% CI [0.02, 0.40]。</p>
+
+<h2>方差分析（ANOVA）</h2>
+<ul>
+<li>三组及以上比较用单因素 ANOVA；整体 F 显著后再做事后比较，不能一上来就两两 t 检验。</li>
+<li>Levene 不显著：事后比较用 Tukey HSD（各组样本量相近时常用）或 Bonferroni；Levene 显著：用 Welch ANOVA + Games-Howell。</li>
+<li>效应量：η² = SS组间 / SS总，.01 小、.06 中、.14 大；多因素设计还常报偏 η²（partial η²），解释时注意区分。</li>
+<li>两个分类自变量同时考虑时用双因素 ANOVA，并检验交互作用，别把交互显著的主效应孤立解释。</li>
+</ul>
+<p>报告写法：F(df1, df2) = ×.××，p = .×××，η² = .××；事后比较写清哪两组差异显著及均值方向。方差分析显著只说明“至少一组不同”。</p>
+
+<h2>卡方检验</h2>
+<p>用于两个分类变量（如性别 × 是否复购）。当任意单元格期望频数 &lt; 1，或有超过 20% 的单元格期望频数 &lt; 5 时，2×2 表改用 Fisher 精确检验，更大的表合并类别（需说明理由）或用 Fisher-Freeman-Halton。</p>
+<p>效应量：2×2 表用 φ，一般表用 Cramér's V = √[χ² / (n × min(r−1, c−1))]。</p>
+<p><b>合成示例</b>：χ²(1) = 4.21，p = .040，n = 300，φ = .12，各单元格期望频数均大于 5。可写“性别与是否复购存在统计关联，但关联强度较弱”。</p>
+
+<h2>通用注意点</h2>
+<ul>
+<li>多重比较要做校正（Bonferroni、BH 等）；只报显著的对比、不报全部检验，属于选择性报告。</li>
+<li>写 p 值时用 p = .03 或 p &lt; .001，不要写 p = .000。</li>
+<li>不显著写“未发现显著差异”，不要写“没有差异”；显著不等于效应大。</li>
+<li>横截面差异检验不能直接推出因果，例如“性别导致满意度更高”要慎写。</li>
+</ul>
+
+
+<h2>配对与独立，别搞混</h2>
+<p>同一批被试的前后测，或同一个人对两个对象的评价，用配对样本 t；两组互不相同的人用独立样本 t。把配对数据误当独立数据处理，会损失信息、改变标准误，甚至让原本显著的结果变得不显著。配对 t 的效应量常用 d_z = 差值均值 / 差值标准差。</p>
+<h2>方差分析与 t 的关系</h2>
+<p>两组时，单因素方差分析与独立样本 t 检验等价（F = t²）。三组以上若直接做多次两两 t 检验，会让第一类错误率膨胀，因此采用 ANOVA 加事后比较。方差不齐时，别只看 Welch ANOVA 的 p 值，事后用 Games-Howell 等不假设方差齐的方法。报告时至少包括每组 n、M、SD，以及 F、df、p、效应量。</p>
+
+
+<p>变量类型是第一位的：因变量是连续变量才考虑 t 检验或 ANOVA；若因变量是二分类（如是否购买），而自变量是连续变量，通常用逻辑回归，而不是把连续变量硬切成高低组再做卡方。检验方法要和变量属性、研究设计匹配，不能只挑“显著”的那个。</p>
+
+<h2>相关阅读</h2>
+<ul class="rel">
+<li><a href="sample-size-questionnaire.html">问卷需要多少样本量</a></li><li><a href="multiple-regression-table.html">多元回归结果表怎么看、怎么写</a></li><li><a href="thesis-data-analysis-section.html">毕业论文“数据分析”一节怎么写</a></li>
+</ul>
+<p class="cta-line">需要现成工具时再看：<a href="../demo/report.html">样例报告</a> · <a href="../buy.html">SurveyStat（¥9.9 买断，另有人工代分析 ¥39.9）</a> · <a href="../checklist.html">免费自查清单</a>。上面所有步骤都可以自己手工完成。</p>
+<p class="small disclaimer">统计结论仅供研究参考，不替代导师/统计顾问意见。</p>
+</div>
+</body>
+</html>

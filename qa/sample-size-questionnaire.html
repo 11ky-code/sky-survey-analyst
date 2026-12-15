@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>问卷需要多少样本量：5–10 倍法则、组别与因子分析 · SurveyStat</title>
+<meta name="description" content="问卷样本量估算：题项 5–10 倍、t 检验/ANOVA/相关/回归/因子分析所需样本、G*Power 与经验法则的局限，附合成计算示例。">
+<link rel="canonical" href="https://11ky-code.github.io/sky-survey-analyst/qa/sample-size-questionnaire.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:#1f2933;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.85}
+.wrap{max-width:840px;margin:0 auto;padding:28px 22px 56px;background:#fff}
+.crumb{font-size:14px;margin-bottom:14px;color:#5b6770}
+.crumb a{color:#28557d;text-decoration:none;margin-right:14px;white-space:nowrap}
+h1{font-size:28px;line-height:1.4;margin:4px 0 6px;color:#16222e}
+h2{font-size:20px;margin:30px 0 8px;border-left:4px solid #28557d;padding-left:10px}
+h3{font-size:17px;margin:18px 0 4px}
+p,li{font-size:15.5px;color:#2f3a44}
+ul,ol{padding-left:22px}
+.small{color:#5b6770;font-size:13.5px}
+.box{background:#f5f8fb;border:1px solid #d7dee6;border-radius:10px;padding:12px 16px;margin:14px 0}
+.formula{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:10px 14px;font-family:Consolas,Menlo,monospace;font-size:14.5px;overflow-x:auto;margin:10px 0}
+.warn{background:#fff7ec;border:1px solid #e9d3b0;border-radius:10px;padding:12px 16px;margin:14px 0}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:14px}
+pre{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;padding:0}
+.table-wrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid #d7dee6;padding:8px 8px;text-align:left;vertical-align:top}
+th{border-top:2px solid #1f2933;background:#f5f8fb;font-weight:600}
+.note{color:#5b6770;font-size:13.5px;margin:4px 0 0}
+.rel a{color:#28557d}
+.cta-line{background:#f5f8fb;border:1px solid #d7dee6;border-left:4px solid #28557d;border-radius:8px;padding:10px 14px;margin:26px 0 10px;font-size:14.5px}
+.cta-line a{color:#28557d}
+.disclaimer{color:#5b6770;font-size:13.5px}
+@media (max-width:600px){.wrap{padding:18px 15px 44px}h1{font-size:23px}h2{font-size:18px}p,li{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb" aria-label="页面导航"><a href="../index.html">← 返回产品页</a><a href="../checklist.html">自查清单</a><a href="../demo/report.html">样例报告</a></nav>
+<h1>问卷需要多少样本量：5–10 倍法则、组别与因子分析</h1>
+
+<p class="small">研究设计 · 示例数据均为合成</p>
+<p>“问卷需要多少样本”没有唯一答案，取决于你要做什么分析、预期效应多大、准备剔除多少无效问卷。经验法则是起点，不是保证。下面把常用口径、按分析的估算和局限一次说清。</p>
+
+<h2>常见经验法则</h2>
+<ul>
+<li><b>题项倍数</b>：样本为量表题项数的 5–10 倍。5 倍是底线，10 倍更稳妥；题目越多、共同度越低，越应靠近 10 倍。</li>
+<li><b>因子分析</b>：绝对样本量至少 100，常见建议 200 以上；每个因子最好有 3–4 题以上。</li>
+<li><b>回归</b>：每个预测变量至少 10–20 个案例（EPV 思路），但真正取决于效应量和模型复杂度。</li>
+<li><b>SEM / 复杂中介调节</b>：通常需要更大样本，且不能只看题项倍数，建议用 Monte Carlo 或基于假设的效能分析。</li>
+</ul>
+
+<h2>按分析目标粗算</h2>
+<div class="table-wrap"><table>
+<tr><th>分析</th><th>假设条件</th><th>大约样本量</th></tr>
+<tr><td>EFA（20 题）</td><td>题项数的 5–10 倍</td><td>100–200（更稳：200+）</td></tr>
+<tr><td>相关分析</td><td>r = .30，α = .05，power = .80（双侧）</td><td>n ≈ 85</td></tr>
+<tr><td>独立样本 t</td><td>d = .50，α = .05，power = .80</td><td>每组 ≈ 64</td></tr>
+<tr><td>独立样本 t</td><td>d = .30（小效应）</td><td>每组 ≈ 175</td></tr>
+<tr><td>单因素 ANOVA</td><td>3 组，f = .25（中等），α = .05，power = .80</td><td>总样本 ≈ 159</td></tr>
+<tr><td>多元回归</td><td>3 个预测变量，f² = .15，power = .80</td><td>约 80</td></tr>
+</table></div>
+<p class="note">以上为 G*Power/pwr 类工具的近似值，四舍五入；具体以你设定的 α、power、效应量和检验类型为准。</p>
+
+<h2>合成示例：一个 30 题的量表</h2>
+<p>按 5–10 倍，需要 150–300 份有效样本。预计无效问卷约 12%，则需回收 150 ÷ 0.88 ≈ 171 份到 300 ÷ 0.88 ≈ 341 份。如果论文要做 3 个维度的 EFA、组间比较和回归，建议按较高的一端准备，目标 300 份有效样本；若只能拿到 180 份，EFA 可以做，但要在局限中说明因子结构可能不稳定。以上为合成示例。</p>
+
+<h2>经验法则的局限</h2>
+<ul>
+<li><b>不是统计保证</b>：5–10 倍不保证载荷稳定。载荷高低、共同度、因子数、题目质量都会影响所需样本；低共同度时，200 份也可能不够。</li>
+<li><b>不知道效应量就难估算</b>：t 检验、ANOVA、相关的效能都由效应量决定。用文献中相近研究的效应量、预测试或“最小有意义效应”来设定，而不是默认中等效应。</li>
+<li><b>样本大 ≠ 结论可靠</b>：大样本会让很小的差异也显著，所以必须同时看效应量和置信区间；样本大也不能弥补测量效度差、抽样偏差。</li>
+<li><b>抽样设计</b>：分层/整群抽样的设计效应会降低有效样本量；同班级、同公司的聚集样本应在分析时考虑多层结构。</li>
+<li><b>无效问卷与缺失</b>：按预期有效率上浮 10%–20%；能设置必答尽量设置，但别强制到让受访者乱填。</li>
+</ul>
+
+<h2>怎么在论文里交代</h2>
+<p>写清：目标总体、抽样方式、发放与回收数、剔除规则与数量、有效样本量、有效率；再说明样本量依据（题项倍数、效能分析或两者）。如果样本量低于经验值，承认局限，而不是回避。</p>
+<div class="box">“本研究量表共 24 个题项，按题项数的 10 倍估算需约 240 份有效问卷。共发放 278 份，回收 260 份，剔除作答时间过短与直线作答问卷 18 份，最终有效问卷 242 份，有效回收率为 93.1%，满足题项数与样本量 10:1 的要求。后续 EFA、回归分析均基于这 242 份样本。”以上为合成示例。</div>
+
+
+<h2>样本代表性同样重要</h2>
+<p>方便抽样、滚雪球抽样即便样本量充足，代表性也有限，不能自动外推到总体。论文中要说明抽样方法、发放渠道、回收率与样本构成（性别、年龄、学历等），必要时用分层或配额抽样改善构成。对人数较少的子组（如某个部门、某年龄段），要单独报告其样本量，避免在分组比较时才发现某组不足 30 人。</p>
+
+<h2>相关阅读</h2>
+<ul class="rel">
+<li><a href="kmo-bartlett-guide.html">KMO 和 Bartlett 球形检验怎么看</a></li><li><a href="efa-step-by-step.html">探索性因子分析（EFA）怎么做</a></li><li><a href="thesis-data-analysis-section.html">毕业论文“数据分析”一节怎么写</a></li>
+</ul>
+<p class="cta-line">需要现成工具时再看：<a href="../demo/report.html">样例报告</a> · <a href="../buy.html">SurveyStat（¥9.9 买断，另有人工代分析 ¥39.9）</a> · <a href="../checklist.html">免费自查清单</a>。上面所有步骤都可以自己手工完成。</p>
+<p class="small disclaimer">统计结论仅供研究参考，不替代导师/统计顾问意见。</p>
+</div>
+</body>
+</html>

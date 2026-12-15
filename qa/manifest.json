@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "cronbach-alpha-below-07",
+    "title": "Cronbach's α 低于 0.7 怎么办：排查步骤与处理",
+    "description": "Cronbach's α 低于 0.7 不一定要删题。按反向题、维度拆分、CITC、删除后 α、题项数量逐步排查，附合成示例表格与论文写法。"
+  },
+  {
+    "slug": "kmo-bartlett-guide",
+    "title": "KMO 和 Bartlett 球形检验怎么看：门槛、样本量与使用边界",
+    "description": "KMO 0.6/0.7 怎么判读，Bartlett 显著是否就适合因子分析，样本量要多少，哪些情况不该做因子分析；含合成示例与报告句式。"
+  },
+  {
+    "slug": "efa-step-by-step",
+    "title": "探索性因子分析（EFA）怎么做：主成分、varimax、因子数与载荷",
+    "description": "EFA 全流程：数据准备、KMO/Bartlett、主成分+方差最大化旋转、因子数选择（特征值/碎石图/理论）、载荷标准、累计方差与合成示例报表。"
+  },
+  {
+    "slug": "reverse-coded-items",
+    "title": "反向题怎么计分：公式、常见错误与 α 变负",
+    "description": "反向题计分公式（6−x / 8−x）、常见错误、α 变负的排查，以及 Excel/SPSS/R/Python 操作与合成示例。"
+  },
+  {
+    "slug": "t-test-anova-chi-square",
+    "title": "t 检验、方差分析、卡方怎么选：决策表与效应量",
+    "description": "两组连续变量 t 检验（Levene/Welch）、三组以上 ANOVA + Tukey、分类变量卡方与 Fisher 精确检验，附 Cohen's d、η²、Cramér's V 与合成示例。"
+  },
+  {
+    "slug": "mediation-bootstrap",
+    "title": "中介效应怎么做：Bootstrap 5000 次、间接效应 CI 与三步法的坑",
+    "description": "中介效应检验：Bootstrap 5000 次、95% CI 不含 0 的判读、a/b/c′ 路径报告、SPSS PROCESS Model 4，以及三步法的常见误用与合成示例。"
+  },
+  {
+    "slug": "moderation-simple-slopes",
+    "title": "调节效应与简单斜率：中心化、交互项和 −1SD/+1SD",
+    "description": "调节效应检验：中心化与交互项构造、ΔR² 报告、简单斜率在 −1SD/均值/+1SD 的算法、PROCESS Model 1 与合成示例，以及连续变量不要二分。"
+  },
+  {
+    "slug": "multiple-regression-table",
+    "title": "多元回归结果表怎么看、怎么写：β、R²、调整 R²、VIF、DW",
+    "description": "多元线性回归报告清单：R²/调整 R²、F、B/β/SE/t/p/95%CI、VIF 与 DW，三线表示例、残差诊断与常见误读（含合成示例）。"
+  },
+  {
+    "slug": "harman-single-factor-test",
+    "title": "共同方法偏差的 Harman 单因子检验：40% 阈值与超过怎么办",
+    "description": "Harman 单因子检验怎么做（未旋转主成分）、40% 阈值怎么读、为什么它只是弱检验、超过 40% 的处理与写作句式（合成示例）。"
+  },
+  {
+    "slug": "wenjuanxing-export-cleaning",
+    "title": "问卷星导出数据怎么分析：两行表头、文本选项与清洗步骤",
+    "description": "问卷星 xlsx/CSV 导出后的结构、两行表头与文本选项处理、无效问卷清洗、反向题与缺失值，附 Python 读取示例与本地工具路线。"
+  },
+  {
+    "slug": "sample-size-questionnaire",
+    "title": "问卷需要多少样本量：5–10 倍法则、组别与因子分析",
+    "description": "问卷样本量估算：题项 5–10 倍、t 检验/ANOVA/相关/回归/因子分析所需样本、G*Power 与经验法则的局限，附合成计算示例。"
+  },
+  {
+    "slug": "thesis-data-analysis-section",
+    "title": "毕业论文“数据分析”一节怎么写：结构、表格范式与答辩问题",
+    "description": "问卷论文数据分析章节写法：小节顺序、三线表范式、结果叙述句式、常见的答辩/退稿问题与可改写示例（合成示例）。"
+  }
+]

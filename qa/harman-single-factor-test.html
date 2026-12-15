@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共同方法偏差的 Harman 单因子检验：40% 阈值与超过怎么办 · SurveyStat</title>
+<meta name="description" content="Harman 单因子检验怎么做（未旋转主成分）、40% 阈值怎么读、为什么它只是弱检验、超过 40% 的处理与写作句式（合成示例）。">
+<link rel="canonical" href="https://11ky-code.github.io/sky-survey-analyst/qa/harman-single-factor-test.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:#1f2933;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.85}
+.wrap{max-width:840px;margin:0 auto;padding:28px 22px 56px;background:#fff}
+.crumb{font-size:14px;margin-bottom:14px;color:#5b6770}
+.crumb a{color:#28557d;text-decoration:none;margin-right:14px;white-space:nowrap}
+h1{font-size:28px;line-height:1.4;margin:4px 0 6px;color:#16222e}
+h2{font-size:20px;margin:30px 0 8px;border-left:4px solid #28557d;padding-left:10px}
+h3{font-size:17px;margin:18px 0 4px}
+p,li{font-size:15.5px;color:#2f3a44}
+ul,ol{padding-left:22px}
+.small{color:#5b6770;font-size:13.5px}
+.box{background:#f5f8fb;border:1px solid #d7dee6;border-radius:10px;padding:12px 16px;margin:14px 0}
+.formula{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:10px 14px;font-family:Consolas,Menlo,monospace;font-size:14.5px;overflow-x:auto;margin:10px 0}
+.warn{background:#fff7ec;border:1px solid #e9d3b0;border-radius:10px;padding:12px 16px;margin:14px 0}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:14px}
+pre{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;padding:0}
+.table-wrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid #d7dee6;padding:8px 8px;text-align:left;vertical-align:top}
+th{border-top:2px solid #1f2933;background:#f5f8fb;font-weight:600}
+.note{color:#5b6770;font-size:13.5px;margin:4px 0 0}
+.rel a{color:#28557d}
+.cta-line{background:#f5f8fb;border:1px solid #d7dee6;border-left:4px solid #28557d;border-radius:8px;padding:10px 14px;margin:26px 0 10px;font-size:14.5px}
+.cta-line a{color:#28557d}
+.disclaimer{color:#5b6770;font-size:13.5px}
+@media (max-width:600px){.wrap{padding:18px 15px 44px}h1{font-size:23px}h2{font-size:18px}p,li{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb" aria-label="页面导航"><a href="../index.html">← 返回产品页</a><a href="../checklist.html">自查清单</a><a href="../demo/report.html">样例报告</a></nav>
+<h1>共同方法偏差的 Harman 单因子检验：40% 阈值与超过怎么办</h1>
+
+<p class="small">共同方法偏差 · 示例数据均为合成</p>
+<p>共同方法偏差（common method bias, CMB）指数据来源、测量情境或题目本身带来的系统误差。Harman 单因子检验是国内问卷论文里最常见的“通行证”，但它只是一个弱检验：结果好看不等于没有偏差，结果不好也不等于数据不能用。下面说清做法、阈值和越线后的处理。</p>
+
+<h2>做法：未旋转的主成分分析</h2>
+<ol>
+<li>把研究中所有连续变量（量表题项）放进同一个分析；人口学变量通常不放，反向题先处理。</li>
+<li>SPSS：分析 → 降维 → 因子 → 抽取选“主成分”，不旋转（旋转选“无”）。</li>
+<li>看“解释的总方差”表中第一个因子的初始特征值对应方差百分比，以及特征值 &gt; 1 的因子个数。</li>
+<li>在论文里写明：未旋转、主成分法、包含哪些题项、n、第一因子解释率、提取因子数。</li>
+</ol>
+<p>有些研究用未旋转的主轴因子法，也可以，但要与文中写的方法一致。关键是把“未旋转”和“所有题项一起进”说清楚。</p>
+
+<h2>阈值怎么读</h2>
+<p>国内论文常用 <b>40%</b> 作为临界值：第一因子解释率低于 40%，说明没有单一因子主导全部变异，可认为共同方法偏差不严重。也有文献使用 50%。这两个数字都是经验惯例，不是统计检验的临界值，Harman 检验本身也没有给出显著性判断。</p>
+<div class="box"><b>合成示例</b>：24 个题项、n = 242。未旋转主成分分析提取 6 个特征值 &gt; 1 的因子，第一个因子解释总变异的 31.7%，低于 40%。写法：“采用 Harman 单因子检验，将全部 24 个题项纳入未旋转的探索性因子分析，第一个因子解释总变异的 31.7%，小于 40% 的临界值，表明本研究不存在严重的共同方法偏差。”</div>
+
+<h2>为什么说它只是弱检验</h2>
+<ul>
+<li>它只能发现“所有题目背后只有一个大因子”这一种偏差模式；题项分组、不同量表的措辞相似性等偏差形式，它可能看不出来。</li>
+<li>它对样本量、题项数和量表相关性敏感；题项越多、内容越多样，第一因子占比天然越低。</li>
+<li>通过 40%，不能证明“没有共同方法偏差”；只能说“未发现单一因子主导”。</li>
+<li>所以 Podsakoff 等（2003）更推荐程序控制 + 多种统计检验，而不是只做 Harman。</li>
+</ul>
+
+<h2>超过 40% 怎么办</h2>
+<ol>
+<li><b>先查数据与题目</b>：反向题是否漏处理？是否有重复题、含义高度重叠的题？是否所有题目都是同一方向、同一评分方式？先修数据。</li>
+<li><b>区分实质原因与方法偏差</b>：如果所有量表本身高度正相关，或题目都在测同一个高阶构念，第一因子大可能有实质解释，不一定是偏差；要结合理论说明。</li>
+<li><b>程序补救</b>：正式施测时匿名、打乱题序、适当分离测量时间或来源、减少共同评定的暗示；这些只能在后续研究中做。</li>
+<li><b>统计补救</b>：验证性因子分析中加入方法因子（如未测量潜方法因子 ULMC）、marker variable 法、多质多法设计等；这些分析门槛较高，做不了就在局限里承认。</li>
+<li><b>如实报告</b>：在结果里报告 40% 以上，在讨论/局限里说明可能的高估风险，并解释为什么结论方向仍可能成立。</li>
+</ol>
+<div class="warn">不要为了把 40% 压下去而删题、改旋转方式或只报部分题项。这些做法属于选择性报告，和直接修改数据的性质一样严重。</div>
+
+<h2>写作模板</h2>
+<div class="box">“由于本研究采用自我报告、同一时间点、同一来源收集数据，可能存在共同方法偏差。采用 Harman 单因子检验，对全部题项进行未旋转的主成分分析，结果显示第一个因子的方差解释率为 31.7%（&lt; 40%），未发现严重的共同方法偏差。同时，研究采用匿名作答、题目随机排列等措施进行程序控制。受限于横截面设计，无法完全排除共同方法偏差的影响，未来可采用多来源、多时间点设计进一步检验。”以上数据为合成示例。</div>
+
+<h2>相关阅读</h2>
+<ul class="rel">
+<li><a href="efa-step-by-step.html">探索性因子分析（EFA）怎么做</a></li><li><a href="kmo-bartlett-guide.html">KMO 和 Bartlett 球形检验怎么看</a></li><li><a href="thesis-data-analysis-section.html">毕业论文“数据分析”一节怎么写</a></li>
+</ul>
+<p class="cta-line">需要现成工具时再看：<a href="../demo/report.html">样例报告</a> · <a href="../buy.html">SurveyStat（¥9.9 买断，另有人工代分析 ¥39.9）</a> · <a href="../checklist.html">免费自查清单</a>。上面所有步骤都可以自己手工完成。</p>
+<p class="small disclaimer">统计结论仅供研究参考，不替代导师/统计顾问意见。</p>
+</div>
+</body>
+</html>

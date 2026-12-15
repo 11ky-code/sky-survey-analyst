@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KMO 和 Bartlett 球形检验怎么看：门槛、样本量与使用边界 · SurveyStat</title>
+<meta name="description" content="KMO 0.6/0.7 怎么判读，Bartlett 显著是否就适合因子分析，样本量要多少，哪些情况不该做因子分析；含合成示例与报告句式。">
+<link rel="canonical" href="https://11ky-code.github.io/sky-survey-analyst/qa/kmo-bartlett-guide.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:#1f2933;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.85}
+.wrap{max-width:840px;margin:0 auto;padding:28px 22px 56px;background:#fff}
+.crumb{font-size:14px;margin-bottom:14px;color:#5b6770}
+.crumb a{color:#28557d;text-decoration:none;margin-right:14px;white-space:nowrap}
+h1{font-size:28px;line-height:1.4;margin:4px 0 6px;color:#16222e}
+h2{font-size:20px;margin:30px 0 8px;border-left:4px solid #28557d;padding-left:10px}
+h3{font-size:17px;margin:18px 0 4px}
+p,li{font-size:15.5px;color:#2f3a44}
+ul,ol{padding-left:22px}
+.small{color:#5b6770;font-size:13.5px}
+.box{background:#f5f8fb;border:1px solid #d7dee6;border-radius:10px;padding:12px 16px;margin:14px 0}
+.formula{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:10px 14px;font-family:Consolas,Menlo,monospace;font-size:14.5px;overflow-x:auto;margin:10px 0}
+.warn{background:#fff7ec;border:1px solid #e9d3b0;border-radius:10px;padding:12px 16px;margin:14px 0}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:14px}
+pre{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;padding:0}
+.table-wrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid #d7dee6;padding:8px 8px;text-align:left;vertical-align:top}
+th{border-top:2px solid #1f2933;background:#f5f8fb;font-weight:600}
+.note{color:#5b6770;font-size:13.5px;margin:4px 0 0}
+.rel a{color:#28557d}
+.cta-line{background:#f5f8fb;border:1px solid #d7dee6;border-left:4px solid #28557d;border-radius:8px;padding:10px 14px;margin:26px 0 10px;font-size:14.5px}
+.cta-line a{color:#28557d}
+.disclaimer{color:#5b6770;font-size:13.5px}
+@media (max-width:600px){.wrap{padding:18px 15px 44px}h1{font-size:23px}h2{font-size:18px}p,li{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb" aria-label="页面导航"><a href="../index.html">← 返回产品页</a><a href="../checklist.html">自查清单</a><a href="../demo/report.html">样例报告</a></nav>
+<h1>KMO 和 Bartlett 球形检验怎么看：门槛、样本量与使用边界</h1>
+
+<p class="small">因子分析前 · 示例数据均为合成</p>
+<p>KMO 和 Bartlett 球形检验常被当成因子分析的入场券，但这两个两句话就能说完的指标，误读很多：KMO 高不等于结构效度成立；Bartlett 显著在样本量大时几乎必然发生。下面说清它们各自管什么、门槛怎么用、什么时候不该做因子分析。</p>
+
+<h2>KMO 在说什么</h2>
+<p>KMO 比较变量间的简单相关与偏相关：偏相关越小，说明变量共享的方差越多，越适合提取公共因子，取值 0–1。每题在反映像矩阵对角线上的值叫 MSA；某题 MSA &lt; .50 时，通常考虑先排除该题，再评估整体 KMO。</p>
+<div class="table-wrap"><table>
+<tr><th>KMO</th><th>Kaiser（1974）的读法</th><th>常见论文口径</th></tr>
+<tr><td>≥ .90</td><td>极佳</td><td rowspan="2">适合做因子分析</td></tr>
+<tr><td>.80–.89</td><td>良好</td></tr>
+<tr><td>.70–.79</td><td>中等</td><td>一般可接受</td></tr>
+<tr><td>.60–.69</td><td>勉强</td><td>勉强，需谨慎解释</td></tr>
+<tr><td>&lt; .60</td><td>很差 / 不可接受</td><td>不宜做因子分析</td></tr>
+</table></div>
+<p class="note">各教材和期刊口径略不同，关键是在论文里写明用的标准。.60 不是放之四海皆准的临界值，只是常用警戒线。</p>
+
+<h2>Bartlett 球形检验在说什么</h2>
+<p>原假设是相关矩阵为单位矩阵，即变量之间不相关。统计量近似服从 χ²，自由度 df = p(p−1)/2，p 为题项数；p &lt; .05 才拒绝“不相关”。它是继续做因子分析的必要条件，不是充分条件。</p>
+<div class="warn">样本量一大，Bartlett 几乎必然显著。它不告诉你因子结构是否清晰，也不告诉你适不适合做因子分析（后者是 KMO 和载荷的事）。反过来，KMO 低时，Bartlett 显著也没用。</div>
+
+<h2>合成示例</h2>
+<p>12 个题项，n = 220：KMO = .842；Bartlett χ²(66) = 1183.64，p &lt; .001；各题 MSA 最低为 .63。读法：适合继续做 EFA，但最终结构要看载荷和理论维度。以上为合成示例。</p>
+
+<h2>样本量要多少</h2>
+<ul>
+<li>经验法则：样本为题项数的 5–10 倍，绝对样本量至少 100，200 以上更稳。</li>
+<li>KMO 由样本相关矩阵算出，小样本（如 n = 40）时数值不稳定，不适合拿来做“合格”判断。</li>
+<li>数据有缺失时，因子分析用的是进入分析的有效样本；每个分析的 n 都要报告。</li>
+</ul>
+
+<h2>什么时候不该做因子分析</h2>
+<ul>
+<li>KMO &lt; .60 或 Bartlett 不显著：先查反向题、维度归属、题目歧义，不要硬做。</li>
+<li>成熟量表、维度已明确：应做验证性因子分析（CFA）检验拟合，而不是用 EFA 重新“发现”结构。</li>
+<li>每个因子只计划保留 2 题，或整个量表只有 3–4 题：因子结构不稳定。</li>
+<li>形成性指标、单题变量、二分类或少类别变量：普通 EFA 不合适；必要时使用多分格相关（polychoric）等适配方法。</li>
+<li>只想拿 KMO 当效度证明：KMO 只说明数据适合做因子分析，不证明结构效度。</li>
+</ul>
+
+<h2>操作与报告</h2>
+<ol>
+<li>先处理反向题，确认题项–维度对应表。</li>
+<li>SPSS：分析 → 降维 → 因子；在“描述”里勾选 KMO 和 Bartlett。</li>
+<li>看每题 MSA，必要时逐题排除后重跑。</li>
+<li>通过后再进入 EFA：确定提取方法、旋转方法与因子数。</li>
+</ol>
+<div class="box">“KMO = .842，Bartlett 球形检验 χ²(66) = 1183.64，p &lt; .001，表明数据适合进行探索性因子分析。”以上为合成示例。</div>
+<p>常见误读有三：把 Bartlett 显著当作“一定适合”；KMO 高就宣称结构效度良好；KMO 低时靠删题刷分。删题前先查反向题和维度归属，删题后也要重新说明理论依据。</p>
+
+
+<h2>报告时别漏的细节</h2>
+<p>① 写清纳入因子分析的题项数和样本量，以及缺失值处理（成对删除或整行删除）；② 如果先排除了 MSA 过低的题，要报告排除了哪题、依据是什么；③ KMO 是对当前这组变量算的，分维度做 EFA 时 KMO 也会变，不能拿总表的 KMO 当分维度结果；④ Bartlett 的自由度应等于 p(p−1)/2，写错会被一眼看出；⑤ 相关矩阵非正定（如存在完全共线）时，KMO 和 Bartlett 可能无法计算，先查重复题或恒等题。</p>
+
+<h2>相关阅读</h2>
+<ul class="rel">
+<li><a href="efa-step-by-step.html">探索性因子分析（EFA）怎么做</a></li><li><a href="sample-size-questionnaire.html">问卷需要多少样本量</a></li><li><a href="harman-single-factor-test.html">Harman 单因子检验与共同方法偏差</a></li>
+</ul>
+<p class="cta-line">需要现成工具时再看：<a href="../demo/report.html">样例报告</a> · <a href="../buy.html">SurveyStat（¥9.9 买断，另有人工代分析 ¥39.9）</a> · <a href="../checklist.html">免费自查清单</a>。上面所有步骤都可以自己手工完成。</p>
+<p class="small disclaimer">统计结论仅供研究参考，不替代导师/统计顾问意见。</p>
+</div>
+</body>
+</html>

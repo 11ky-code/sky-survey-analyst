@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>毕业论文“数据分析”一节怎么写：结构、表格范式与答辩问题 · SurveyStat</title>
+<meta name="description" content="问卷论文数据分析章节写法：小节顺序、三线表范式、结果叙述句式、常见的答辩/退稿问题与可改写示例（合成示例）。">
+<link rel="canonical" href="https://11ky-code.github.io/sky-survey-analyst/qa/thesis-data-analysis-section.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:#1f2933;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.85}
+.wrap{max-width:840px;margin:0 auto;padding:28px 22px 56px;background:#fff}
+.crumb{font-size:14px;margin-bottom:14px;color:#5b6770}
+.crumb a{color:#28557d;text-decoration:none;margin-right:14px;white-space:nowrap}
+h1{font-size:28px;line-height:1.4;margin:4px 0 6px;color:#16222e}
+h2{font-size:20px;margin:30px 0 8px;border-left:4px solid #28557d;padding-left:10px}
+h3{font-size:17px;margin:18px 0 4px}
+p,li{font-size:15.5px;color:#2f3a44}
+ul,ol{padding-left:22px}
+.small{color:#5b6770;font-size:13.5px}
+.box{background:#f5f8fb;border:1px solid #d7dee6;border-radius:10px;padding:12px 16px;margin:14px 0}
+.formula{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:10px 14px;font-family:Consolas,Menlo,monospace;font-size:14.5px;overflow-x:auto;margin:10px 0}
+.warn{background:#fff7ec;border:1px solid #e9d3b0;border-radius:10px;padding:12px 16px;margin:14px 0}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:14px}
+pre{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;padding:0}
+.table-wrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid #d7dee6;padding:8px 8px;text-align:left;vertical-align:top}
+th{border-top:2px solid #1f2933;background:#f5f8fb;font-weight:600}
+.note{color:#5b6770;font-size:13.5px;margin:4px 0 0}
+.rel a{color:#28557d}
+.cta-line{background:#f5f8fb;border:1px solid #d7dee6;border-left:4px solid #28557d;border-radius:8px;padding:10px 14px;margin:26px 0 10px;font-size:14.5px}
+.cta-line a{color:#28557d}
+.disclaimer{color:#5b6770;font-size:13.5px}
+@media (max-width:600px){.wrap{padding:18px 15px 44px}h1{font-size:23px}h2{font-size:18px}p,li{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb" aria-label="页面导航"><a href="../index.html">← 返回产品页</a><a href="../checklist.html">自查清单</a><a href="../demo/report.html">样例报告</a></nav>
+<h1>毕业论文“数据分析”一节怎么写：结构、表格范式与答辩问题</h1>
+
+<p class="small">论文写作 · 示例数据均为合成</p>
+<p>数据分析这一节，不是把软件输出粘上去。好的写法是：每个研究假设都有对应的检验，每个检验都说清方法、假设条件、结果和结论；表格负责精确，正文负责解释。下面给一个可套用的结构。</p>
+
+<h2>推荐结构</h2>
+<ol>
+<li><b>数据收集与样本特征</b>：发放/回收/有效数量、有效率、剔除规则；人口学变量频数与百分比（表格或文字）；如使用同一来源自评，写共同方法偏差检验。</li>
+<li><b>信度与效度</b>：逐维度报告 Cronbach's α（必要时 CITC、删题后 α、ω）；KMO、Bartlett、EFA 的提取方法、因子数、载荷、累计方差。</li>
+<li><b>描述统计与相关分析</b>：各变量 M、SD、相关矩阵（r、p、n）；相关是后续回归/中介的前提，但不等于因果。</li>
+<li><b>假设检验</b>：按假设顺序写 t 检验/ANOVA/回归；中介、调节单独成小节，报告 Bootstrap CI、简单斜率等。</li>
+<li><b>结果小结</b>：逐条对应假设“支持/未支持”，不引入新结果，不讨论机制（留给讨论章）。</li>
+</ol>
+
+<h2>表格范式</h2>
+<ul>
+<li>用三线表：顶线、表头下横线、底线；表号与标题在表上方（如“表 4-2 各维度信度分析”）。</li>
+<li>表注写清 n、变量编码、系数含义、显著性标记（如 * p &lt; .05，** p &lt; .01，*** p &lt; .001）；样本量在每表或表注中交代。</li>
+<li>小数位统一（一般 2–3 位）；写精确 p 值，p &lt; .001 才合并写；不要把 p = .000 写进论文。</li>
+<li>相关矩阵用对角线括号标 α 或 CR；回归表一般先给模型摘要，再给系数表；中介/调节另设路径系数表或简单斜率表。</li>
+</ul>
+<div class="table-wrap"><table>
+<tr><th>维度</th><th>题项数</th><th>Cronbach's α</th><th>CITC 范围</th></tr>
+<tr><td>服务品质</td><td>5</td><td>.86</td><td>.59–.74</td></tr>
+<tr><td>满意度</td><td>4</td><td>.82</td><td>.56–.71</td></tr>
+<tr><td>忠诚度</td><td>3</td><td>.78</td><td>.55–.68</td></tr>
+</table></div>
+<p class="note">合成示例；n = 242。</p>
+
+<h2>一个可改写的段落</h2>
+<div class="box">“本研究共回收问卷 260 份，剔除作答时间过短、直线作答等无效问卷 18 份，最终有效问卷 242 份，有效回收率 93.1%。各量表 Cronbach's α 在 .78–.86 之间，均高于 .70。KMO = .87，Bartlett 球形检验 χ²(105) = 1268.42，p &lt; .001；探索性因子分析提取 3 个因子，累计方差解释率为 63.8%，各题主载荷均大于 .50，题项归属与理论维度基本一致。相关分析显示，服务品质、满意度与忠诚度两两显著正相关（r = .31–.48，p &lt; .01）。回归分析表明，服务品质（β = .28，p &lt; .001）与满意度（β = .34，p &lt; .001）显著正向预测忠诚度，模型 R² = .29，F(2, 239) = 48.62，p &lt; .001。假设 H1、H2 得到支持。以上数据为合成示例，请替换为实际结果。”</div>
+
+<h2>常见答辩 / 退稿问题</h2>
+<ul>
+<li><b>样本为什么这么少/多？</b> 说明抽样方式、题项倍数或效能分析、有效率；样本少就承认 EFA 稳定性有限，样本多则强调效应量。</li>
+<li><b>α 不到 .70 为什么还接受？</b> 说明维度题项数、CITC、是否探索性研究、是否补报 ω；不要只说“别人也这样”。</li>
+<li><b>为什么删题？</b> 给出删题前的 CITC/载荷、删题的理论依据、删后重跑结果；不能只说“为了让 α 达标”。</li>
+<li><b>KMO 和 Bartlett 说明了什么？</b> 只说明数据适合做因子分析，不是效度本身；效度还要看因子结构、载荷与理论对应。</li>
+<li><b>为什么用 EFA 不用 CFA？</b> 成熟量表应做 CFA；EFA 用于探索维度。用 EFA 后宣称“验证了结构”是常见错误。</li>
+<li><b>为什么用 t/ANOVA/卡方？</b> 按变量类型、组数、独立/配对回答，并说明方差齐性处理与效应量。</li>
+<li><b>“完全中介”怎么判断？</b> 不靠 c′ 不显著下结论；报告 Bootstrap CI，并避免因果表述。</li>
+<li><b>R² 不高，模型有意义吗？</b> 结合领域、效应量、稳健性回答；模型是否有意义不只看 R²。</li>
+<li><b>共同方法偏差怎么办？</b> 程序控制 + Harman 只是基本项；承认横截面自评的局限，必要时补做方法因子等分析。</li>
+<li><b>横截面数据能说因果吗？</b> 不能。用“相关、预测、与假设一致”，不要用“导致、使得”。</li>
+</ul>
+
+<h2>交稿前检查清单</h2>
+<ul>
+<li>每个假设都有对应检验，结果与假设编号一一对齐。</li>
+<li>每张表有编号、标题、n、单位、显著性标记；正文与表格数字一致。</li>
+<li>不报 p = .000；不显著的结果也报告；效应量/CI 不缺席。</li>
+<li>缺失值处理、反向题、删题、共同方法偏差、样本量依据都写清。</li>
+<li>方法能复现：软件版本、Bootstrap 次数与种子、变量编码、中心化方式。</li>
+</ul>
+
+<h2>相关阅读</h2>
+<ul class="rel">
+<li><a href="cronbach-alpha-below-07.html">Cronbach&#x27;s α 低于 0.7 怎么办</a></li><li><a href="multiple-regression-table.html">多元回归结果表怎么看、怎么写</a></li><li><a href="mediation-bootstrap.html">中介效应怎么做：Bootstrap 5000 次与间接效应 CI</a></li>
+</ul>
+<p class="cta-line">需要现成工具时再看：<a href="../demo/report.html">样例报告</a> · <a href="../buy.html">SurveyStat（¥9.9 买断，另有人工代分析 ¥39.9）</a> · <a href="../checklist.html">免费自查清单</a>。上面所有步骤都可以自己手工完成。</p>
+<p class="small disclaimer">统计结论仅供研究参考，不替代导师/统计顾问意见。</p>
+</div>
+</body>
+</html>

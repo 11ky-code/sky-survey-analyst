@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>多元回归结果表怎么看、怎么写：β、R²、调整 R²、VIF、DW · SurveyStat</title>
+<meta name="description" content="多元线性回归报告清单：R²/调整 R²、F、B/β/SE/t/p/95%CI、VIF 与 DW，三线表示例、残差诊断与常见误读（含合成示例）。">
+<link rel="canonical" href="https://11ky-code.github.io/sky-survey-analyst/qa/multiple-regression-table.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:#1f2933;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.85}
+.wrap{max-width:840px;margin:0 auto;padding:28px 22px 56px;background:#fff}
+.crumb{font-size:14px;margin-bottom:14px;color:#5b6770}
+.crumb a{color:#28557d;text-decoration:none;margin-right:14px;white-space:nowrap}
+h1{font-size:28px;line-height:1.4;margin:4px 0 6px;color:#16222e}
+h2{font-size:20px;margin:30px 0 8px;border-left:4px solid #28557d;padding-left:10px}
+h3{font-size:17px;margin:18px 0 4px}
+p,li{font-size:15.5px;color:#2f3a44}
+ul,ol{padding-left:22px}
+.small{color:#5b6770;font-size:13.5px}
+.box{background:#f5f8fb;border:1px solid #d7dee6;border-radius:10px;padding:12px 16px;margin:14px 0}
+.formula{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:10px 14px;font-family:Consolas,Menlo,monospace;font-size:14.5px;overflow-x:auto;margin:10px 0}
+.warn{background:#fff7ec;border:1px solid #e9d3b0;border-radius:10px;padding:12px 16px;margin:14px 0}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:14px}
+pre{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;padding:0}
+.table-wrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid #d7dee6;padding:8px 8px;text-align:left;vertical-align:top}
+th{border-top:2px solid #1f2933;background:#f5f8fb;font-weight:600}
+.note{color:#5b6770;font-size:13.5px;margin:4px 0 0}
+.rel a{color:#28557d}
+.cta-line{background:#f5f8fb;border:1px solid #d7dee6;border-left:4px solid #28557d;border-radius:8px;padding:10px 14px;margin:26px 0 10px;font-size:14.5px}
+.cta-line a{color:#28557d}
+.disclaimer{color:#5b6770;font-size:13.5px}
+@media (max-width:600px){.wrap{padding:18px 15px 44px}h1{font-size:23px}h2{font-size:18px}p,li{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb" aria-label="页面导航"><a href="../index.html">← 返回产品页</a><a href="../checklist.html">自查清单</a><a href="../demo/report.html">样例报告</a></nav>
+<h1>多元回归结果表怎么看、怎么写：β、R²、调整 R²、VIF、DW</h1>
+
+<p class="small">回归分析 · 示例数据均为合成</p>
+<p>多元回归的表格，审稿人和答辩老师通常先看三块：模型摘要（R²、调整 R²、F）、系数表（B、SE、β、t、p）、诊断指标（VIF、DW、残差）。下面逐块拆开，并给一张可以直接照排的三线表。</p>
+
+<h2>模型摘要</h2>
+<ul>
+<li><b>R²</b>：模型解释的因变量方差比例。样本内，加入预测变量 R² 不会下降，所以别只凭 R² 判断“加了就有用”。</li>
+<li><b>调整 R²</b>：对预测变量个数做了惩罚，更适合比较不同变量数的模型；报告时两个都写。</li>
+<li><b>F(df1, df2)</b>：检验“所有预测变量的斜率同时为 0”。F 显著只说明模型整体有解释力，不说明每个变量都显著。</li>
+<li>嵌套模型比较：报告 ΔR²、ΔF 及其 p。层次回归里这是核心信息。</li>
+</ul>
+<p><b>合成示例</b>：n = 220，3 个预测变量；R² = .284，调整 R² = .274，F(3, 216) = 28.56，p &lt; .001。</p>
+
+<h2>系数表每一列</h2>
+<ul>
+<li><b>B</b>（未标准化）：X 每增加 1 个单位，Y 平均变化多少；有实际单位，适合描述实际意义。</li>
+<li><b>SE</b>：B 的标准误；<b>t</b> = B / SE；<b>p</b>：该系数是否为 0 的检验。</li>
+<li><b>β</b>（标准化）：X 每变化 1 个 SD，Y 变化多少个 SD；可用于在同一模型内比较预测变量的相对作用，但不要跨样本比较。</li>
+<li><b>95% CI</b>：系数的区间估计，比单独的 p 值提供更多信息。</li>
+<li><b>VIF</b>：方差膨胀因子；VIF &gt; 5（严格可 &lt; 3）提示共线性需关注，&gt; 10 通常视为严重。</li>
+</ul>
+<div class="table-wrap"><table>
+<tr><th>变量</th><th>B</th><th>SE</th><th>β</th><th>t</th><th>p</th><th>95% CI</th><th>VIF</th></tr>
+<tr><td>感知价值</td><td>0.28</td><td>0.06</td><td>.30</td><td>4.67</td><td>&lt; .001</td><td>[0.16, 0.40]</td><td>1.62</td></tr>
+<tr><td>满意度</td><td>0.33</td><td>0.07</td><td>.32</td><td>4.71</td><td>&lt; .001</td><td>[0.19, 0.47]</td><td>1.71</td></tr>
+<tr><td>信任</td><td>0.12</td><td>0.05</td><td>.14</td><td>2.40</td><td>.017</td><td>[0.02, 0.22]</td><td>1.38</td></tr>
+</table></div>
+<p class="note">合成示例；因变量为忠诚度。表注写：n = 220；B 为未标准化系数，β 为标准化系数；VIF 为方差膨胀因子。</p>
+
+<h2>VIF、DW 与残差诊断</h2>
+<ul>
+<li><b>VIF</b> 高意味着预测变量彼此高度相关，系数估计不稳定、SE 变大。处理办法有合并变量、删除理论上冗余的变量、中心化（对交互项尤其）。</li>
+<li><b>DW（Durbin-Watson）</b>：值接近 2 表示残差序列无明显一阶自相关；常用宽松参考 1.5–2.5。它主要针对有顺序的数据（如时间序列），横截面问卷里不必过度解读，但如果导师/期刊要求就照报。</li>
+<li><b>残差检查</b>：P-P 图或直方图看近似正态；残差–预测值散点看方差齐性；Cook's D 等找强影响点；若违反假设，考虑稳健标准误（如 HC3）、变量变换或稳健回归，并说明。</li>
+<li><b>观测独立</b>：来自同一单位/班级/家庭的样本可能有聚集性，需要考虑多层模型或聚类稳健标准误。</li>
+</ul>
+
+<h2>分类变量与编码</h2>
+<p>k 个类别的分类自变量要生成 k−1 个哑变量，并说明参照组；不能把 k 个哑变量全放进模型。连续变量若要进入交互项，先中心化；交互项要单独报告，不要只报主效应。</p>
+
+<h2>怎么写进论文</h2>
+<p>三线表编号和标题放在表上方，表注放下方，写明 n、变量编码、B/β 含义、显著性标记。正文按“模型整体 → 关键系数 → 方向与效应大小 → 与假设的对应”顺序叙述。不要只挑显著的写；不显著的结果也要报告并解释。</p>
+<div class="box">“采用多元线性回归检验假设 H2。结果显示，模型整体显著，F(3, 216) = 28.56，p &lt; .001，R² = .284，调整 R² = .274。感知价值（B = 0.28，SE = 0.06，β = .30，p &lt; .001）、满意度（B = 0.33，SE = 0.07，β = .32，p &lt; .001）与信任（B = 0.12，SE = 0.05，β = .14，p = .017）均显著正向预测忠诚度。各变量 VIF 介于 1.38–1.71。以上为合成示例。”</div>
+
+<h2>常见问题</h2>
+<ul>
+<li>只报 p，不报 B、SE、CI 和效应量；或把 β 当作因果效应。</li>
+<li>分类变量没有哑变量编码，或只报“参照组未说明”。</li>
+<li>用 R² 偏低判定模型“失败”；社会科学里 R² 低于 .30 很常见，关键看理论和稳健性。</li>
+<li>共线性不报、缺失值处理不说明、各表 n 不一致却不解释。</li>
+<li>用“X 导致 Y”描述横截面回归结果；应写“X 与 Y 显著相关/预测”。</li>
+</ul>
+
+<h2>相关阅读</h2>
+<ul class="rel">
+<li><a href="mediation-bootstrap.html">中介效应怎么做：Bootstrap 5000 次与间接效应 CI</a></li><li><a href="moderation-simple-slopes.html">调节效应与简单斜率</a></li><li><a href="thesis-data-analysis-section.html">毕业论文“数据分析”一节怎么写</a></li>
+</ul>
+<p class="cta-line">需要现成工具时再看：<a href="../demo/report.html">样例报告</a> · <a href="../buy.html">SurveyStat（¥9.9 买断，另有人工代分析 ¥39.9）</a> · <a href="../checklist.html">免费自查清单</a>。上面所有步骤都可以自己手工完成。</p>
+<p class="small disclaimer">统计结论仅供研究参考，不替代导师/统计顾问意见。</p>
+</div>
+</body>
+</html>

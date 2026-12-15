@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>问卷星导出数据怎么分析：两行表头、文本选项与清洗步骤 · SurveyStat</title>
+<meta name="description" content="问卷星 xlsx/CSV 导出后的结构、两行表头与文本选项处理、无效问卷清洗、反向题与缺失值，附 Python 读取示例与本地工具路线。">
+<link rel="canonical" href="https://11ky-code.github.io/sky-survey-analyst/qa/wenjuanxing-export-cleaning.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:#1f2933;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.85}
+.wrap{max-width:840px;margin:0 auto;padding:28px 22px 56px;background:#fff}
+.crumb{font-size:14px;margin-bottom:14px;color:#5b6770}
+.crumb a{color:#28557d;text-decoration:none;margin-right:14px;white-space:nowrap}
+h1{font-size:28px;line-height:1.4;margin:4px 0 6px;color:#16222e}
+h2{font-size:20px;margin:30px 0 8px;border-left:4px solid #28557d;padding-left:10px}
+h3{font-size:17px;margin:18px 0 4px}
+p,li{font-size:15.5px;color:#2f3a44}
+ul,ol{padding-left:22px}
+.small{color:#5b6770;font-size:13.5px}
+.box{background:#f5f8fb;border:1px solid #d7dee6;border-radius:10px;padding:12px 16px;margin:14px 0}
+.formula{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:10px 14px;font-family:Consolas,Menlo,monospace;font-size:14.5px;overflow-x:auto;margin:10px 0}
+.warn{background:#fff7ec;border:1px solid #e9d3b0;border-radius:10px;padding:12px 16px;margin:14px 0}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:14px}
+pre{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;padding:0}
+.table-wrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid #d7dee6;padding:8px 8px;text-align:left;vertical-align:top}
+th{border-top:2px solid #1f2933;background:#f5f8fb;font-weight:600}
+.note{color:#5b6770;font-size:13.5px;margin:4px 0 0}
+.rel a{color:#28557d}
+.cta-line{background:#f5f8fb;border:1px solid #d7dee6;border-left:4px solid #28557d;border-radius:8px;padding:10px 14px;margin:26px 0 10px;font-size:14.5px}
+.cta-line a{color:#28557d}
+.disclaimer{color:#5b6770;font-size:13.5px}
+@media (max-width:600px){.wrap{padding:18px 15px 44px}h1{font-size:23px}h2{font-size:18px}p,li{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb" aria-label="页面导航"><a href="../index.html">← 返回产品页</a><a href="../checklist.html">自查清单</a><a href="../demo/report.html">样例报告</a></nav>
+<h1>问卷星导出数据怎么分析：两行表头、文本选项与清洗步骤</h1>
+
+<p class="small">数据导入与清洗 · 示例数据均为合成</p>
+<p>问卷星（wjx.cn）导出的是“给人看的表”，不是“给统计软件用的表”：常见两行表头、选项文本、多选题挤在一个单元格里。分析前把结构理清，比急着跑信度重要得多。</p>
+
+<h2>导出文件常见结构</h2>
+<ul>
+<li><b>表头通常占两行</b>：第一行是题干，第二行是选项或量表分值标签（如“非常同意/同意/…”或“1/2/3…”）；数据从第三行左右开始。不同版本或导出设置可能不同，先打开确认。</li>
+<li><b>前置元数据列</b>：常见“序号、提交答卷时间、所用时间、来源、来源详情、来自IP”等，不属于研究变量。</li>
+<li><b>选项编码</b>：单选/量表可按“选项序号”或“选项文本”导出，取决于下载时的设置。若为文本，需要映射回 1–5 的分数；若为序号，确认 1 对应哪个选项。</li>
+<li><b>多选题</b>：选项通常用分隔符挤在一列（常见为“┋”，也有“|”，以实际文件为准），分析前要拆分或按“是否提及”重新编码。</li>
+<li><b>矩阵题</b>：每个子题占一列，表头在第二行可能重复题干。</li>
+</ul>
+
+<h2>清洗步骤</h2>
+<ol>
+<li><b>备份原文件</b>，所有清洗在副本上做，保留原始表头。</li>
+<li><b>确认表头行数与数据起始行</b>；把题目列重命名为 Q1…Qn，建立“题号—维度—反向与否—选项映射”对照表。</li>
+<li><b>处理元数据</b>：作答时长可用于筛无效；IP/来源仅作线索，不能仅凭重复 IP 就判定作弊（校园网、同一家庭会共享出口）。</li>
+<li><b>筛无效问卷</b>：直线作答（同一维度全部选同一项）、作答时间明显过短、关键题逻辑矛盾、重复提交等；每条规则写清、报告剔除数量。</li>
+<li><b>选项映射与反向题</b>：文本选项映射为数值；反向题按 min+max−x 转换；多选题拆成哑变量。</li>
+<li><b>缺失值</b>：统计每列缺失率；问卷星若设置必答，缺失主要来自“不适用”或跳题。说明用整行删除还是成对删除，并报告最终有效 n。</li>
+<li><b>导出干净 CSV</b>：列名、编码、量表分值统一后再进入 α、EFA 或回归。</li>
+</ol>
+
+<h2>Python 读取的稳妥起点</h2>
+<pre><code>import pandas as pd
+
+path = "问卷星导出.xlsx"
+raw = pd.read_excel(path, header=None)
+print(raw.shape)
+print(raw.iloc[:4, :8])      # 先看前几行，确认表头占几行
+
+# 以下按“前两行为表头、数据从第 3 行开始”的常见情况示范
+df = raw.iloc[2:].copy()
+df.columns = [f"c{i}" for i in range(df.shape[1])]
+
+# 查看前几列，按实际列确认元数据列（序号/提交时间/所用时间/来源/IP 等）
+# 例如确认后：df = df.drop(columns=["c0","c1","c2","c3","c4","c5"])
+print(df.iloc[:3, :10])
+print(df.isna().mean().sort_values(ascending=False).head(10))</code></pre>
+<p class="note">示例代码只示范读取与检查；表头行数、元数据列位置、选项文本都以你实际导出的文件为准，不要照抄列号。</p>
+<p>量表题转换数值时，建议只对目标列做 <code>pd.to_numeric(errors="coerce")</code> 并检查转换失败的行；多选题用 <code>str.split("┋")</code> 后再做“是否包含某选项”的哑变量。导出 CSV 时指定 <code>encoding="utf-8-sig"</code>，再用统计软件读入，可避免中文乱码。</p>
+
+<h2>清洗完的分析路线</h2>
+<p>描述统计与样本特征 → 信度（逐维度 α、CITC）→ 效度（KMO/Bartlett、EFA）→ 共同方法偏差（Harman）→ 相关 → 差异检验或回归 → 中介/调节。每一步都记录 n 和缺失处理；论文里给出一张“回收—剔除—有效”的流程图。</p>
+<div class="box">“本次调查共回收问卷 260 份，剔除作答时间过短 8 份、直线作答 6 份、重复提交 4 份，最终获得有效问卷 242 份，有效回收率为 93.1%。量表题项反向计分后纳入分析，缺失值采用整行删除，各分析有效样本量为 242。”以上为合成示例。</div>
+
+<h2>常见坑</h2>
+<ul>
+<li>直接把两行表头一起读入，把第二行当成一条“被试数据”；或把题干行当列名，变量名变成一长串题干。</li>
+<li>选项文本未映射，1–5 分被当成字符串；或者把“非常同意”按字母顺序变成了 1。</li>
+<li>没有保存“选项—分值”映射表，换一台电脑/换一个人就复现不了。</li>
+<li>只看 α，不先处理反向题和多选题；或报告的有效 n 与软件输出不一致。</li>
+</ul>
+
+<h2>相关阅读</h2>
+<ul class="rel">
+<li><a href="reverse-coded-items.html">反向题怎么计分：公式、常见错误与 α 变负</a></li><li><a href="cronbach-alpha-below-07.html">Cronbach&#x27;s α 低于 0.7 怎么办</a></li><li><a href="thesis-data-analysis-section.html">毕业论文“数据分析”一节怎么写</a></li>
+</ul>
+<p class="cta-line">需要现成工具时再看：<a href="../demo/report.html">样例报告</a> · <a href="../buy.html">SurveyStat（¥9.9 买断，另有人工代分析 ¥39.9）</a> · <a href="../checklist.html">免费自查清单</a>。上面所有步骤都可以自己手工完成。</p>
+<p class="small disclaimer">统计结论仅供研究参考，不替代导师/统计顾问意见。</p>
+</div>
+</body>
+</html>

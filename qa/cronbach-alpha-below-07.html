@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cronbach&#x27;s α 低于 0.7 怎么办：排查步骤与处理 · SurveyStat</title>
+<meta name="description" content="Cronbach&#x27;s α 低于 0.7 不一定要删题。按反向题、维度拆分、CITC、删除后 α、题项数量逐步排查，附合成示例表格与论文写法。">
+<link rel="canonical" href="https://11ky-code.github.io/sky-survey-analyst/qa/cronbach-alpha-below-07.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6f9;color:#1f2933;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.85}
+.wrap{max-width:840px;margin:0 auto;padding:28px 22px 56px;background:#fff}
+.crumb{font-size:14px;margin-bottom:14px;color:#5b6770}
+.crumb a{color:#28557d;text-decoration:none;margin-right:14px;white-space:nowrap}
+h1{font-size:28px;line-height:1.4;margin:4px 0 6px;color:#16222e}
+h2{font-size:20px;margin:30px 0 8px;border-left:4px solid #28557d;padding-left:10px}
+h3{font-size:17px;margin:18px 0 4px}
+p,li{font-size:15.5px;color:#2f3a44}
+ul,ol{padding-left:22px}
+.small{color:#5b6770;font-size:13.5px}
+.box{background:#f5f8fb;border:1px solid #d7dee6;border-radius:10px;padding:12px 16px;margin:14px 0}
+.formula{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:10px 14px;font-family:Consolas,Menlo,monospace;font-size:14.5px;overflow-x:auto;margin:10px 0}
+.warn{background:#fff7ec;border:1px solid #e9d3b0;border-radius:10px;padding:12px 16px;margin:14px 0}
+code{background:#eef2f6;padding:1px 5px;border-radius:4px;font-size:14px}
+pre{background:#f5f8fb;border:1px solid #d7dee6;border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.6}
+pre code{background:none;padding:0}
+.table-wrap{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th,td{border-bottom:1px solid #d7dee6;padding:8px 8px;text-align:left;vertical-align:top}
+th{border-top:2px solid #1f2933;background:#f5f8fb;font-weight:600}
+.note{color:#5b6770;font-size:13.5px;margin:4px 0 0}
+.rel a{color:#28557d}
+.cta-line{background:#f5f8fb;border:1px solid #d7dee6;border-left:4px solid #28557d;border-radius:8px;padding:10px 14px;margin:26px 0 10px;font-size:14.5px}
+.cta-line a{color:#28557d}
+.disclaimer{color:#5b6770;font-size:13.5px}
+@media (max-width:600px){.wrap{padding:18px 15px 44px}h1{font-size:23px}h2{font-size:18px}p,li{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb" aria-label="页面导航"><a href="../index.html">← 返回产品页</a><a href="../checklist.html">自查清单</a><a href="../demo/report.html">样例报告</a></nav>
+<h1>Cronbach&#x27;s α 低于 0.7 怎么办：排查步骤与处理</h1>
+
+<p class="small">问卷信度 · 示例数据均为合成</p>
+<p>Cronbach's α 低于 .70 是问卷论文里最常见的卡住点。先别删题：α 偏低的原因通常能在十分钟内定位。按下面的顺序排查，再决定是修订、删题，还是如实报告并说明局限。</p>
+
+<h2>先看公式，知道 α 受什么影响</h2>
+<div class="formula">α = k/(k−1) × [1 − Σσᵢ² / σ²total]</div>
+<p>k 是题项数，σᵢ² 是第 i 题的方差，σ²total 是总分的方差。题目越多、题目之间相关越高，α 越大。一个只有 3 题、题间平均相关 .40 的维度，α 约为 .67——题目质量不差，也很难到 .70。所以先看维度有几个题，再谈删题。</p>
+
+<h2>五步排查</h2>
+<ol>
+<li><b>反向题是否重编码</b>：5 点量表用 6 − x，7 点用 8 − x。漏做反向题时，反向题的校正题总相关（CITC）会接近 0 或为负，α 直接掉到很低甚至为负。详见<a href="reverse-coded-items.html">反向题计分</a>。</li>
+<li><b>是否把多维量表混在一起算</b>：α 假设单维。把服务品质、满意度、忠诚度合成一个总分算 α，偏低是正常的。先按理论维度分别算，再决定是否报总量表。</li>
+<li><b>是否用了正确的样本</b>：以清洗后的有效样本为准，CITC 和删除后 α 都基于同一批案例；把缺失值处理方式说清楚。</li>
+<li><b>看 CITC 与“删除该项后的 α”</b>，不要只看一个总 α。</li>
+<li><b>看题项数与作答质量</b>：2–3 题的维度、直线作答、题干歧义，都会拉低 α。</li>
+</ol>
+
+<h2>CITC 和删除后 α 怎么读</h2>
+<div class="table-wrap"><table>
+<tr><th>题项</th><th>CITC</th><th>删除该项后的 α</th></tr>
+<tr><td>Q1</td><td>.42</td><td>.58</td></tr>
+<tr><td>Q2</td><td>.39</td><td>.56</td></tr>
+<tr><td>Q3</td><td>.36</td><td>.59</td></tr>
+<tr><td>Q4</td><td>.18</td><td>.74</td></tr>
+<tr><td>Q5</td><td>.45</td><td>.55</td></tr>
+<tr><td>Q6</td><td>.33</td><td>.60</td></tr>
+</table></div>
+<p class="note">合成示例：n = 180，6 题，5 点量表，当前 α = .62。</p>
+<p>判断规则：CITC ≥ .30 一般保留；低于 .30 先查反向、维度归属和题干歧义，而不是直接删。删除后 α 明显升高（如从 .62 到 .74），且该题理论上可舍弃、或与剩余题目语义重复时，才考虑删。每次只删一题，重算后再决定下一题。</p>
+
+<h2>常见原因与处理</h2>
+<ul>
+<li><b>反向题漏处理</b>：重编码后重算，多数 α 会立刻回升。</li>
+<li><b>维度混算</b>：按维度报告 α，总量表 α 只作补充。</li>
+<li><b>题项太少</b>：报告题间平均相关或 McDonald's ω 作为补充。探索性研究中 .60–.70 有时被视为可接受（Hair et al., 2010），但要写明理由，不能把它说成优秀。</li>
+<li><b>题目歧义、一题问两件事</b>：修订题目后重测，或在局限里说明。</li>
+<li><b>α 高于 .95</b>：反而要查题目是否重复、语义是否过近。</li>
+</ul>
+
+<h2>论文里可以这样写</h2>
+<div class="box">“服务品质量表共 6 题，Cronbach's α = .62。第 4 题 CITC = .18，删除后 α 升至 .74；结合该题与其余题目语义重复，删除后 5 题 α = .74，CITC 为 .33–.45。考虑到题项数较少，另报告 McDonald's ω = .75。后续分析按维度使用该量表。”以上为合成示例。</div>
+
+<h2>不要做的事</h2>
+<ul>
+<li>为了把 α 凑到 .70，连续删到某维度只剩 1–2 题。这既降低内容效度，也常让后续分析无法进行。</li>
+<li>只报删题后的结果，不写删题理由和删前数值。</li>
+<li>只报总量表 α、不报各维度，或把 α 当作效度证据。</li>
+<li>修改数据、编造被试。答辩和盲审时，这比 α 偏低严重得多。</li>
+</ul>
+<p>如果排查完 α 仍在 .60–.70，且量表题项少、维度有理论依据，如实报告并说明局限，比硬凑数字更稳。</p>
+
+
+<h2>补充：别把 α 当万能指标</h2>
+<p>α 是内部一致性的一个下界，不是单维性检验：题目测了两个维度时，α 也可能不低。α 还受样本同质性影响，样本越同质，方差越小，α 可能下降。报告时写清 n、题项数、维度；若要做跨时间稳定性或评分者一致性，α 不适用，应考虑重测信度、ICC 或 Kappa。α 与 McDonald's ω 的差别在于 ω 不假设所有题目载荷相等；两者差距大时，说明题目载荷不均衡，补充报告 ω 更合适。</p>
+
+<h2>相关阅读</h2>
+<ul class="rel">
+<li><a href="reverse-coded-items.html">反向题怎么计分：公式、常见错误与 α 变负</a></li><li><a href="efa-step-by-step.html">探索性因子分析（EFA）怎么做</a></li><li><a href="thesis-data-analysis-section.html">毕业论文“数据分析”一节怎么写</a></li>
+</ul>
+<p class="cta-line">需要现成工具时再看：<a href="../demo/report.html">样例报告</a> · <a href="../buy.html">SurveyStat（¥9.9 买断，另有人工代分析 ¥39.9）</a> · <a href="../checklist.html">免费自查清单</a>。上面所有步骤都可以自己手工完成。</p>
+<p class="small disclaimer">统计结论仅供研究参考，不替代导师/统计顾问意见。</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>问卷数据体检（免费）— Cronbach α / KMO / Bartlett / Harman 在线计算 · SurveyStat</title>
+<meta name="description" content="免费问卷数据体检：上传 CSV / XLSX，自动计算 Cronbach's α、KMO、Bartlett 球形检验、Harman 单因子检验并给中文建议。纯浏览器本地计算，数据不上传、不联网。">
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+body{margin:0;background:#f4f6f9;color:#1f2933;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.75;-webkit-text-size-adjust:100%}
+a{color:#28557d;text-underline-offset:2px}
+.wrap{max-width:940px;margin:0 auto;padding:0 16px 44px}
+.topnav{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;padding:14px 2px;font-size:14px;flex-wrap:wrap}
+.topnav .brand{font-weight:800;font-size:16px;color:#16222e;text-decoration:none;letter-spacing:.2px}
+.topnav .brand small{font-weight:500;color:#5b6770;font-size:12.5px;margin-left:6px}
+.topnav .navlinks{display:flex;gap:14px;flex-wrap:wrap}
+.topnav .navlinks a{text-decoration:none}
+.topnav .navlinks a:hover{text-decoration:underline}
+.hero{background:#fff;border:1px solid #d7dee6;border-left:5px solid #28557d;border-radius:14px;padding:22px 24px 20px;margin:4px 0 16px}
+.hero h1{font-size:clamp(25px,4.6vw,33px);line-height:1.3;margin:0 0 8px;color:#16222e;letter-spacing:-.2px}
+.hero h1 .free{display:inline-block;font-size:13px;font-weight:700;color:#28557d;background:#eaf1f8;border:1px solid #c9d9e9;border-radius:999px;padding:1px 10px;vertical-align:middle;margin-left:6px;letter-spacing:0;line-height:1.6}
+.lead{font-size:15.5px;color:#2f3a44;margin:0 0 12px}
+.card{background:#fff;border:1px solid #d7dee6;border-radius:14px;padding:20px 22px 22px;margin:0 0 16px}
+.card h2{font-size:20px;line-height:1.4;margin:0 0 12px;border-left:4px solid #28557d;padding-left:10px;color:#16222e}
+.card h2:focus{outline:none}
+.card h3{font-size:16px;line-height:1.4;margin:20px 0 6px;color:#16222e}
+.hero .privacy{margin-top:2px}
+.privacy{display:flex;gap:8px;align-items:flex-start;background:#eef5f1;border:1px solid #cfe3d6;color:#1e5c3a;border-radius:10px;padding:9px 13px;font-size:13.5px;line-height:1.65}
+.privacy::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#2e7d4f;margin-top:7px;box-shadow:0 0 0 3px rgba(46,125,79,.14)}
+.io-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.io-box{background:#f8fafc;border:1px solid #d7dee6;border-radius:12px;padding:14px 15px 13px;min-width:0}
+.io-box h3{margin:0 0 8px;font-size:15px;color:#16222e}
+.dropzone{display:block;border:1.5px dashed #9fb3c7;border-radius:10px;background:#fff;padding:14px 14px 12px;cursor:pointer;transition:border-color .15s,background .15s}
+.dropzone:hover,.dropzone.drag{border-color:#28557d;background:#f2f7fc}
+.dz-title{display:block;font-weight:700;font-size:14.5px;color:#28557d}
+.dz-sub{display:block;font-size:12.5px;color:#5b6770;margin:2px 0 8px;line-height:1.55}
+.dropzone input[type=file]{display:block;width:100%;font-size:13px;color:#2f3a44;font-family:inherit}
+.dropzone input[type=file]::file-selector-button{font:inherit;font-size:13px;border:1px solid #b9c8d8;background:#f5f8fb;color:#1f2933;border-radius:7px;padding:5px 11px;margin-right:9px;cursor:pointer}
+.io-box textarea{min-height:112px}
+.inp{width:100%;padding:10px 12px;border:1px solid #c0cddb;border-radius:8px;background:#fff;color:#1f2933;font:inherit;font-size:15px;line-height:1.6}
+.inp:focus{outline:2px solid #28557d;outline-offset:1px;border-color:#28557d}
+textarea.inp{resize:vertical;min-height:92px}
+select.inp{padding-right:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:#28557d;color:#fff;border:1px solid #28557d;border-radius:9px;padding:10px 17px;font-size:15px;font-weight:700;line-height:1.5;cursor:pointer;font-family:inherit;text-decoration:none}
+.btn:hover{background:#1f4668;border-color:#1f4668}
+.btn:focus-visible{outline:2px solid #16222e;outline-offset:2px}
+.btn:disabled{opacity:.55;cursor:default}
+.btn-ghost{background:#fff;color:#28557d;border-color:#b9c8d8}
+.btn-ghost:hover{background:#f2f7fc;border-color:#28557d;color:#28557d}
+.btn-sm{padding:5px 11px;font-size:13px;font-weight:600;border-radius:7px}
+.btn-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:10px 0 0}
+.status{font-size:13.5px;color:#5b6770;margin:10px 2px 0;min-height:1.3em}
+.status.ok{color:#1e5c3a}
+.error{background:#fff1f0;border:1px solid #f0c2bd;color:#9b2c22;border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0 0;white-space:pre-wrap}
+.warn{background:#fff7ec;border:1px solid #e9d3b0;color:#6b4a17;border-radius:10px;padding:10px 14px;font-size:13.5px;margin:12px 0 0}
+.warn b{display:block;margin-bottom:2px}
+.warn ul{margin:4px 0 0;padding-left:20px}
+.hint{font-size:12.5px;color:#5b6770;line-height:1.65;margin:5px 0 0}
+.hint code,.io-box code{background:#eef2f6;border-radius:4px;padding:1px 5px;font-size:12.5px;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+.small{font-size:13px;color:#5b6770;line-height:1.65}
+.opt-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start;justify-content:space-between;margin:0 0 4px}
+.data-summary{font-size:13.5px;color:#2f3a44;background:#f5f8fb;border:1px solid #d7dee6;border-radius:9px;padding:8px 12px;margin:0;flex:1 1 320px;overflow-wrap:anywhere}
+.field-inline{display:flex;align-items:center;gap:8px;flex:none;padding-top:2px}
+.field-inline label{font-size:13.5px;color:#2f3a44;white-space:nowrap}
+.inp-auto{width:auto;min-width:196px;padding:7px 10px;font-size:13.5px}
+.fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
+.legend{display:block;font-weight:700;font-size:14.5px;color:#16222e;padding:0;margin:0 0 5px}
+.legend-note{font-weight:400;font-size:12.5px;color:#5b6770}
+.preview-wrap{margin-top:2px}
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0 0;border-radius:6px}
+table.tbl{border-collapse:collapse;width:100%;font-size:14px;line-height:1.62}
+.tbl th,.tbl td{padding:7px 9px;text-align:left;vertical-align:top}
+.tbl th{background:#f5f8fb;border-top:2px solid #1f2933;border-bottom:1px solid #1f2933;font-weight:700;white-space:nowrap}
+.tbl td{border-bottom:1px solid #e2e8ef}
+.tbl tbody tr:last-child td{border-bottom:2px solid #1f2933}
+table.preview th{position:sticky;top:0;z-index:1}
+table.preview td{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+table.preview th{font-size:13px;max-width:230px;overflow:hidden;text-overflow:ellipsis}
+.preview-wrap .table-scroll{max-height:230px;overflow:auto}
+.check-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 8px}
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:2px 12px;max-height:196px;overflow:auto;border:1px solid #d7dee6;border-radius:10px;padding:9px 12px;background:#fff}
+.check{display:flex;align-items:center;gap:6px;font-size:13.5px;padding:3px 1px;min-width:0;cursor:pointer}
+.check input{flex:none;width:16px;height:16px;margin:0;accent-color:#28557d}
+.check span.name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.tag{flex:none;font-size:10.5px;line-height:1.5;color:#28557d;background:#eaf1f8;border:1px solid #c9d9e9;border-radius:4px;padding:0 4px;letter-spacing:.2px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:16px}
+.field label{display:block;font-weight:700;font-size:14px;color:#16222e;margin-bottom:5px}
+.field .hint{margin-top:4px}
+.action-row{margin-top:18px}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0 2px}
+.stat{background:#f5f8fb;border:1px solid #d7dee6;border-radius:11px;padding:11px 12px 9px;min-width:0}
+.stat-num{font-size:24px;font-weight:800;line-height:1.25;color:#28557d;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stat-label{font-size:12.5px;color:#5b6770;line-height:1.5;margin-top:2px}
+.result-meta{font-size:13px;color:#2f3a44;margin:10px 0 0;overflow-wrap:anywhere}
+.meta2{margin:8px 0 0}
+#resultWarnings:empty{display:none}
+.tbl .metric{white-space:nowrap;font-weight:700;color:#16222e}
+.alpha-val{font-variant-numeric:tabular-nums}
+.rate-low{color:#9b2c22;font-weight:700}
+.rate-small{color:#6b4a17}
+.suggestions{margin:6px 0 0;padding-left:22px}
+.suggestions li{font-size:14.5px;color:#2f3a44;margin:5px 0;overflow-wrap:anywhere}
+.cleaning{margin-top:14px;border-top:1px solid #e2e8ef;padding-top:10px}
+.cta{background:#28557d;color:#fff;border-radius:14px;padding:22px 24px;margin:0 0 16px}
+.cta-kicker{font-size:18px;font-weight:800;line-height:1.4;margin:0 0 2px;letter-spacing:.2px}
+.cta h2{font-size:22px;line-height:1.35;margin:0 0 8px;color:#fff;border:0;padding:0}
+.cta p{font-size:14.5px;line-height:1.75;margin:0 0 8px;color:#e7eef6}
+.cta ul{margin:6px 0 12px;padding-left:20px;font-size:14.5px;color:#f2f6fa}
+.cta li{margin:3px 0}
+.cta-price{font-size:21px;font-weight:800;margin:4px 0 12px;line-height:1.4}
+.cta-price .sep{opacity:.65;margin:0 4px;font-weight:400}
+.cta-actions{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 10px}
+.btn-light{background:#fff;color:#28557d;border-color:#fff}
+.btn-light:hover{background:#eaf1f8;border-color:#eaf1f8;color:#1f4668}
+.btn-outline-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.65)}
+.btn-outline-light:hover{background:rgba(255,255,255,.1);border-color:#fff;color:#fff}
+.cta-note{font-size:12.5px;color:#cfdded;margin:0 !important}
+.cta-note a{color:#fff}
+footer{border-top:1px solid #d7dee6;margin-top:22px;padding-top:14px}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;margin:0 0 6px}
+footer p{margin:0 0 4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width:760px){
+  .wrap{padding:0 12px 36px}
+  .hero{padding:18px 16px 16px}
+  .card{padding:16px 15px 17px}
+  .io-grid{grid-template-columns:1fr}
+  .grid-2{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .checks{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));max-height:220px}
+  .inp-auto{min-width:168px}
+  .card h2{font-size:18.5px}
+  .tbl th,.tbl td{padding:6px 7px;font-size:13px}
+  .cta{padding:18px 16px}
+  .cta-price{font-size:19px}
+  .cta-actions .btn{flex:1 1 150px}
+}
+@media (max-width:420px){
+  .opt-head{flex-direction:column}
+  .data-summary{flex:none}
+  .field-inline{width:100%;justify-content:space-between}
+  .inp-auto{flex:1}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="topnav" aria-label="站点导航">
+    <a class="brand" href="./">SurveyStat<small>问卷数据分析官</small></a>
+    <div class="navlinks">
+      <a href="./">产品页</a>
+      <a href="./checklist.html">自查清单</a>
+      <a href="./buy.html">购买完整版</a>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <h1>问卷数据体检<span class="free">免费</span></h1>
+    <p class="lead">上传问卷星 / Excel / CSV，一分钟拿到信效度前置结果：Cronbach's α（逐维度）、KMO、Bartlett 球形检验、Harman 单因子检验，附中文建议。不用装 Python，也不用注册。</p>
+    <div class="privacy" role="note">全程在你的浏览器里计算，数据不会上传、不联网。页面只读取本机的 <code>assets/xlsx.full.min.js</code>（用于解析 .xlsx）。</div>
+  </header>
+
+  <main>
+    <section class="card" id="dataCard" aria-labelledby="inputTitle">
+      <h2 id="inputTitle">1. 导入数据</h2>
+      <div class="io-grid">
+        <div class="io-box">
+          <h3>上传文件</h3>
+          <label class="dropzone" id="dropzone" for="fileInput">
+            <span class="dz-title">选择 .csv / .xlsx 文件</span>
+            <span class="dz-sub">也可以把文件拖到这里。文件只在你的浏览器里读取。</span>
+            <input type="file" id="fileInput" accept=".csv,.tsv,.txt,.xlsx,.xlsm,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+          </label>
+          <p class="hint">CSV 自动识别 UTF-8 / UTF-8 BOM / GBK 编码；XLSX 读取第一个工作表，问卷星式两行表头会自动判断。</p>
+        </div>
+        <div class="io-box">
+          <h3>或直接粘贴</h3>
+          <label class="sr-only" for="pasteInput">粘贴数据</label>
+          <textarea id="pasteInput" class="inp" rows="4" placeholder="从 Excel / 问卷星复制含表头的数据，粘贴到这里（制表符或逗号分隔）" spellcheck="false"></textarea>
+          <div class="btn-row">
+            <button type="button" class="btn btn-ghost" id="pasteBtn">读取粘贴内容</button>
+          </div>
+          <p class="hint">粘贴后点「读取粘贴内容」，再在下方确认题项与维度。</p>
+        </div>
+      </div>
+      <p class="status" id="loadMsg" role="status" aria-live="polite"></p>
+      <div class="error" id="loadError" role="alert" hidden></div>
+    </section>
+
+    <section class="card" id="optionsCard" hidden aria-labelledby="optionsTitle">
+      <h2 id="optionsTitle">2. 确认题项与维度</h2>
+      <div class="opt-head">
+        <p class="data-summary" id="dataSummary"></p>
+        <div class="field-inline">
+          <label for="headerRows">表头行数</label>
+          <select id="headerRows" class="inp inp-auto">
+            <option value="auto">自动识别</option>
+            <option value="1">1 行</option>
+            <option value="2">2 行（问卷星常见）</option>
+          </select>
+        </div>
+      </div>
+
+      <fieldset class="fieldset">
+        <legend class="legend">数据预览</legend>
+        <div class="preview-wrap" id="previewWrap"></div>
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend class="legend">① 纳入分析的题项列 <span class="legend-note">（自动识别的 Likert 列已默认勾选）</span></legend>
+        <div class="check-tools">
+          <button type="button" class="btn btn-ghost btn-sm" id="selectLikertBtn">全选 Likert 候选</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearSelectBtn">全不选</button>
+          <span class="small" id="checkedCount"></span>
+        </div>
+        <div class="checks" id="columnChecks"></div>
+        <p class="hint">Likert 识别规则（与免费版一致）：非空值都在 1–7 之间、全部是整数、至少 2 个不同取值；中文/英文同意度文本自动映射为 1–5。非 Likert 列默认不勾选，可手动勾选纳入。</p>
+      </fieldset>
+
+      <fieldset class="fieldset">
+        <legend class="legend">② 维度分组 <span class="legend-note">（可留空）</span></legend>
+        <label class="sr-only" for="scaleSpec">维度分组</label>
+        <textarea id="scaleSpec" class="inp" rows="3" placeholder="服务品质: Q1, Q2, Q3, Q4&#10;满意度: Q5-Q8&#10;忠诚度: Q9, Q10, Q11, Q12" spellcheck="false"></textarea>
+        <p class="hint">每行一个维度：<code>维度名: Q1, Q2, Q3</code> 或 <code>维度名: Q1-Q4</code>；支持中英文冒号、逗号、分号和连续编号范围。留空则把上面勾选的列合并为「总量表」。</p>
+      </fieldset>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="reverseItems">③ 反向题（逗号分隔，可留空）</label>
+          <input type="text" id="reverseItems" class="inp" placeholder="例如：Q4 或 Q4, Q9" autocomplete="off" spellcheck="false">
+          <p class="hint">按列名精确匹配。反向计分 = 1 + 量表点数 − 原始分。</p>
+        </div>
+        <div class="field">
+          <label for="points">量表点数（默认 5）</label>
+          <input type="number" id="points" class="inp" value="5" min="2" step="1" inputmode="numeric">
+          <p class="hint">有反向题时必须按这里的点数计算（常用 5 或 7），不会用样本最大值猜。</p>
+        </div>
+      </div>
+
+      <div class="btn-row action-row">
+        <button type="button" class="btn" id="analyzeBtn">开始体检（本地计算）</button>
+        <button type="button" class="btn btn-ghost" id="resetBtn">清除数据</button>
+        <span class="small" id="busyMsg" hidden>计算中…</span>
+      </div>
+      <div class="error" id="errorBox" role="alert" hidden></div>
+    </section>
+
+    <section class="card" id="resultSection" hidden aria-labelledby="resultTitle">
+      <h2 id="resultTitle" tabindex="-1">体检结果</h2>
+      <div class="privacy" role="note">全程在你的浏览器里计算，数据不会上传、不联网。</div>
+      <p class="result-meta" id="resultMeta"></p>
+
+      <div class="stat-grid">
+        <div class="stat"><div class="stat-num" id="statRaw">—</div><div class="stat-label">原始样本 N</div></div>
+        <div class="stat"><div class="stat-num" id="statUsed">—</div><div class="stat-label">有效样本 N（清洗后）</div></div>
+        <div class="stat"><div class="stat-num" id="statDup">—</div><div class="stat-label">重复行（已去除）</div></div>
+        <div class="stat"><div class="stat-num" id="statStraight">—</div><div class="stat-label">直线作答（已去除）</div></div>
+      </div>
+      <p class="small meta2" id="resultMeta2"></p>
+      <div id="resultWarnings"></div>
+
+      <h3>Cronbach's α（逐维度）</h3>
+      <div class="table-scroll">
+        <table class="tbl" id="alphaTable">
+          <thead><tr><th>维度</th><th>题数</th><th>n（完整作答）</th><th>Cronbach's α</th><th>评价</th></tr></thead>
+          <tbody id="alphaTableBody"></tbody>
+        </table>
+      </div>
+      <p class="hint">评价规则：n ≥ 30 且 n ≥ 5 × 题数才评级；α ≥ 0.80 信度良好，0.70–0.79 可接受，&lt; 0.70 偏低；α &gt; 0.95 时警惕题目重复。每个维度只用该维度题项完整作答的样本，所以各维度 n 可以不同。</p>
+
+      <h3>效度前置</h3>
+      <div class="table-scroll">
+        <table class="tbl" id="validityTable">
+          <thead><tr><th>指标</th><th>结果</th><th>怎么读</th></tr></thead>
+          <tbody>
+            <tr><td class="metric">KMO</td><td><b id="valKmo">—</b></td><td id="valKmoHint"></td></tr>
+            <tr><td class="metric">Bartlett 球形检验</td><td><b id="valBartlett">—</b></td><td id="valBartlettHint"></td></tr>
+            <tr><td class="metric">Harman 第一主成分</td><td><b id="valHarman">—</b></td><td id="valHarmanHint"></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>建议</h3>
+      <ul class="suggestions" id="suggestList"></ul>
+      <p class="hint cleaning" id="cleanNote"></p>
+    </section>
+
+    <section class="cta" id="cta" aria-labelledby="ctaTitle">
+      <div class="cta-kicker">需要完整版报告？</div>
+      <h2 id="ctaTitle">问卷数据分析官 SurveyStat</h2>
+      <p>免费体检只做信效度前置。完整版继续给你：</p>
+      <ul>
+        <li>探索性因子分析 EFA：因子载荷、旋转、累计方差解释率</li>
+        <li>t 检验 / 方差分析 / 卡方检验（含效应量）</li>
+        <li>相关、回归（β / VIF / DW）、中介 Bootstrap、调节与简单斜率</li>
+        <li>中文结论与写作建议 + Word 三线表 + 自包含 HTML 报告</li>
+      </ul>
+      <div class="cta-price">¥9.9 买断<span class="sep">/</span>¥39.9 人工代分析</div>
+      <div class="cta-actions">
+        <a class="btn btn-light" href="./buy.html">购买完整版</a>
+        <a class="btn btn-outline-light" href="./demo/report.html">看样例报告</a>
+      </div>
+      <p class="cta-note">完整版同样本机计算，数据不上传；不代写论文、不改数据、不保证显著。购买与人工代分析说明见 <a href="./buy.html">buy.html</a>。</p>
+    </section>
+
+    <section class="card" aria-labelledby="methodTitle">
+      <h2 id="methodTitle">它怎么算（可复现）</h2>
+      <ul class="suggestions" style="margin-top:2px">
+        <li><b>清洗顺序</b>：① 按全部列去除完全重复行；② 去除直线作答行（任一纳入维度 ≥3 题且这些题作答完全相同）；③ 每个维度的 α 只用该维度题项全部有效的样本；④ KMO / Bartlett / Harman 用全部纳入题项均完整的样本（listwise）。</li>
+        <li><b>缺失与文本</b>：空单元格、非数字文本按缺失处理（不当作 0）；常见中英文同意度 / 频率 / 评价文本映射为 1–5 后参与计算；其余无法识别的文本按缺失处理。</li>
+        <li><b>表头</b>：自动判断普通单行表头或问卷星式的两行表头（第二行全为文本且正文数值占比足够高、首行有空缺/重复/低基数时判 2 行），也可在上方手动指定 1 行或 2 行。</li>
+        <li><b>指标</b>：Cronbach's α = k/(k−1) × (1 − Σ题项方差 / 总分方差)；KMO 由相关矩阵逆矩阵的偏相关计算；Bartlett χ² = −(n − 1 − (2k + 5)/6) × ln|R|；Harman 取未旋转相关矩阵第一特征值 / 题数。</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    <div class="foot-links">
+      <a href="./">产品页</a>
+      <a href="./checklist.html">问卷数据分析自查清单</a>
+      <a href="./buy.html">购买完整版（¥9.9 / ¥39.9 人工代分析）</a>
+      <a href="./demo/report.html">样例报告</a>
+    </div>
+    <p class="small">本页不加载任何外部资源，无第三方统计或追踪；数据处理与计算全部在你的浏览器内完成。统计结果仅供研究参考，不替代导师或统计顾问的复核。算法与免费版 SurveyCheck 一致。</p>
+    <p class="small">最后更新：2026-12-15。</p>
+  </footer>
+</div>
+
+<script src="./assets/xlsx.full.min.js"></script>
+<script id="survey-core">
+/* survey-core: pure-JS port of products/survey-check/scripts/check_zero.py — no DOM access. */
+(function (root) {
+  'use strict';
+
+  var LIKERT_ENTRIES = [
+    ['非常不同意', 1], ['很不同意', 1], ['完全不同意', 1], ['强烈不同意', 1], ['极不同意', 1],
+    ['不同意', 2], ['比较不同意', 2], ['不太同意', 2], ['较不同意', 2],
+    ['一般', 3], ['中立', 3], ['说不清', 3], ['不确定', 3], ['普通', 3], ['中等', 3],
+    ['同意', 4], ['比较同意', 4], ['基本同意', 4], ['较同意', 4],
+    ['非常同意', 5], ['很同意', 5], ['完全同意', 5], ['强烈同意', 5], ['极同意', 5],
+    ['完全不符合', 1], ['非常不符合', 1], ['很不符合', 1], ['不符合', 2], ['比较不符合', 2],
+    ['符合', 4], ['比较符合', 4], ['非常符合', 5], ['完全符合', 5],
+    ['从不', 1], ['很少', 2], ['有时', 3], ['经常', 4], ['总是', 5],
+    ['极差', 1], ['较差', 2], ['一般', 3], ['较好', 4], ['极好', 5],
+    ['very strongly disagree', 1], ['strongly disagree', 1], ['disagree', 2],
+    ['somewhat disagree', 2], ['neither agree nor disagree', 3], ['neutral', 3],
+    ['agree', 4], ['somewhat agree', 4], ['strongly agree', 5], ['very strongly agree', 5],
+    ['never', 1], ['rarely', 2], ['sometimes', 3], ['often', 4], ['always', 5],
+    ['poor', 1], ['fair', 2], ['good', 3], ['very good', 4], ['excellent', 5],
+    ['强烈反对', 1], ['反对', 2], ['中立', 3], ['赞成', 4], ['强烈赞成', 5],
+    ['完全不同意。', 1]
+  ];
+
+  var PY_FLOAT_RE = /^[+-]?(?:(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?|inf(?:inity)?|nan)$/i;
+
+  function normText(v) {
+    if (v === null || v === undefined) return '';
+    return String(v).toLowerCase().replace(/[\s。.!！]+/g, '');
+  }
+
+  var LIKERT_TEXT = new Map();
+  for (var li = 0; li < LIKERT_ENTRIES.length; li++) {
+    LIKERT_TEXT.set(normText(LIKERT_ENTRIES[li][0]), LIKERT_ENTRIES[li][1]);
+  }
+
+  function parseNumeric(s) {
+    var cleaned = s.replace(/,/g, '');
+    if (!PY_FLOAT_RE.test(cleaned)) return null;
+    var n = Number(cleaned);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function toNumber(v) {
+    if (v === null || v === undefined) return { value: null, byText: false };
+    if (typeof v === 'number') {
+      if (!Number.isFinite(v)) return { value: null, byText: false };
+      return { value: v, byText: false };
+    }
+    var s = String(v).trim();
+    if (!s) return { value: null, byText: false };
+    var n = parseNumeric(s);
+    if (n !== null) return { value: n, byText: false };
+    var key = normText(s);
+    if (LIKERT_TEXT.has(key)) return { value: LIKERT_TEXT.get(key), byText: true };
+    return { value: null, byText: false };
+  }
+
+  function isTextValue(v) {
+    var s = String(v === null || v === undefined ? '' : v).trim();
+    if (!s) return false;
+    return !PY_FLOAT_RE.test(s.replace(/,/g, ''));
+  }
+
+  function numericRatio(rows, start) {
+    var cells = 0;
+    var num = 0;
+    for (var i = start; i < rows.length; i++) {
+      var r = rows[i] || [];
+      for (var j = 0; j < r.length; j++) {
+        var s = String(r[j] === null || r[j] === undefined ? '' : r[j]).trim();
+        if (!s) continue;
+        cells++;
+        if (PY_FLOAT_RE.test(s.replace(/,/g, ''))) num++;
+      }
+    }
+    return cells ? num / cells : 0.0;
+  }
+
+  function detectHeader(rows) {
+    if (!rows || rows.length < 3) return 1;
+    var row0 = rows[0] || [];
+    var row1 = rows[1] || [];
+    var r1 = row1.filter(function (c) { return String(c === null || c === undefined ? '' : c).trim(); });
+    if (!r1.length || !r1.every(isTextValue)) return 1;
+    if (numericRatio(rows, 2) < 0.6) return 1;
+    var r0 = row0.filter(function (c) { return String(c === null || c === undefined ? '' : c).trim(); });
+    if (!r0.length || r0.filter(isTextValue).length / Math.max(1, r0.length) < 0.5) return 1;
+    var hasBlank = row0.some(function (c) { return !String(c === null || c === undefined ? '' : c).trim(); });
+    var uniq0 = new Set(r0.map(String));
+    var dup0 = uniq0.size < r0.length;
+    var uniq1 = new Set(r1.map(String));
+    var lowCard = uniq1.size <= Math.max(1, Math.trunc(r1.length * 0.5));
+    return (hasBlank || dup0 || lowCard) ? 2 : 1;
+  }
+
+  function buildNames(rows, nHeader) {
+    var headRows = rows.slice(0, nHeader);
+    var ncol = headRows.length ? Math.max.apply(null, headRows.map(function (r) { return r.length; })) : 0;
+    var names = [];
+    var data;
+    if (nHeader === 2) {
+      var stems = [];
+      var last = '';
+      var row0 = rows[0] || [];
+      for (var i = 0; i < ncol; i++) {
+        var cell = i < row0.length ? String(row0[i]) : '';
+        if (!cell.trim()) {
+          stems.push(last);
+        } else {
+          last = cell.trim();
+          stems.push(last);
+        }
+      }
+      var row1 = rows[1] || [];
+      var opts = [];
+      for (var j = 0; j < ncol; j++) opts.push(j < row1.length ? String(row1[j]).trim() : '');
+      var counts = new Map();
+      for (var k = 0; k < opts.length; k++) {
+        if (opts[k]) counts.set(opts[k], (counts.get(opts[k]) || 0) + 1);
+      }
+      var used = new Set();
+      for (var m = 0; m < ncol; m++) {
+        var stem = stems[m];
+        var opt = opts[m];
+        var base;
+        if (opt && opt !== stem) {
+          if (counts.get(opt) === 1) base = opt;
+          else base = stem ? stem + '__' + opt : opt;
+        } else {
+          base = stem || ('列' + (m + 1));
+        }
+        var name = base;
+        var n2 = 2;
+        while (used.has(name)) { name = base + '_' + n2; n2++; }
+        used.add(name);
+        names.push(name);
+      }
+      data = rows.slice(2);
+    } else {
+      var first = rows.length ? rows[0] : [];
+      for (var a = 0; a < first.length; a++) {
+        names.push(String(first[a] === null || first[a] === undefined ? '' : first[a]).trim() || ('列' + (a + 1)));
+      }
+      var used1 = new Set();
+      for (var b = 0; b < names.length; b++) {
+        var nm = names[b];
+        var base1 = nm;
+        var k2 = 2;
+        while (used1.has(nm)) { nm = base1 + '_' + k2; k2++; }
+        used1.add(nm);
+        names[b] = nm;
+      }
+      data = rows.slice(1);
+    }
+    return { names: names, data: data };
+  }
+
+  function countUnquoted(line, ch) {
+    var count = 0;
+    var inQ = false;
+    for (var i = 0; i < line.length; i++) {
+      var c = line[i];
+      if (c === '"') {
+        if (inQ && line[i + 1] === '"') i++;
+        else inQ = !inQ;
+      } else if (!inQ && c === ch) {
+        count++;
+      }
+    }
+    return count;
+  }
+
+  function detectDelimiter(text) {
+    var lines = String(text === null || text === undefined ? '' : text).split(/\r?\n/);
+    var first = '';
+    for (var i = 0; i < lines.length; i++) {
+      if (lines[i].trim()) { first = lines[i]; break; }
+    }
+    if (!first) return ',';
+    var tabs = countUnquoted(first, '\t');
+    var commas = countUnquoted(first, ',');
+    var semis = countUnquoted(first, ';');
+    if (tabs > 0 && tabs >= commas && tabs >= semis) return '\t';
+    if (semis > commas && semis > tabs) return ';';
+    return ',';
+  }
+
+  function parseCSV(text, delimiter) {
+    var s = String(text === null || text === undefined ? '' : text);
+    if (s.charCodeAt(0) === 0xFEFF) s = s.slice(1);
+    var delim = delimiter || detectDelimiter(s);
+    var rows = [];
+    var row = [];
+    var field = '';
+    var inQuotes = false;
+    var i = 0;
+    function endRecord() {
+      if (row.length === 0 && field === '') {
+        rows.push([]);
+      } else {
+        row.push(field);
+        rows.push(row);
+      }
+      row = [];
+      field = '';
+    }
+    while (i < s.length) {
+      var ch = s[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (s[i + 1] === '"') { field += '"'; i += 2; continue; }
+          inQuotes = false; i++; continue;
+        }
+        field += ch; i++; continue;
+      }
+      if (ch === '"' && field === '') { inQuotes = true; i++; continue; }
+      if (ch === delim) { row.push(field); field = ''; i++; continue; }
+      if (ch === '\r') {
+        if (s[i + 1] === '\n') i++;
+        endRecord(); i++; continue;
+      }
+      if (ch === '\n') { endRecord(); i++; continue; }
+      field += ch; i++;
+    }
+    if (field !== '' || row.length > 0) { row.push(field); rows.push(row); }
+    return rows;
+  }
+
+  function colOkLikert(vals) {
+    var non = [];
+    for (var i = 0; i < vals.length; i++) if (vals[i] !== null) non.push(vals[i]);
+    if (non.length < 2) return false;
+    for (i = 0; i < non.length; i++) if (non[i] < 1 || non[i] > 7) return false;
+    for (i = 0; i < non.length; i++) if (Math.abs(non[i] - Math.round(non[i])) >= 1e-9) return false;
+    return new Set(non).size >= 2;
+  }
+
+  function prepare(rows, headerMode) {
+    if (!rows || !rows.length) throw new Error('数据为空');
+    var srows = rows.map(function (r) {
+      return Array.isArray(r) ? r.map(function (c) { return (c === null || c === undefined) ? '' : String(c); }) : [];
+    });
+    var nHeader;
+    if (headerMode === undefined || headerMode === null || headerMode === 'auto') {
+      nHeader = detectHeader(srows);
+    } else {
+      nHeader = Number(headerMode);
+      if (nHeader !== 1 && nHeader !== 2) throw new Error('表头行数只能是 1 行或 2 行');
+      if (srows.length < nHeader) throw new Error('表头行数（' + nHeader + ' 行）超过了数据行数');
+    }
+    var built = buildNames(srows, nHeader);
+    if (!built.names.length) throw new Error('没有识别到数据列：请检查文件内容或表头行数设置。');
+    var names = built.names;
+    var data = built.data.map(function (r) { return r.map(function (c) { return (c === null || c === undefined) ? '' : String(c); }); });
+    var likert = [];
+    for (var j = 0; j < names.length; j++) {
+      var vals = [];
+      for (var i = 0; i < data.length; i++) {
+        var cell = j < data[i].length ? data[i][j] : '';
+        var tv = toNumber(cell);
+        if (tv.value !== null) vals.push(tv.value);
+      }
+      if (colOkLikert(vals)) likert.push(names[j]);
+    }
+    return { n_header: nHeader, names: names, data: data, likert_items: likert, n_raw: data.length, n_cols: names.length };
+  }
+
+  function parseScaleSpec(text) {
+    var warnings = [];
+    var scales = [];
+    var index = new Map();
+    function addScale(name, items) {
+      if (index.has(name)) {
+        warnings.push('维度名「' + name + '」重复，后者覆盖前者');
+        scales[index.get(name)].items = items;
+      } else {
+        index.set(name, scales.length);
+        scales.push({ name: name, items: items });
+      }
+    }
+    var rawLines = String(text === null || text === undefined ? '' : text).split(/\r?\n/);
+    for (var li = 0; li < rawLines.length; li++) {
+      var line = rawLines[li].trim();
+      if (!line) continue;
+      var segments = [line];
+      var semiPieces = line.split(/[;；]/).map(function (x) { return x.trim(); }).filter(Boolean);
+      if (semiPieces.length > 1 && semiPieces.every(function (p) { return /[:：]/.test(p); })) {
+        segments = semiPieces;
+      }
+      for (var si = 0; si < segments.length; si++) {
+        var seg = segments[si];
+        var m = seg.match(/^([^:：]*)[:：]([\s\S]*)$/);
+        if (!m) { warnings.push('无法解析维度行（缺少中英文冒号）：' + seg); continue; }
+        var name = m[1].trim();
+        var rest = m[2];
+        if (!name) { warnings.push('维度名称为空：' + seg); continue; }
+        var tokens = rest.split(/[,，、;；]/).map(function (x) { return x.trim(); }).filter(Boolean);
+        if (!tokens.length) { warnings.push('维度「' + name + '」没有题项'); continue; }
+        var items = [];
+        for (var ti = 0; ti < tokens.length; ti++) {
+          var tok = tokens[ti];
+          var range = tok.match(/^(.+?)(\d+)\s*(?:-|–|—|~|～|至|到)\s*(.*?)(\d+)$/);
+          if (range) {
+            var p1 = range[1].trim();
+            var p2 = range[3].trim();
+            if (p2 === '') p2 = p1;
+            if (!p1 || p1 !== p2) {
+              warnings.push('范围写法无法识别，已按题项原名处理：' + tok);
+              items.push(tok);
+              continue;
+            }
+            var a = parseInt(range[2], 10);
+            var b = parseInt(range[4], 10);
+            if (b < a) { warnings.push('范围倒置，已忽略：' + tok); continue; }
+            if (b - a + 1 > 500) { warnings.push('范围过大，已忽略：' + tok); continue; }
+            for (var n = a; n <= b; n++) items.push(p1 + n);
+          } else {
+            items.push(tok);
+          }
+        }
+        if (!items.length) { warnings.push('维度「' + name + '」没有可用题项'); continue; }
+        addScale(name, items);
+      }
+    }
+    return { scales: scales, warnings: warnings };
+  }
+
+  function pearson(xs, ys) {
+    var pairs = [];
+    var len = Math.min(xs.length, ys.length);
+    for (var i = 0; i < len; i++) {
+      if (xs[i] !== null && xs[i] !== undefined && ys[i] !== null && ys[i] !== undefined) pairs.push([xs[i], ys[i]]);
+    }
+    var n = pairs.length;
+    if (n < 3) return null;
+    var mx = 0, my = 0;
+    for (i = 0; i < n; i++) { mx += pairs[i][0]; my += pairs[i][1]; }
+    mx /= n; my /= n;
+    var sxx = 0, syy = 0;
+    for (i = 0; i < n; i++) {
+      var dx = pairs[i][0] - mx;
+      var dy = pairs[i][1] - my;
+      sxx += dx * dx;
+      syy += dy * dy;
+    }
+    if (sxx <= 0 || syy <= 0) return null;
+    var sxy = 0;
+    for (i = 0; i < n; i++) sxy += (pairs[i][0] - mx) * (pairs[i][1] - my);
+    return sxy / Math.sqrt(sxx * syy);
+  }
+
+  function invertMatrix(a) {
+    var n = a.length;
+    var m = [];
+    for (var i = 0; i < n; i++) {
+      var row = a[i].slice();
+      for (var j = 0; j < n; j++) row.push(i === j ? 1.0 : 0.0);
+      m.push(row);
+    }
+    for (var col = 0; col < n; col++) {
+      var piv = col;
+      for (var r = col + 1; r < n; r++) {
+        if (Math.abs(m[r][col]) > Math.abs(m[piv][col])) piv = r;
+      }
+      if (Math.abs(m[piv][col]) < 1e-12) return null;
+      if (piv !== col) { var tmp = m[col]; m[col] = m[piv]; m[piv] = tmp; }
+      var d = m[col][col];
+      for (var c = 0; c < 2 * n; c++) m[col][c] = m[col][c] / d;
+      for (var r2 = 0; r2 < n; r2++) {
+        if (r2 !== col && Math.abs(m[r2][col]) > 1e-15) {
+          var f = m[r2][col];
+          for (var c2 = 0; c2 < 2 * n; c2++) m[r2][c2] = m[r2][c2] - f * m[col][c2];
+        }
+      }
+    }
+    var inv = [];
+    for (var k = 0; k < n; k++) inv.push(m[k].slice(n));
+    return inv;
+  }
+
+  function determinant(a) {
+    var n = a.length;
+    var m = a.map(function (row) { return row.slice(); });
+    var det = 1.0;
+    for (var col = 0; col < n; col++) {
+      var piv = col;
+      for (var r = col + 1; r < n; r++) {
+        if (Math.abs(m[r][col]) > Math.abs(m[piv][col])) piv = r;
+      }
+      if (Math.abs(m[piv][col]) < 1e-15) return 0.0;
+      if (piv !== col) { var tmp = m[col]; m[col] = m[piv]; m[piv] = tmp; det = -det; }
+      var d = m[col][col];
+      det *= d;
+      for (var r2 = col + 1; r2 < n; r2++) {
+        var f = m[r2][col] / d;
+        for (var c = col; c < n; c++) m[r2][c] -= f * m[col][c];
+      }
+    }
+    return det;
+  }
+
+  function jacobiEigenvalues(a) {
+    var n = a.length;
+    var m = a.map(function (row) { return row.slice(); });
+    var maxIter = 100 * n * n;
+    for (var it = 0; it < maxIter; it++) {
+      var p = 0, q = 1, mx = 0.0;
+      for (var i = 0; i < n; i++) {
+        for (var j = i + 1; j < n; j++) {
+          var v = Math.abs(m[i][j]);
+          if (v > mx) { mx = v; p = i; q = j; }
+        }
+      }
+      if (mx < 1e-10) break;
+      var app = m[p][p], aqq = m[q][q], apq = m[p][q];
+      var theta = (aqq - app) / (2 * apq);
+      var t = (theta >= 0 ? 1 : -1) / (Math.abs(theta) + Math.sqrt(theta * theta + 1));
+      var c = 1 / Math.sqrt(t * t + 1);
+      var s = t * c;
+      for (var k = 0; k < n; k++) {
+        var mkp = m[k][p], mkq = m[k][q];
+        m[k][p] = c * mkp - s * mkq;
+        m[k][q] = s * mkp + c * mkq;
+      }
+      for (var k2 = 0; k2 < n; k2++) {
+        var mpk = m[p][k2], mqk = m[q][k2];
+        m[p][k2] = c * mpk - s * mqk;
+        m[q][k2] = s * mpk + c * mqk;
+      }
+    }
+    var eig = [];
+    for (var d = 0; d < n; d++) eig.push(m[d][d]);
+    eig.sort(function (x, y) { return y - x; });
+    return eig;
+  }
+
+  var LANCZOS = [
+    0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
+    -176.61502916214059, 12.507343278686905, -0.13857109526572012,
+    9.9843695780195716e-6, 1.5056327351493116e-7
+  ];
+
+  function logGamma(z) {
+    if (z < 0.5) {
+      return Math.log(Math.PI / Math.sin(Math.PI * z)) - logGamma(1 - z);
+    }
+    z -= 1;
+    var x = LANCZOS[0];
+    for (var i = 1; i < LANCZOS.length; i++) x += LANCZOS[i] / (z + i);
+    var t = z + 7.5;
+    return 0.5 * Math.log(2 * Math.PI) + (z + 0.5) * Math.log(t) - t + Math.log(x);
+  }
+
+  function gammq(a, x) {
+    if (x <= 0) return 1.0;
+    if (x < a + 1) {
+      var ap = a, total = 1.0 / a, delta = 1.0 / a;
+      for (var i = 0; i < 300; i++) {
+        ap += 1;
+        delta *= x / ap;
+        total += delta;
+        if (Math.abs(delta) < Math.abs(total) * 1e-14) break;
+      }
+      var p = total * Math.exp(-x + a * Math.log(x) - logGamma(a));
+      return Math.max(0.0, Math.min(1.0, 1.0 - p));
+    }
+    var tiny = 1e-300;
+    var b = x + 1 - a;
+    var c = 1 / tiny;
+    var d = Math.abs(b) > tiny ? 1 / b : 1 / tiny;
+    var h = d;
+    for (var k = 1; k < 300; k++) {
+      var an = -k * (k - a);
+      b += 2;
+      d = an * d + b;
+      if (Math.abs(d) < tiny) d = tiny;
+      c = b + an / c;
+      if (Math.abs(c) < tiny) c = tiny;
+      d = 1 / d;
+      var del = d * c;
+      h *= del;
+      if (Math.abs(del - 1) < 1e-14) break;
+    }
+    var q = Math.exp(-x + a * Math.log(x) - logGamma(a)) * h;
+    return Math.max(0.0, Math.min(1.0, q));
+  }
+
+  function chi2Sf(stat, df) {
+    return gammq(df / 2.0, stat / 2.0);
+  }
+
+  function analyzePrepared(prepared, opts) {
+    opts = opts || {};
+    var names = prepared.names;
+    var data = prepared.data;
+    var nRaw = data.length;
+    var nameIndex = new Map();
+    for (var ni = 0; ni < names.length; ni++) nameIndex.set(names[ni], ni);
+    var warnings = [];
+
+    var selectedSet = null;
+    if (Object.prototype.hasOwnProperty.call(opts, 'selectedItems') && opts.selectedItems !== null && opts.selectedItems !== undefined) {
+      selectedSet = opts.selectedItems instanceof Set ? new Set(opts.selectedItems) : new Set(Array.from(opts.selectedItems));
+    }
+
+    var scaleEntries = [];
+    var scalesArg = opts.scalesArg === null || opts.scalesArg === undefined ? '' : String(opts.scalesArg);
+    if (scalesArg.trim()) {
+      var parsed = parseScaleSpec(scalesArg);
+      warnings = warnings.concat(parsed.warnings);
+      for (var pi = 0; pi < parsed.scales.length; pi++) {
+        var ps = parsed.scales[pi];
+        var present = [];
+        var ignored = [];
+        for (var ii = 0; ii < ps.items.length; ii++) {
+          var it = ps.items[ii];
+          if (!nameIndex.has(it)) { ignored.push(it); continue; }
+          if (selectedSet && !selectedSet.has(it)) { ignored.push(it + '（未勾选）'); continue; }
+          present.push(it);
+        }
+        if (ignored.length) warnings.push('维度「' + ps.name + '」忽略了：' + ignored.join('、'));
+        if (present.length) scaleEntries.push({ name: ps.name, items: present });
+        else warnings.push('维度「' + ps.name + '」没有可用题项，已跳过');
+      }
+      if (!scaleEntries.length) {
+        throw new Error('维度分组里没有可用题项：请检查列名、题项勾选，或清空分组改用所选列。');
+      }
+      if (selectedSet) {
+        var usedSet = new Set();
+        for (var ui = 0; ui < scaleEntries.length; ui++) for (var uj = 0; uj < scaleEntries[ui].items.length; uj++) usedSet.add(scaleEntries[ui].items[uj]);
+        var unusedSel = names.filter(function (n) { return selectedSet.has(n) && !usedSet.has(n); });
+        if (unusedSel.length) warnings.push('已勾选但未归入任何维度的列不会进入分析：' + unusedSel.join('、'));
+      }
+    } else {
+      var items;
+      if (selectedSet) {
+        items = names.filter(function (n) { return selectedSet.has(n); });
+        if (!items.length) throw new Error('请先勾选至少一个题项列（Likert 题或其他你要分析的列）。');
+      } else {
+        items = prepared.likert_items.slice();
+        if (!items.length) {
+          throw new Error('未识别到 Likert 量表题（1–7 整数或可识别的同意度量表文本）；请检查数据，或勾选/指定要分析的列。');
+        }
+      }
+      scaleEntries.push({ name: '总量表', items: items });
+    }
+
+    var allItems = [];
+    for (var ai = 0; ai < scaleEntries.length; ai++) {
+      for (var aj = 0; aj < scaleEntries[ai].items.length; aj++) {
+        if (allItems.indexOf(scaleEntries[ai].items[aj]) === -1) allItems.push(scaleEntries[ai].items[aj]);
+      }
+    }
+
+    // cleaning 1: exact duplicate rows on all columns (if >= 3 columns)
+    var useDup = names.length >= 3;
+    var seen = new Set();
+    var keep = [];
+    var duplicate = 0;
+    for (var ri = 0; ri < data.length; ri++) {
+      var row = data[ri];
+      if (useDup) {
+        var keyParts = [];
+        for (var kj = 0; kj < names.length; kj++) keyParts.push(kj < row.length ? String(row[kj]).trim() : '');
+        var key = JSON.stringify(keyParts);
+        if (seen.has(key)) { duplicate++; continue; }
+        seen.add(key);
+      }
+      keep.push(row);
+    }
+
+    // cleaning 2: straightlining within any scale with >= 3 items
+    var straight = 0;
+    var final = [];
+    for (var si = 0; si < keep.length; si++) {
+      var r = keep[si];
+      var isStraight = false;
+      for (var sj = 0; sj < scaleEntries.length; sj++) {
+        var sc = scaleEntries[sj];
+        if (sc.items.length < 3) continue;
+        var vals = [];
+        for (var sk = 0; sk < sc.items.length; sk++) {
+          var idx = nameIndex.get(sc.items[sk]);
+          var cell = idx < r.length ? r[idx] : '';
+          vals.push(toNumber(cell).value);
+        }
+        var allPresent = true;
+        for (var sv = 0; sv < vals.length; sv++) if (vals[sv] === null) { allPresent = false; break; }
+        if (allPresent) {
+          var same = true;
+          for (var sw = 1; sw < vals.length; sw++) if (vals[sw] !== vals[0]) { same = false; break; }
+          if (same) { isStraight = true; break; }
+        }
+      }
+      if (isStraight) straight++;
+      else final.push(r);
+    }
+    var nUsed = final.length;
+
+    // columns of cleaned rows
+    var colsFinal = new Map();
+    for (var ci = 0; ci < names.length; ci++) {
+      var colIdx = nameIndex.get(names[ci]);
+      var arr = [];
+      for (var cr = 0; cr < final.length; cr++) {
+        arr.push(toNumber(colIdx < final[cr].length ? final[cr][colIdx] : '').value);
+      }
+      colsFinal.set(names[ci], arr);
+    }
+
+    // missing cells (truly empty cells after cleaning), across all columns
+    var missingCells = 0;
+    for (var mi = 0; mi < final.length; mi++) {
+      for (var mj = 0; mj < names.length; mj++) {
+        if (!String(mj < final[mi].length ? final[mi][mj] : '').trim()) missingCells++;
+      }
+    }
+    var totalCells = Math.max(1, nUsed * names.length);
+    var missingPct = missingCells / totalCells * 100;
+
+    // reverse items (explicit points required; never inferred from the sample)
+    var reverseItems = [];
+    if (opts.reverseArg !== null && opts.reverseArg !== undefined) {
+      reverseItems = String(opts.reverseArg).split(/[,，、]/).map(function (x) { return x.trim(); }).filter(Boolean);
+    }
+    var points = null;
+    if (opts.points !== null && opts.points !== undefined && opts.points !== '') {
+      points = Number(opts.points);
+      if (!Number.isFinite(points) || !Number.isInteger(points)) throw new Error('量表点数必须是整数（如 5）。');
+    }
+    if (reverseItems.length) {
+      if (points === null) {
+        throw new Error('填了反向题就必须同时填写量表点数（如 5）：反向计分 = 1 + 点数 − 原始分，不按样本最大值猜。');
+      }
+      if (points < 2) throw new Error('量表点数必须 ≥ 2（常用 5 或 7）。');
+      var total = 1 + points;
+      var allSet = new Set(allItems);
+      for (var rvi = 0; rvi < reverseItems.length; rvi++) {
+        var rev = reverseItems[rvi];
+        if (!colsFinal.has(rev)) { warnings.push('反向题「' + rev + '」不在数据列中，已忽略'); continue; }
+        if (!allSet.has(rev)) warnings.push('反向题「' + rev + '」未被纳入本次分析，不影响结果');
+        var before = colsFinal.get(rev);
+        var after = [];
+        for (var rvj = 0; rvj < before.length; rvj++) after.push(before[rvj] === null ? null : total - before[rvj]);
+        colsFinal.set(rev, after);
+      }
+    }
+
+    function alphaFor(items) {
+      var complete = [];
+      for (var i = 0; i < nUsed; i++) {
+        var rowVals = [];
+        var ok = true;
+        for (var j = 0; j < items.length; j++) {
+          var v = colsFinal.get(items[j])[i];
+          if (v === null) { ok = false; break; }
+          rowVals.push(v);
+        }
+        if (ok) complete.push(rowVals);
+      }
+      var n = complete.length;
+      var k = items.length;
+      if (n < 3 || k < 2) return { alpha: null, n: n };
+      var itemVars = [];
+      for (var jj = 0; jj < k; jj++) {
+        var mean = 0;
+        for (var a1 = 0; a1 < n; a1++) mean += complete[a1][jj];
+        mean /= n;
+        var ss = 0;
+        for (var a2 = 0; a2 < n; a2++) { var dv = complete[a2][jj] - mean; ss += dv * dv; }
+        itemVars.push(ss / (n - 1));
+      }
+      var totals = [];
+      for (var a3 = 0; a3 < n; a3++) {
+        var tot = 0;
+        for (var a4 = 0; a4 < k; a4++) tot += complete[a3][a4];
+        totals.push(tot);
+      }
+      var mt = 0;
+      for (var a5 = 0; a5 < n; a5++) mt += totals[a5];
+      mt /= n;
+      var totalVar = 0;
+      for (var a6 = 0; a6 < n; a6++) { var dt = totals[a6] - mt; totalVar += dt * dt; }
+      totalVar /= (n - 1);
+      if (totalVar <= 0) return { alpha: null, n: n };
+      var sumItemVars = 0;
+      for (var a7 = 0; a7 < itemVars.length; a7++) sumItemVars += itemVars[a7];
+      return { alpha: (k / (k - 1)) * (1 - sumItemVars / totalVar), n: n };
+    }
+
+    var reliability = [];
+    for (var rli = 0; rli < scaleEntries.length; rli++) {
+      var resA = alphaFor(scaleEntries[rli].items);
+      reliability.push({ scale: scaleEntries[rli].name, n_items: scaleEntries[rli].items.length, n: resA.n, alpha: resA.alpha });
+    }
+
+    // listwise correlation matrix over all items
+    var kItems = allItems.length;
+    var completeRows = [];
+    for (var cri = 0; cri < nUsed; cri++) {
+      var crv = [];
+      var cok = true;
+      for (var crj = 0; crj < kItems; crj++) {
+        var cv = colsFinal.get(allItems[crj])[cri];
+        if (cv === null) { cok = false; break; }
+        crv.push(cv);
+      }
+      if (cok) completeRows.push(crv);
+    }
+    var nVal = completeRows.length;
+    var corr = [];
+    for (var ci2 = 0; ci2 < kItems; ci2++) {
+      var crow = [];
+      for (var cj2 = 0; cj2 < kItems; cj2++) crow.push(1.0);
+      corr.push(crow);
+    }
+    for (var ii2 = 0; ii2 < kItems; ii2++) {
+      for (var jj2 = ii2 + 1; jj2 < kItems; jj2++) {
+        var xi = [], xj = [];
+        for (var rr = 0; rr < nVal; rr++) { xi.push(completeRows[rr][ii2]); xj.push(completeRows[rr][jj2]); }
+        var pr = pearson(xi, xj);
+        corr[ii2][jj2] = pr === null ? 0.0 : pr;
+        corr[jj2][ii2] = corr[ii2][jj2];
+      }
+    }
+    var rankOk = true;
+    var inv = invertMatrix(corr);
+    if (inv === null) rankOk = false;
+    var kmo = null, bartlett = null, harman = null;
+    if (nVal > kItems && kItems >= 2 && rankOk) {
+      var diag = [];
+      for (var di = 0; di < kItems; di++) diag.push(Math.sqrt(Math.max(inv[di][di], 1e-12)));
+      var partial = [];
+      for (var p1 = 0; p1 < kItems; p1++) {
+        var prow = [];
+        for (var p2 = 0; p2 < kItems; p2++) prow.push(-inv[p1][p2] / (diag[p1] * diag[p2]));
+        partial.push(prow);
+      }
+      var totalR2 = 0, totalP2 = 0;
+      for (var k1 = 0; k1 < kItems; k1++) {
+        for (var k2 = 0; k2 < kItems; k2++) {
+          if (k1 === k2) continue;
+          totalR2 += corr[k1][k2] * corr[k1][k2];
+          totalP2 += partial[k1][k2] * partial[k1][k2];
+        }
+      }
+      var denom = totalR2 + totalP2;
+      kmo = denom > 0 ? totalR2 / denom : null;
+      var detVal = determinant(corr);
+      if (detVal > 0) {
+        var chi2 = -(nVal - 1 - (2 * kItems + 5) / 6.0) * Math.log(detVal);
+        var df = Math.floor(kItems * (kItems - 1) / 2);
+        bartlett = { chi2: chi2, df: df, p: chi2Sf(chi2, df) };
+      }
+      var eig = jacobiEigenvalues(corr);
+      harman = eig.length ? eig[0] / kItems * 100 : null;
+    }
+
+    var scalesObj = {};
+    for (var so = 0; so < scaleEntries.length; so++) {
+      Object.defineProperty(scalesObj, scaleEntries[so].name, {
+        value: scaleEntries[so].items.slice(), enumerable: true, writable: true, configurable: true
+      });
+    }
+
+    return {
+      n_header: prepared.n_header,
+      n_raw: nRaw,
+      n_used: nUsed,
+      duplicates: duplicate,
+      straightliners: straight,
+      missing_pct: missingPct,
+      likert_items: prepared.likert_items.slice(),
+      scales: scalesObj,
+      reliability: reliability,
+      n_valid_items: nVal,
+      kmo: kmo,
+      bartlett: bartlett,
+      harman: harman,
+      columns: names.slice(),
+      n_cols: names.length,
+      k_items: kItems,
+      points: points,
+      reverse_items: reverseItems,
+      singular: !rankOk,
+      warnings: warnings
+    };
+  }
+
+  function analyzeRows(rows, opts) {
+    opts = opts || {};
+    var prepared = prepare(rows, opts.headerRows);
+    return analyzePrepared(prepared, opts);
+  }
+
+  function rateAlpha(r) {
+    if (r.alpha === null || r.alpha === undefined) return '无法计算';
+    if (r.n < 30 || r.n < 5 * Math.max(1, r.n_items)) return '样本量过小，不作评级';
+    if (r.alpha >= 0.8) return '信度良好';
+    if (r.alpha >= 0.7) return '信度可接受';
+    return '信度偏低';
+  }
+
+  function kmoHint(kmo) {
+    if (kmo === null || kmo === undefined) return '相关矩阵奇异或样本不足，不适用；请检查重复题、常量题或样本量。';
+    if (kmo >= 0.7) return '≥ 0.70，适合做因子分析';
+    if (kmo >= 0.6) return '0.60–0.70，勉强适合，结果需谨慎';
+    return '< 0.60，不宜做因子分析';
+  }
+
+  function bartlettHint(b) {
+    if (!b) return '不适用（相关矩阵奇异或样本不足）';
+    return b.p < 0.05 ? 'p < 0.05，题项间存在相关，可继续做因子分析' : 'p ≥ 0.05，题项间相关性不足，不建议继续做因子分析';
+  }
+
+  function harmanHint(h) {
+    if (h === null || h === undefined) return '不适用（相关矩阵奇异或样本不足）';
+    return h < 40 ? '< 40%，未发现严重共同方法偏差（该检验较宽松，仅作参考）' : '≥ 40%，可能存在共同方法偏差，建议在局限中说明';
+  }
+
+  function buildSuggestions(res) {
+    var out = [];
+    var rel = res.reliability || [];
+    var rated = rel.filter(function (r) { return r.alpha !== null && r.alpha !== undefined; });
+    var low = rated.filter(function (r) { return r.alpha < 0.7; }).map(function (r) { return r.scale; });
+    if (rated.length) {
+      if (low.length) {
+        var p = (res.points === null || res.points === undefined) ? 5 : res.points;
+        out.push(low.join('、') + ' 的 α < 0.70：先检查反向题（' + p + ' 点量表 = ' + (p + 1) + ' − x）与题项归属。');
+        if (!res.reverse_items || !res.reverse_items.length) out.push('本次未填反向题；若题项含反向表述，请填写反向题列名与量表点数后重新体检。');
+      } else {
+        out.push('各量表 α ≥ 0.70（若样本量足够）。');
+      }
+    }
+    var small = rated.filter(function (r) { return r.n < 30 || r.n < 5 * Math.max(1, r.n_items); }).map(function (r) { return r.scale; });
+    if (small.length) out.push(small.join('、') + ' 样本量偏小（n < 30 或 n < 5 × 题数），α 仅作参考、不作评级；建议扩大样本后再下结论。');
+    var uncomputable = rel.filter(function (r) { return r.alpha === null || r.alpha === undefined; }).map(function (r) { return r.scale; });
+    if (uncomputable.length) out.push(uncomputable.join('、') + ' 的 α 无法计算：该维度有效样本不足 3 个、题项少于 2 个，或总分方差为 0；请检查缺失与题项归属。');
+    if (res.kmo === null || res.kmo === undefined) {
+      out.push('相关矩阵奇异或样本不足：KMO/Bartlett 不适用；请检查重复题、常量题或样本量。');
+    } else {
+      if (res.kmo >= 0.7) out.push('KMO ≥ 0.70：适合做因子分析；Bartlett 需 p < 0.05。');
+      else if (res.kmo >= 0.6) out.push('KMO 在 0.60–0.70：勉强可做因子分析，结果需谨慎解读。');
+      else out.push('KMO < 0.60：不宜做因子分析；先检查题项是否跨维度、反向题是否已处理。');
+      if (res.bartlett) {
+        if (res.bartlett.p < 0.05) out.push('Bartlett 球形检验 p < 0.05：题项间存在相关，可继续做因子分析。');
+        else out.push('Bartlett 球形检验 p ≥ 0.05：题项间相关性不足，不建议继续做因子分析。');
+      }
+      if (res.harman !== null && res.harman !== undefined) {
+        if (res.harman >= 40) out.push('Harman 第一主成分解释率 ' + res.harman.toFixed(2) + '% ≥ 40%：可能存在共同方法偏差，建议在局限中说明并补充程序控制。');
+        else out.push('Harman 第一主成分解释率 ' + res.harman.toFixed(2) + '% < 40%：未发现严重共同方法偏差（Harman 检验较宽松，仅作参考）。');
+      }
+      if (res.n_valid_items < 5 * res.k_items) {
+        out.push('当前 listwise 有效样本 n = ' + res.n_valid_items + '，题项 ' + res.k_items + ' 道（n/题项 = ' + (res.n_valid_items / Math.max(1, res.k_items)).toFixed(1) + '）：做 EFA 建议至少 5 倍题数（最好 10 倍），样本偏少时结果需谨慎。');
+      }
+    }
+    return out;
+  }
+
+  root.SurveyCore = {
+    version: '1.0',
+    parseCSV: parseCSV,
+    detectDelimiter: detectDelimiter,
+    detectHeader: detectHeader,
+    buildNames: buildNames,
+    prepare: prepare,
+    parseScaleSpec: parseScaleSpec,
+    analyzePrepared: analyzePrepared,
+    analyzeRows: analyzeRows,
+    rateAlpha: rateAlpha,
+    kmoHint: kmoHint,
+    bartlettHint: bartlettHint,
+    harmanHint: harmanHint,
+    buildSuggestions: buildSuggestions,
+    _internal: {
+      normText: normText,
+      toNumber: toNumber,
+      pearson: pearson,
+      invertMatrix: invertMatrix,
+      determinant: determinant,
+      jacobiEigenvalues: jacobiEigenvalues,
+      logGamma: logGamma,
+      chi2Sf: chi2Sf
+    }
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+</script>
+<script id="survey-ui">
+/* survey-ui: DOM wiring for site/tool.html (no network requests). */
+(function () {
+  'use strict';
+  var Core = window.SurveyCore;
+  var $ = function (id) { return document.getElementById(id); };
+
+  var els = {
+    fileInput: $('fileInput'),
+    dropzone: $('dropzone'),
+    pasteInput: $('pasteInput'),
+    pasteBtn: $('pasteBtn'),
+    loadMsg: $('loadMsg'),
+    loadError: $('loadError'),
+    optionsCard: $('optionsCard'),
+    dataSummary: $('dataSummary'),
+    headerRows: $('headerRows'),
+    previewWrap: $('previewWrap'),
+    columnChecks: $('columnChecks'),
+    checkedCount: $('checkedCount'),
+    selectLikertBtn: $('selectLikertBtn'),
+    clearSelectBtn: $('clearSelectBtn'),
+    scaleSpec: $('scaleSpec'),
+    reverseItems: $('reverseItems'),
+    points: $('points'),
+    analyzeBtn: $('analyzeBtn'),
+    resetBtn: $('resetBtn'),
+    busyMsg: $('busyMsg'),
+    errorBox: $('errorBox'),
+    resultSection: $('resultSection'),
+    resultTitle: $('resultTitle'),
+    resultMeta: $('resultMeta'),
+    resultMeta2: $('resultMeta2'),
+    resultWarnings: $('resultWarnings'),
+    statRaw: $('statRaw'),
+    statUsed: $('statUsed'),
+    statDup: $('statDup'),
+    statStraight: $('statStraight'),
+    alphaTableBody: $('alphaTableBody'),
+    valKmo: $('valKmo'),
+    valKmoHint: $('valKmoHint'),
+    valBartlett: $('valBartlett'),
+    valBartlettHint: $('valBartlettHint'),
+    valHarman: $('valHarman'),
+    valHarmanHint: $('valHarmanHint'),
+    suggestList: $('suggestList'),
+    cleanNote: $('cleanNote')
+  };
+
+  var state = {
+    rows: null,
+    sourceName: '',
+    sourceNote: '',
+    headerMode: 'auto',
+    prepared: null,
+    checked: null, // Set or null (null => default-select Likert candidates)
+    busy: false,
+    token: 0,   // invalidates pending analysis if inputs/data change mid-flight
+    loadSeq: 0  // invalidates an older async file read if a newer load starts
+  };
+
+  function setLoadMsg(msg, ok) {
+    els.loadMsg.textContent = msg || '';
+    els.loadMsg.className = ok ? 'status ok' : 'status';
+  }
+
+  function showLoadError(msg) {
+    els.loadError.textContent = msg;
+    els.loadError.hidden = false;
+  }
+
+  function clearLoadError() {
+    els.loadError.textContent = '';
+    els.loadError.hidden = true;
+  }
+
+  function showAnalysisError(msg) {
+    els.errorBox.textContent = msg;
+    els.errorBox.hidden = false;
+  }
+
+  function clearAnalysisError() {
+    els.errorBox.textContent = '';
+    els.errorBox.hidden = true;
+  }
+
+  function invalidateResults() {
+    state.token++;
+    els.resultSection.hidden = true;
+    window.__surveyLastResult = null;
+  }
+
+  function makeEl(tag, className) {
+    var node = document.createElement(tag);
+    if (className) node.className = className;
+    return node;
+  }
+
+  function decodeCsvBuffer(buffer) {
+    var bytes = new Uint8Array(buffer);
+    function tryDecode(label, fatal) {
+      try {
+        var dec = fatal ? new TextDecoder(label, { fatal: true }) : new TextDecoder(label);
+        return dec.decode(bytes);
+      } catch (err) {
+        return null;
+      }
+    }
+    if (bytes.length >= 3 && bytes[0] === 0xEF && bytes[1] === 0xBB && bytes[2] === 0xBF) {
+      var withBom = tryDecode('utf-8', false);
+      if (withBom !== null) return { text: withBom, encoding: 'UTF-8（BOM）' };
+    }
+    if (bytes.length >= 2 && bytes[0] === 0xFF && bytes[1] === 0xFE) {
+      var u16le = tryDecode('utf-16le', false);
+      if (u16le !== null) return { text: u16le, encoding: 'UTF-16LE' };
+    }
+    if (bytes.length >= 2 && bytes[0] === 0xFE && bytes[1] === 0xFF) {
+      var u16be = tryDecode('utf-16be', false);
+      if (u16be !== null) return { text: u16be, encoding: 'UTF-16BE' };
+    }
+    var utf8 = tryDecode('utf-8', true);
+    if (utf8 !== null) return { text: utf8, encoding: 'UTF-8' };
+    if (typeof TextDecoder !== 'undefined') {
+      var labels = ['gb18030', 'gbk'];
+      for (var i = 0; i < labels.length; i++) {
+        try {
+          var dec = new TextDecoder(labels[i]);
+          return { text: dec.decode(bytes), encoding: labels[i].toUpperCase() };
+        } catch (err2) { /* label unsupported in this browser */ }
+      }
+    }
+    throw new Error('无法识别文件编码（不是 UTF-8 或 GBK）。请在 Excel / WPS 中「另存为 → CSV UTF-8」后重试。');
+  }
+
+  function readXlsxRows(buffer) {
+    if (typeof XLSX === 'undefined' || !XLSX || !XLSX.utils) {
+      throw new Error('本地 XLSX 解析库未加载（assets/xlsx.full.min.js 缺失或加载失败）。请改用 CSV：在 Excel / WPS 中「另存为 → CSV UTF-8」后上传。');
+    }
+    var wb;
+    try {
+      wb = XLSX.read(new Uint8Array(buffer), { type: 'array' });
+    } catch (err) {
+      throw new Error('XLSX 读取失败：' + (err && err.message ? err.message : '文件可能已损坏或不是有效的 xlsx'));
+    }
+    if (!wb.SheetNames || !wb.SheetNames.length) throw new Error('XLSX 中找不到工作表');
+    var sheetName = wb.SheetNames[0];
+    var ws = wb.Sheets[sheetName];
+    if (!ws) throw new Error('XLSX 第一个工作表为空');
+    var raw;
+    try {
+      raw = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '', blankrows: true });
+    } catch (err2) {
+      throw new Error('XLSX 工作表解析失败：' + (err2 && err2.message ? err2.message : ''));
+    }
+    var rows = raw.map(function (r) {
+      if (!Array.isArray(r)) return [];
+      return r.map(function (c) { return (c === null || c === undefined) ? '' : String(c); });
+    });
+    while (rows.length && rows[rows.length - 1].every(function (c) { return !String(c).trim(); })) rows.pop();
+    return { rows: rows, sheetName: sheetName };
+  }
+
+  async function handleFile(file) {
+    if (!file) return;
+    var seq = ++state.loadSeq;
+    clearLoadError();
+    clearAnalysisError();
+    var name = file.name || '未命名文件';
+    var m = name.match(/\.([^.]+)$/);
+    var ext = m ? m[1].toLowerCase() : '';
+    setLoadMsg('正在读取「' + name + '」…', false);
+    try {
+      if (file.size > 30 * 1024 * 1024) {
+        throw new Error('文件超过 30 MB：浏览器内处理可能很慢，请先删去无关列/行或拆分成较小文件。');
+      }
+      var rows;
+      var note;
+      if (ext === 'xlsx' || ext === 'xlsm') {
+        var buf = await file.arrayBuffer();
+        var x = readXlsxRows(buf);
+        rows = x.rows;
+        note = 'XLSX 第一个工作表「' + x.sheetName + '」';
+      } else if (ext === 'csv' || ext === 'tsv' || ext === 'txt') {
+        var cbuf = await file.arrayBuffer();
+        var dec = decodeCsvBuffer(cbuf);
+        rows = Core.parseCSV(dec.text);
+        note = 'CSV · 编码 ' + dec.encoding;
+      } else {
+        throw new Error('只支持 .csv / .xlsx（.xls 请先在 Excel / WPS 中另存为 .xlsx 或 CSV UTF-8）');
+      }
+      if (!rows.length) throw new Error('文件是空的：没有读到任何数据行。');
+      if (seq !== state.loadSeq) return; // a newer file/paste/reset superseded this read
+      loadRows(rows, name, note);
+      setLoadMsg('已读取「' + name + '」：' + state.prepared.n_raw + ' 行数据 × ' + state.prepared.n_cols + ' 列（' + note + '）。', true);
+    } catch (err) {
+      if (seq === state.loadSeq) {
+        setLoadMsg('', false);
+        showLoadError((err && err.message) ? err.message : String(err));
+      }
+    } finally {
+      els.fileInput.value = '';
+    }
+  }
+
+  function handlePaste() {
+    clearLoadError();
+    clearAnalysisError();
+    var text = els.pasteInput.value;
+    if (!text || !text.trim()) {
+      showLoadError('粘贴框是空的：请从 Excel / 问卷星复制含表头的数据（制表符或逗号分隔）。');
+      return;
+    }
+    try {
+      var rows = Core.parseCSV(text);
+      if (!rows.length) throw new Error('没有解析到数据行。');
+      loadRows(rows, '粘贴文本', '粘贴文本 · 自动识别制表符/逗号');
+      setLoadMsg('已读取粘贴文本：' + state.prepared.n_raw + ' 行数据 × ' + state.prepared.n_cols + ' 列。', true);
+    } catch (err) {
+      showLoadError((err && err.message) ? err.message : String(err));
+    }
+  }
+
+  function loadRows(rows, sourceName, sourceNote) {
+    state.loadSeq++; // cancels any older async file read
+    state.rows = rows;
+    state.sourceName = sourceName;
+    state.sourceNote = sourceNote || '';
+    state.headerMode = 'auto';
+    state.checked = null;
+    els.headerRows.value = 'auto';
+    refreshOptions(false);
+    invalidateResults();
+  }
+
+  function refreshOptions(preserveChecked) {
+    if (!state.rows) return;
+    var prepared;
+    try {
+      prepared = Core.prepare(state.rows, state.headerMode);
+    } catch (err) {
+      state.prepared = null;
+      els.optionsCard.hidden = true;
+      showLoadError((err && err.message) ? err.message : String(err));
+      return;
+    }
+    var prevChecked = state.checked;
+    state.prepared = prepared;
+    if (preserveChecked && prevChecked instanceof Set) {
+      var kept = new Set();
+      for (var i = 0; i < prepared.names.length; i++) {
+        if (prevChecked.has(prepared.names[i])) kept.add(prepared.names[i]);
+      }
+      state.checked = kept;
+      if (!kept.size && prevChecked.size) state.checked = new Set(prepared.likert_items);
+    } else {
+      state.checked = new Set(prepared.likert_items);
+    }
+    clearLoadError();
+    els.optionsCard.hidden = false;
+    var autoOpt = els.headerRows.querySelector('option[value="auto"]');
+    autoOpt.textContent = '自动识别（当前判定 ' + prepared.n_header + ' 行）';
+    els.headerRows.value = state.headerMode === 'auto' ? 'auto' : String(state.headerMode);
+    els.dataSummary.textContent = '已读取「' + state.sourceName + '」：' + prepared.n_raw + ' 行数据 × ' + prepared.n_cols + ' 列' +
+      (state.sourceNote ? '（' + state.sourceNote + '）' : '') + '。表头：' + prepared.n_header + ' 行；Likert 候选列 ' +
+      prepared.likert_items.length + ' 道（已默认勾选）。';
+    renderPreview();
+    renderCheckboxes();
+  }
+
+  function renderPreview() {
+    els.previewWrap.textContent = '';
+    var p = state.prepared;
+    if (!p || !p.data.length) {
+      var empty = makeEl('p', 'hint');
+      empty.textContent = '表头之后没有数据行。';
+      els.previewWrap.appendChild(empty);
+      return;
+    }
+    var maxCols = Math.min(12, p.n_cols);
+    var maxRows = Math.min(5, p.data.length);
+    var scroll = makeEl('div', 'table-scroll');
+    var table = makeEl('table', 'tbl preview');
+    var thead = document.createElement('thead');
+    var htr = document.createElement('tr');
+    for (var j = 0; j < maxCols; j++) {
+      var th = document.createElement('th');
+      th.textContent = p.names[j];
+      th.title = p.names[j];
+      htr.appendChild(th);
+    }
+    if (p.n_cols > maxCols) {
+      var moreTh = document.createElement('th');
+      moreTh.textContent = '…';
+      htr.appendChild(moreTh);
+    }
+    thead.appendChild(htr);
+    table.appendChild(thead);
+    var tbody = document.createElement('tbody');
+    for (var i = 0; i < maxRows; i++) {
+      var row = p.data[i] || [];
+      var tr = document.createElement('tr');
+      for (var c = 0; c < maxCols; c++) {
+        var td = document.createElement('td');
+        var val = c < row.length ? row[c] : '';
+        td.textContent = val;
+        td.title = val;
+        tr.appendChild(td);
+      }
+      if (p.n_cols > maxCols) {
+        var moreTd = document.createElement('td');
+        moreTd.textContent = '…';
+        tr.appendChild(moreTd);
+      }
+      tbody.appendChild(tr);
+    }
+    table.appendChild(tbody);
+    scroll.appendChild(table);
+    els.previewWrap.appendChild(scroll);
+    var note = makeEl('p', 'hint');
+    note.textContent = '预览：前 ' + maxRows + ' 行数据、前 ' + maxCols + ' 列（共 ' + p.n_raw + ' 行 × ' + p.n_cols + ' 列）。';
+    els.previewWrap.appendChild(note);
+  }
+
+  function renderCheckboxes() {
+    els.columnChecks.textContent = '';
+    var p = state.prepared;
+    if (!p) return;
+    var likertSet = new Set(p.likert_items);
+    for (var i = 0; i < p.names.length; i++) {
+      (function (name) {
+        var label = makeEl('label', 'check');
+        label.title = name;
+        var cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.value = name;
+        cb.checked = state.checked.has(name);
+        cb.addEventListener('change', function () {
+          if (cb.checked) state.checked.add(name);
+          else state.checked.delete(name);
+          updateCheckedCount();
+          clearAnalysisError();
+          invalidateResults();
+        });
+        var span = makeEl('span', 'name');
+        span.textContent = name;
+        label.appendChild(cb);
+        label.appendChild(span);
+        if (likertSet.has(name)) {
+          var tag = makeEl('span', 'tag');
+          tag.textContent = 'Likert';
+          label.appendChild(tag);
+        }
+        els.columnChecks.appendChild(label);
+      })(p.names[i]);
+    }
+    updateCheckedCount();
+  }
+
+  function updateCheckedCount() {
+    var p = state.prepared;
+    var total = p ? p.names.length : 0;
+    var likert = p ? p.likert_items.length : 0;
+    var selected = state.checked ? state.checked.size : 0;
+    els.checkedCount.textContent = '已勾选 ' + selected + ' / ' + total + ' 列（Likert 候选 ' + likert + ' 道）';
+  }
+
+  function runAnalysis() {
+    if (state.busy) return;
+    clearAnalysisError();
+    if (!state.prepared) {
+      showLoadError('请先上传文件或粘贴数据。');
+      return;
+    }
+    if (!state.checked || !state.checked.size) {
+      showAnalysisError('请至少勾选一个题项列（自动识别的 Likert 候选题已默认勾选）。');
+      return;
+    }
+    var pointsRaw = els.points.value.trim();
+    var points = null;
+    if (pointsRaw !== '') {
+      if (!/^\d+$/.test(pointsRaw)) {
+        showAnalysisError('量表点数必须是整数（如 5 或 7）。');
+        return;
+      }
+      points = Number(pointsRaw);
+      if (points < 2) {
+        showAnalysisError('量表点数必须 ≥ 2（常用 5 或 7）。');
+        return;
+      }
+    }
+    var reverseArg = els.reverseItems.value.trim();
+    if (reverseArg && points === null) {
+      showAnalysisError('填了反向题就必须填写量表点数（如 5）：反向计分 = 1 + 点数 − 原始分，不按样本最大值猜。');
+      return;
+    }
+    var opts = {
+      selectedItems: Array.from(state.checked),
+      scalesArg: els.scaleSpec.value,
+      reverseArg: reverseArg,
+      points: points
+    };
+    state.busy = true;
+    state.token++;
+    var token = state.token;
+    els.analyzeBtn.disabled = true;
+    els.busyMsg.hidden = false;
+    window.setTimeout(function () {
+      if (token !== state.token) { // inputs/data changed while waiting: drop this run
+        state.busy = false;
+        els.analyzeBtn.disabled = false;
+        els.busyMsg.hidden = true;
+        return;
+      }
+      var res;
+      try {
+        res = Core.analyzePrepared(state.prepared, opts);
+      } catch (err) {
+        showAnalysisError((err && err.message) ? err.message : String(err));
+        state.busy = false;
+        els.analyzeBtn.disabled = false;
+        els.busyMsg.hidden = true;
+        return;
+      }
+      state.busy = false;
+      els.analyzeBtn.disabled = false;
+      els.busyMsg.hidden = true;
+      renderResults(res);
+    }, 20);
+  }
+
+  function renderResults(res) {
+    window.__surveyLastResult = res;
+    els.statRaw.textContent = String(res.n_raw);
+    els.statUsed.textContent = String(res.n_used);
+    els.statDup.textContent = String(res.duplicates);
+    els.statStraight.textContent = String(res.straightliners);
+    els.resultMeta.textContent = '来源：' + state.sourceName + ' · 表头 ' + res.n_header + ' 行 · 纳入 ' + res.k_items + ' 题 · listwise 有效样本 n = ' + res.n_valid_items;
+    els.resultMeta2.textContent = '清洗后缺失单元格 ' + res.missing_pct.toFixed(2) + '% · 反向题：' +
+      (res.reverse_items.length ? res.reverse_items.join('、') + '（按 ' + res.points + ' 点反向计分：' + (res.points + 1) + ' − x）' : '无');
+
+    els.resultWarnings.textContent = '';
+    if (res.warnings && res.warnings.length) {
+      var warn = makeEl('div', 'warn');
+      var wt = document.createElement('b');
+      wt.textContent = '维度 / 题项提示';
+      warn.appendChild(wt);
+      var wul = document.createElement('ul');
+      for (var wi = 0; wi < res.warnings.length; wi++) {
+        var wli = document.createElement('li');
+        wli.textContent = res.warnings[wi];
+        wul.appendChild(wli);
+      }
+      warn.appendChild(wul);
+      els.resultWarnings.appendChild(warn);
+    }
+
+    els.alphaTableBody.textContent = '';
+    for (var i = 0; i < res.reliability.length; i++) {
+      var r = res.reliability[i];
+      var tr = document.createElement('tr');
+      var tdScale = document.createElement('td');
+      tdScale.textContent = r.scale;
+      var tdK = document.createElement('td');
+      tdK.textContent = String(r.n_items);
+      var tdN = document.createElement('td');
+      tdN.textContent = String(r.n);
+      var tdA = document.createElement('td');
+      var b = document.createElement('b');
+      b.className = 'alpha-val';
+      b.dataset.scale = r.scale;
+      b.textContent = (r.alpha === null || r.alpha === undefined) ? '无法计算' : r.alpha.toFixed(3);
+      tdA.appendChild(b);
+      var tdRate = document.createElement('td');
+      var rate = Core.rateAlpha(r);
+      tdRate.textContent = rate;
+      if (rate === '信度偏低') tdRate.className = 'rate-low';
+      else if (rate === '样本量过小，不作评级') tdRate.className = 'rate-small';
+      tr.appendChild(tdScale);
+      tr.appendChild(tdK);
+      tr.appendChild(tdN);
+      tr.appendChild(tdA);
+      tr.appendChild(tdRate);
+      els.alphaTableBody.appendChild(tr);
+    }
+
+    if (res.kmo === null || res.kmo === undefined) els.valKmo.textContent = '不适用';
+    else els.valKmo.textContent = res.kmo.toFixed(3);
+    els.valKmoHint.textContent = Core.kmoHint(res.kmo);
+
+    if (res.bartlett) {
+      var pText = res.bartlett.p < 0.001 ? 'p < 0.001' : 'p = ' + res.bartlett.p.toFixed(4);
+      els.valBartlett.textContent = 'χ²(' + res.bartlett.df + ') = ' + res.bartlett.chi2.toFixed(2) + '，' + pText;
+    } else {
+      els.valBartlett.textContent = '不适用';
+    }
+    els.valBartlettHint.textContent = Core.bartlettHint(res.bartlett);
+
+    els.valHarman.textContent = (res.harman === null || res.harman === undefined) ? '不适用' : res.harman.toFixed(2) + '%';
+    els.valHarmanHint.textContent = Core.harmanHint(res.harman);
+
+    els.suggestList.textContent = '';
+    var suggestions = Core.buildSuggestions(res);
+    for (var si = 0; si < suggestions.length; si++) {
+      var li = document.createElement('li');
+      li.textContent = suggestions[si];
+      els.suggestList.appendChild(li);
+    }
+
+    els.cleanNote.textContent = '清洗规则：① 按全部列去除完全重复行；② 去除直线作答行（任一维度 ≥3 题且这些题作答完全相同）；' +
+      '③ 每个维度的 α 只用该维度题项全部有效的样本；④ KMO / Bartlett / Harman 用全部纳入题项均完整的样本（listwise）。' +
+      '空单元格和无法识别为数字/Likert 文本的内容按缺失处理。反向计分只使用你填写的量表点数（' +
+      (res.points === null || res.points === undefined ? '未使用反向题' : res.points + ' 点：1 + ' + res.points + ' − 原始分') + '）。';
+
+    els.resultSection.hidden = false;
+    try { els.resultTitle.focus({ preventScroll: true }); } catch (err) { /* older browsers */ }
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try {
+      els.resultSection.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    } catch (err2) { /* older browsers */ }
+  }
+
+  function resetAll() {
+    state.rows = null;
+    state.sourceName = '';
+    state.sourceNote = '';
+    state.headerMode = 'auto';
+    state.prepared = null;
+    state.checked = new Set();
+    state.busy = false;
+    state.token++;
+    state.loadSeq++;
+    window.__surveyLastResult = null;
+    els.optionsCard.hidden = true;
+    els.resultSection.hidden = true;
+    clearLoadError();
+    clearAnalysisError();
+    setLoadMsg('', false);
+    els.fileInput.value = '';
+    els.pasteInput.value = '';
+    els.scaleSpec.value = '';
+    els.reverseItems.value = '';
+    els.points.value = '5';
+    els.columnChecks.textContent = '';
+    els.previewWrap.textContent = '';
+    els.headerRows.value = 'auto';
+    els.alphaTableBody.textContent = '';
+    els.suggestList.textContent = '';
+    els.resultWarnings.textContent = '';
+    els.analyzeBtn.disabled = false;
+    els.busyMsg.hidden = true;
+  }
+
+  // ---- events ----
+  els.fileInput.addEventListener('change', function () {
+    var f = els.fileInput.files && els.fileInput.files[0];
+    if (f) handleFile(f);
+  });
+
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    els.dropzone.addEventListener(ev, function (e) {
+      e.preventDefault();
+      els.dropzone.classList.add('drag');
+    });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    els.dropzone.addEventListener(ev, function (e) {
+      e.preventDefault();
+      els.dropzone.classList.remove('drag');
+    });
+  });
+  els.dropzone.addEventListener('drop', function (e) {
+    var files = e.dataTransfer && e.dataTransfer.files;
+    if (files && files[0]) handleFile(files[0]);
+  });
+
+  els.pasteBtn.addEventListener('click', handlePaste);
+
+  els.headerRows.addEventListener('change', function () {
+    if (!state.rows) return;
+    var v = els.headerRows.value;
+    state.headerMode = v === 'auto' ? 'auto' : Number(v);
+    clearAnalysisError();
+    invalidateResults();
+    refreshOptions(true);
+  });
+
+  els.selectLikertBtn.addEventListener('click', function () {
+    if (!state.prepared) return;
+    state.checked = new Set(state.prepared.likert_items);
+    renderCheckboxes();
+    clearAnalysisError();
+    invalidateResults();
+  });
+
+  els.clearSelectBtn.addEventListener('click', function () {
+    if (!state.prepared) return;
+    state.checked = new Set();
+    renderCheckboxes();
+    clearAnalysisError();
+    invalidateResults();
+  });
+
+  [els.scaleSpec, els.reverseItems, els.points].forEach(function (el) {
+    el.addEventListener('input', function () {
+      clearAnalysisError();
+      invalidateResults();
+    });
+  });
+
+  els.analyzeBtn.addEventListener('click', runAnalysis);
+  els.resetBtn.addEventListener('click', resetAll);
+
+  window.addEventListener('error', function (e) {
+    if (e && e.message) setLoadMsg('脚本错误：' + e.message, false);
+  });
+})();
+</script>
+</body>
+</html>

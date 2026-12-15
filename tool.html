@@ -328,7 +328,7 @@ footer p{margin:0 0 4px}
   </footer>
 </div>
 
-<script src="./assets/xlsx.full.min.js"></script>
+<script src="./assets/xlsx.full.min.js" defer></script>
 <script id="survey-core">
 /* survey-core: pure-JS port of products/survey-check/scripts/check_zero.py — no DOM access. */
 (function (root) {
@@ -1409,7 +1409,10 @@ footer p{margin:0 0 4px}
       }
       if (!rows.length) throw new Error('文件是空的：没有读到任何数据行。');
       if (seq !== state.loadSeq) return; // a newer file/paste/reset superseded this read
-      loadRows(rows, name, note);
+      if (!loadRows(rows, name, note)) {
+        setLoadMsg('', false);
+        return;
+      }
       setLoadMsg('已读取「' + name + '」：' + state.prepared.n_raw + ' 行数据 × ' + state.prepared.n_cols + ' 列（' + note + '）。', true);
     } catch (err) {
       if (seq === state.loadSeq) {
@@ -1432,7 +1435,11 @@ footer p{margin:0 0 4px}
     try {
       var rows = Core.parseCSV(text);
       if (!rows.length) throw new Error('没有解析到数据行。');
-      loadRows(rows, '粘贴文本', '粘贴文本 · 自动识别制表符/逗号');
+      state.loadSeq++; // cancels any older async file read
+      if (!loadRows(rows, '粘贴文本', '粘贴文本 · 自动识别制表符/逗号')) {
+        setLoadMsg('', false);
+        return;
+      }
       setLoadMsg('已读取粘贴文本：' + state.prepared.n_raw + ' 行数据 × ' + state.prepared.n_cols + ' 列。', true);
     } catch (err) {
       showLoadError((err && err.message) ? err.message : String(err));
@@ -1440,19 +1447,19 @@ footer p{margin:0 0 4px}
   }
 
   function loadRows(rows, sourceName, sourceNote) {
-    state.loadSeq++; // cancels any older async file read
     state.rows = rows;
     state.sourceName = sourceName;
     state.sourceNote = sourceNote || '';
     state.headerMode = 'auto';
     state.checked = null;
     els.headerRows.value = 'auto';
-    refreshOptions(false);
+    var ok = refreshOptions(false);
     invalidateResults();
+    return ok;
   }
 
   function refreshOptions(preserveChecked) {
-    if (!state.rows) return;
+    if (!state.rows) return false;
     var prepared;
     try {
       prepared = Core.prepare(state.rows, state.headerMode);
@@ -1460,7 +1467,7 @@ footer p{margin:0 0 4px}
       state.prepared = null;
       els.optionsCard.hidden = true;
       showLoadError((err && err.message) ? err.message : String(err));
-      return;
+      return false;
     }
     var prevChecked = state.checked;
     state.prepared = prepared;
@@ -1484,6 +1491,7 @@ footer p{margin:0 0 4px}
       prepared.likert_items.length + ' 道（已默认勾选）。';
     renderPreview();
     renderCheckboxes();
+    return true;
   }
 
   function renderPreview() {
@@ -1800,7 +1808,8 @@ footer p{margin:0 0 4px}
     state.headerMode = v === 'auto' ? 'auto' : Number(v);
     clearAnalysisError();
     invalidateResults();
-    refreshOptions(true);
+    var ok = refreshOptions(true);
+    if (!ok) setLoadMsg('', false);
   });
 
   els.selectLikertBtn.addEventListener('click', function () {

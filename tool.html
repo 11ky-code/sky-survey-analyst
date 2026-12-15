@@ -2359,14 +2359,22 @@ footer p{margin:0 0 4px}
     x.fillText('Bartlett '+bart,86,y); y+=42;
     x.fillText('Harman 第一主成分 = '+harm,86,y); y+=42;
     if(res.efa){ x.fillText('EFA：'+res.efa.n_factors+' 个因子，累计方差 '+res.efa.cumulative_variance.toFixed(2)+'%',86,y); y+=42; }
+    // 怎么读
+    y+=38; x.fillStyle='#28557d'; x.font='700 34px "Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+    x.fillText('怎么读',70,y); y+=52;
+    x.fillStyle='#37424d'; x.font='400 27px "Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+    x.fillText('• α ≥ .70 可接受；逐维度看，不要只报总量表。',86,y); y+=40;
+    x.fillText('• KMO ≥ .70 适合因子分析；Bartlett 需 p < .05。',86,y); y+=40;
+    x.fillText('• Harman < 40% 只能算“未发现明显证据”，检验很宽松。',86,y); y+=40;
+    x.fillText('• 完整报告另含差异/相关/回归/中介/调节 + Word 三线表。',86,y);
     // URL + QR at bottom
     x.fillStyle='#eef4fa'; x.fillRect(0,1200,W,240);
     x.fillStyle='#13202c'; x.font='700 30px "Noto Sans CJK SC","Microsoft YaHei",sans-serif';
     x.fillText('免费在线体检（浏览器本地计算，不上传）',70,1260);
-    x.fillStyle='#28557d'; x.font='400 25px "Noto Sans CJK SC","Microsoft YaHei",sans-serif';
-    x.fillText('11ky-code.github.io/sky-survey-analyst/tool.html',70,1305);
+    x.fillStyle='#28557d'; x.font='400 24px "Noto Sans CJK SC","Microsoft YaHei",sans-serif';
+    x.fillText('11ky-code.github.io/sky-survey-analyst/tool.html',70,1302);
     x.fillStyle='#5b6770'; x.font='400 23px "Noto Sans CJK SC","Microsoft YaHei",sans-serif';
-    x.fillText('完整报告（EFA/差异/相关/回归/中介/调节 + Word 三线表）：页面里有 ¥39.9 代分析',70,1352);
+    x.fillText('完整报告：¥39.9 代分析 / 新用户免费体验一次',70,1350);
     var qr=new Image();
     qr.onload=function(){ x.drawImage(qr,850,1220,150,150); cb(c); };
     qr.onerror=function(){ cb(c); };

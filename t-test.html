@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>两独立样本 t 检验计算器（Welch / Student，p 值与 Cohen's d）· SurveyStat</title>
+<meta name="description" content="免费两独立样本 t 检验计算器：输入两组均值、标准差、样本量，算 t、df、双尾 p 值和 Cohen's d；支持 Student 与 Welch，附前提检查与结果写法。">
+<link rel="canonical" href="https://11ky-code.github.io/sky-survey-analyst/t-test.html">
+<style>
+:root{--accent:#28557d;--ink:#1f2933;--muted:#5b6770;--line:#d7dee6}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#fff 0%,#eef4fa 100%);color:var(--ink);font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.75}
+.wrap{max-width:980px;margin:0 auto;padding:34px 22px 70px}
+h1{font-size:34px;line-height:1.25;margin:10px 0 8px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--muted);max-width:820px;margin:0 0 22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 8px 28px rgba(19,32,44,.05)}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+label{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
+input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.hint{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+button{font:inherit;font-weight:800;border:none;border-radius:10px;padding:13px 20px;background:var(--accent);color:#fff;cursor:pointer;margin-top:14px}
+button:hover{background:#1d4263}
+.result{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:18px}
+.big{background:#f3f8fd;border:1px solid #c9d9e9;border-radius:12px;padding:16px}
+.big b{display:block;font-size:32px;color:var(--accent);line-height:1.15}
+.big small{color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f7f9fc}
+.cta{background:#13202c;color:#e5eef7;border-radius:16px;padding:22px;margin:20px 0}
+.cta h2{margin:0 0 8px;color:#fff;font-size:22px}
+.btn{display:inline-block;background:#fff;color:var(--accent);font-weight:800;text-decoration:none;border-radius:9px;padding:10px 16px;margin:8px 8px 0 0}
+.btn.ghost{background:transparent;color:#cfe3f5;border:1px solid #cfe3f5}
+a{color:var(--accent);word-break:break-all}
+.small{font-size:13px;color:var(--muted)}
+.nav{font-size:14px;margin-bottom:18px}.nav a{margin-right:14px;text-decoration:none}
+@media(max-width:720px){h1{font-size:28px}.grid,.result{grid-template-columns:1fr}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="两独立样本 t 检验计算器（Welch / Student）">
+<meta property="og:description" content="输入两组均值、标准差、样本量，算 t、df、双尾 p、Cohen's d；支持 Welch 与 Student，附前提检查和写法。">
+<meta property="og:image" content="https://11ky-code.github.io/sky-survey-analyst/assets/og.png">
+<meta property="og:url" content="https://11ky-code.github.io/sky-survey-analyst/t-test.html">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><a href="./">产品首页</a><a href="./tool.html">免费体检（α/KMO/EFA）</a><a href="./sample-size.html">样本量计算器</a><a href="./buy.html">¥39.9 代分析</a></div>
+  <h1>两独立样本 t 检验<br><em>在线计算器</em></h1>
+  <p class="lead">输入两组的均值、标准差和样本量，算 t、df、双尾 p 与 Cohen's d；方差不齐用 Welch。计算器只做检验，不替代对正态性、独立性和异常值的判断。</p>
+
+  <div class="card">
+    <div class="grid">
+      <div><label>组 1 均值</label><input id="m1" type="number" value="3.2" step="0.01"><p class="hint">如“男”或“实验组”</p></div>
+      <div><label>组 1 标准差</label><input id="s1" type="number" value="1.1" step="0.01" min="0"><p class="hint">样本标准差（n−1）</p></div>
+      <div><label>组 1 样本量</label><input id="n1" type="number" value="50" step="1" min="2"><p class="hint">有效 n</p></div>
+      <div><label>组 2 均值</label><input id="m2" type="number" value="3.6" step="0.01"><p class="hint">如“女”或“对照组”</p></div>
+      <div><label>组 2 标准差</label><input id="s2" type="number" value="1.0" step="0.01" min="0"><p class="hint">样本标准差（n−1）</p></div>
+      <div><label>组 2 样本量</label><input id="n2" type="number" value="55" step="1" min="2"><p class="hint">有效 n</p></div>
+    </div>
+    <div style="margin-top:14px;max-width:420px">
+      <label for="method">方法</label>
+      <select id="method"><option value="welch" selected>Welch（不假设方差齐，推荐）</option><option value="student">Student（方差齐）</option></select>
+    </div>
+    <button type="button" id="calc">计算</button>
+    <div class="result">
+      <div class="big"><b id="tval">—</b><small>t 值</small></div>
+      <div class="big"><b id="dfval">—</b><small>自由度 df</small></div>
+      <div class="big"><b id="pval">—</b><small>双尾 p</small></div>
+      <div class="big"><b id="diff">—</b><small>均值差（组1−组2）</small></div>
+      <div class="big"><b id="dval">—</b><small>Cohen's d</small></div>
+      <div class="big"><b id="sev">—</b><small>标准误</small></div>
+    </div>
+    <p class="small" id="note"></p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">怎么读</h2>
+    <ul>
+      <li>p &lt; .05 只说明“在零假设下观察到当前差异或更极端结果的概率小”，不等于效应大；同时报 Cohen's d（.2 小 / .5 中 / .8 大）。</li>
+      <li>先看设计：两组独立、结局近似连续；严重偏态/离群值时考虑 Mann-Whitney U，并在论文里说明。</li>
+      <li>Levene 检验方差不齐，或两组 n 差很多时，用 Welch；不要硬做 Student t。</li>
+      <li>这是双尾检验；单尾要在事先说明方向，不能看完数据再改。</li>
+      <li>均值差的方向：本页按“组 1 − 组 2”，负值表示组 1 更低。</li>
+    </ul>
+    <p class="small">公式：Welch t = (m₁−m₂)/√(s₁²/n₁+s₂²/n₂)，df 用 Welch–Satterthwaite；Student 用合并方差。p 值由 Student t 分布双尾计算。</p>
+  </div>
+
+  <div class="cta">
+    <h2>算完 t 检验，还要做信效度/回归？</h2>
+    <p>免费在线体检：上传问卷星 CSV/XLSX，浏览器本地算 α、KMO、Bartlett、Harman、EFA；不用装 SPSS。</p>
+    <a class="btn" href="./tool.html">打开免费体检 →</a>
+    <a class="btn ghost" href="./buy.html">完整报告 ¥39.9 代分析 →</a>
+  </div>
+  <p class="small">统计结论仅供研究参考，不替代导师/统计顾问的复核。最后更新：2026-12-15。</p>
+</div>
+<script>
+(function(){
+  function lgamma(x){
+    var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5];
+    var y=x, tmp=x+5.5; tmp-=(x+0.5)*Math.log(tmp);
+    var ser=1.000000000190015;
+    for(var j=0;j<6;j++){ y+=1; ser+=c[j]/y; }
+    return -tmp+Math.log(2.5066282746310005*ser/x);
+  }
+  function betacf(a,b,x){
+    var MAXIT=200, EPS=3e-14, FPMIN=1e-300;
+    var qab=a+b, qap=a+1, qam=a-1, c=1, d=1-qab*x/qap;
+    if(Math.abs(d)<FPMIN) d=FPMIN; d=1/d; var h=d;
+    for(var m=1;m<=MAXIT;m++){
+      var m2=2*m, aa=m*(b-m)*x/((qam+m2)*(a+m2));
+      d=1+aa*d; if(Math.abs(d)<FPMIN)d=FPMIN;
+      c=1+aa/c; if(Math.abs(c)<FPMIN)c=FPMIN;
+      d=1/d; h*=d*c;
+      aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));
+      d=1+aa*d; if(Math.abs(d)<FPMIN)d=FPMIN;
+      c=1+aa/c; if(Math.abs(c)<FPMIN)c=FPMIN;
+      d=1/d; var del=d*c; h*=del;
+      if(Math.abs(del-1)<EPS) break;
+    }
+    return h;
+  }
+  function betai(a,b,x){
+    if(x<=0) return 0; if(x>=1) return 1;
+    var bt=Math.exp(lgamma(a+b)-lgamma(a)-lgamma(b)+a*Math.log(x)+b*Math.log(1-x));
+    if(x < (a+1)/(a+b+2)) return bt*betacf(a,b,x)/a;
+    return 1-bt*betacf(b,a,1-x)/b;
+  }
+  function tTwoTail(t,df){ var x=df/(df+t*t); return betai(df/2,0.5,x); }
+  function fmt(x,d){ return (x===null||!isFinite(x))?'—':Number(x).toFixed(d); }
+  function calc(){
+    var m1=parseFloat(document.getElementById('m1').value), s1=parseFloat(document.getElementById('s1').value), n1=parseFloat(document.getElementById('n1').value);
+    var m2=parseFloat(document.getElementById('m2').value), s2=parseFloat(document.getElementById('s2').value), n2=parseFloat(document.getElementById('n2').value);
+    var method=document.getElementById('method').value;
+    if(![m1,s1,n1,m2,s2,n2].every(isFinite)||s1<0||s2<0||n1<2||n2<2){ document.getElementById('note').textContent='请检查输入：标准差不能为负，样本量至少 2。'; return; }
+    var v1=s1*s1/n1, v2=s2*s2/n2, se=Math.sqrt(v1+v2), diff=m1-m2;
+    var t=null, df=null;
+    if(se>0){ t=diff/se; }
+    if(method==='welch'){
+      if(se>0 && v1+v2>0){ df=(v1+v2)*(v1+v2)/(v1*v1/(n1-1)+v2*v2/(n2-1)); }
+    } else {
+      var sp2=((n1-1)*s1*s1+(n2-1)*s2*s2)/(n1+n2-2);
+      se=Math.sqrt(sp2*(1/n1+1/n2));
+      if(se>0){ t=diff/se; }
+      df=n1+n2-2;
+    }
+    var p=(t===null||!isFinite(df))?null:tTwoTail(Math.abs(t),df);
+    var sp=Math.sqrt(((n1-1)*s1*s1+(n2-1)*s2*s2)/(n1+n2-2));
+    var d=(sp>0)?diff/sp:null;
+    document.getElementById('tval').textContent=fmt(t,3);
+    document.getElementById('dfval').textContent=(df===null)?'—':(method==='welch'?df.toFixed(1):String(df));
+    document.getElementById('pval').textContent=(p===null)?'—':(p<0.001?'< 0.001':p.toFixed(4));
+    document.getElementById('diff').textContent=fmt(diff,3);
+    document.getElementById('dval').textContent=fmt(d,3);
+    document.getElementById('sev').textContent=fmt(se,3);
+    var dText=(d===null)?'':(Math.abs(d)<0.2?'很小':Math.abs(d)<0.5?'小':Math.abs(d)<0.8?'中等':'大');
+    document.getElementById('note').textContent=(t===null)?'两组标准误都为 0，无法计算 t。':('按 '+(method==='welch'?'Welch':'Student')+' 计算；差异方向为组1−组2；|d|≈'+fmt(d,2)+'（'+dText+'效应）。请结合设计、正态性和离群值解释。');
+    document.getElementById('note').textContent += '';
+  }
+  document.getElementById('calc').addEventListener('click',calc);
+  ['m1','s1','n1','m2','s2','n2','method'].forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
+  calc();
+})();
+</script>
+</body>
+</html>

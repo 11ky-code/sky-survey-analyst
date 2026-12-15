@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>问卷样本量计算器（90/95/99% 置信度）— 需要多少份问卷 · SurveyStat</title>
+<meta name="description" content="免费问卷样本量计算器：按置信度（90/95/99%）、误差范围、总体大小和预期比例，算需要多少份有效问卷；含有限总体校正、10% 流失余量与题项数 5–10 倍经验。">
+<link rel="canonical" href="https://11ky-code.github.io/sky-survey-analyst/sample-size.html">
+<style>
+:root{--accent:#28557d;--accent2:#2f7d6b;--ink:#1f2933;--muted:#5b6770;--line:#d7dee6;--soft:#f4f6f9}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(160deg,#fff 0%,#eef4fa 100%);color:var(--ink);font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.75}
+.wrap{max-width:980px;margin:0 auto;padding:34px 22px 70px}
+h1{font-size:36px;line-height:1.25;margin:10px 0 8px}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--muted);max-width:820px;margin:0 0 22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 8px 28px rgba(19,32,44,.05)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:14px;font-weight:700;margin:0 0 6px}
+input,select{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink)}
+.hint{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+button{font:inherit;font-weight:800;border:none;border-radius:10px;padding:13px 20px;background:var(--accent);color:#fff;cursor:pointer;margin-top:14px}
+button:hover{background:#1d4263}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.big{background:#f3f8fd;border:1px solid #c9d9e9;border-radius:12px;padding:16px}
+.big b{display:block;font-size:36px;color:var(--accent);line-height:1.1}
+.big small{color:var(--muted)}
+ol,ul{padding-left:22px}
+li{margin:5px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#f7f9fc}
+.cta{background:#13202c;color:#e5eef7;border-radius:16px;padding:22px;margin:20px 0}
+.cta h2{margin:0 0 8px;color:#fff;font-size:22px}
+.cta a{color:#7dd3fc}
+.btn{display:inline-block;background:#fff;color:var(--accent);font-weight:800;text-decoration:none;border-radius:9px;padding:10px 16px;margin:8px 8px 0 0}
+.btn.ghost{background:transparent;color:#cfe3f5;border:1px solid #cfe3f5}
+a{color:var(--accent);word-break:break-all}
+.small{font-size:13px;color:var(--muted)}
+.nav{font-size:14px;margin-bottom:18px}
+.nav a{margin-right:14px;text-decoration:none}
+@media(max-width:720px){h1{font-size:28px}.grid,.result{grid-template-columns:1fr}}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:title" content="问卷样本量计算器（90/95/99% 置信度）">
+<meta property="og:description" content="按置信度、误差范围、总体大小和预期比例，算需要多少份有效问卷；附题项数 5–10 倍经验与 10% 流失余量。">
+<meta property="og:image" content="https://11ky-code.github.io/sky-survey-analyst/assets/og.png">
+<meta property="og:url" content="https://11ky-code.github.io/sky-survey-analyst/sample-size.html">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><a href="./">产品首页</a><a href="./tool.html">免费体检（α/KMO/EFA）</a><a href="./checklist.html">自查清单</a><a href="./buy.html">¥39.9 代分析</a></div>
+  <h1>问卷需要多少份？<br><em>样本量计算器</em></h1>
+  <p class="lead">按置信度、误差范围、总体大小和预期比例，算一个可解释的有效样本量；再按 10% 无效/流失加余量。样本量不是越大越好，够用、能说清抽样过程更重要。</p>
+
+  <div class="card">
+    <div class="grid">
+      <div>
+        <label for="conf">置信度</label>
+        <select id="conf">
+          <option value="1.645">90%</option>
+          <option value="1.96" selected>95%（常用）</option>
+          <option value="2.576">99%</option>
+        </select>
+        <p class="hint">z 值：90%=1.645，95%=1.96，99%=2.576。</p>
+      </div>
+      <div>
+        <label for="margin">误差范围（±%）</label>
+        <input id="margin" type="number" value="5" min="1" max="20" step="0.5">
+        <p class="hint">论文常用 5%；越小样本越大。</p>
+      </div>
+      <div>
+        <label for="prop">预期比例 p</label>
+        <input id="prop" type="number" value="0.5" min="0.01" max="0.99" step="0.01">
+        <p class="hint">不知道选 0.5（最保守，样本最大）。</p>
+      </div>
+      <div>
+        <label for="pop">总体大小 N（可选）</label>
+        <input id="pop" type="number" value="1000" min="1" step="1">
+        <p class="hint">只研究一个学院/公司就填人数；全国/不明确填 100000 或不填。</p>
+      </div>
+    </div>
+    <button type="button" id="calc">计算样本量</button>
+    <div class="result">
+      <div class="big"><b id="n0">—</b><small>理论有效样本 n₀（无限总体）</small></div>
+      <div class="big"><b id="n1">—</b><small>按总体 N 校正后的有效样本</small></div>
+      <div class="big"><b id="n2">—</b><small>建议发放（加 10% 余量，向上取整）</small></div>
+      <div class="big"><b id="note">—</b><small>题项数经验参考</small></div>
+    </div>
+    <p class="small" id="math"></p>
+  </div>
+
+  <div class="card">
+    <h2 style="margin-top:0">公式与边界</h2>
+    <p>无限总体：<b>n₀ = z² · p(1−p) / e²</b>；有限总体校正：<b>n = n₀ / [1 + (n₀−1)/N]</b>。这是估计比例（如“满意率”）的公式，不是检验均值/回归的精确功效分析；做组间比较、回归、因子分析时，还要看每组样本、效应量和题项数。</p>
+    <table>
+      <tr><th>场景</th><th>经验下限</th><th>说明</th></tr>
+      <tr><td>量表题项数</td><td>n ≥ 5×题数，最好 10×</td><td>12 题量表：60 份起步，120 份更稳</td></tr>
+      <tr><td>因子分析 / EFA</td><td>n ≥ 200 更稳</td><td>KMO 低、载荷不稳时，先加样本或删题</td></tr>
+      <tr><td>两组比较</td><td>每组 ≥ 30</td><td>小于 30 需谨慎解释，或改用非参数检验</td></tr>
+      <tr><td>多元回归</td><td>n ≥ 10×自变量数</td><td>越多变量，需要的样本越多</td></tr>
+      <tr><td>中介 / 调节</td><td>n ≥ 200 常见</td><td>Bootstrap CI 在中等样本下更稳</td></tr>
+    </table>
+    <p class="small">注意：这是横截面问卷的比例估计公式；整群/分层抽样要乘设计效应（deff），追踪研究要算流失率。样本量够不等于数据质量好：直线作答、反向题、缺失同样会让结果不可用。</p>
+  </div>
+
+  <div class="cta">
+    <h2>算完样本量，下一步是看数据能不能用</h2>
+    <p>免费在线体检：上传问卷星 CSV/XLSX，10 秒看 Cronbach α、KMO、Bartlett、Harman，以及 EFA 因子载荷；浏览器本地计算，不上传、不用装 SPSS。</p>
+    <a class="btn" href="./tool.html">打开免费体检 →</a>
+    <a class="btn ghost" href="./buy.html">不想自己弄：¥39.9 代分析 →</a>
+  </div>
+  <p class="small">计算器只做方法参考，不替代抽样方案/导师意见。最后更新：2026-12-15。</p>
+</div>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function calc(){
+    var z=parseFloat($('conf').value), e=parseFloat($('margin').value)/100, p=parseFloat($('prop').value), N=parseFloat($('pop').value);
+    if(!isFinite(z)||!isFinite(e)||!isFinite(p)||e<=0||p<=0||p>=1){$('math').textContent='请检查输入：误差范围和比例要在有效范围内。';return;}
+    var n0=(z*z*p*(1-p))/(e*e);
+    var n=n0;
+    if(isFinite(N)&&N>0){ n=n0/(1+(n0-1)/N); }
+    var send=Math.ceil(n*1.1);
+    $('n0').textContent=Math.ceil(n0);
+    $('n1').textContent=Math.ceil(n);
+    $('n2').textContent=send;
+    $('note').textContent='按 5–10 倍题项数，适合 '+(Math.ceil(n/10))+'–'+(Math.ceil(n/5))+' 题';
+    $('math').textContent='z='+z+'，e='+(e*100).toFixed(1)+'%，p='+p+'，N='+(isFinite(N)?N:'∞')+'；n₀='+n0.toFixed(2)+'，校正后 n='+n.toFixed(2)+'，建议发放 '+send+' 份（含 10% 余量）。';
+  }
+  $('calc').addEventListener('click',calc);
+  ['conf','margin','prop','pop'].forEach(function(id){$(id).addEventListener('input',calc)});
+  calc();
+})();
+</script>
+</body>
+</html>

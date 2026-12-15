@@ -3,63 +3,83 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SurveyStat · 问卷数据分析官（¥9.9 买断）</title>
+<title>问卷数据分析报告 · 24h 交付 ¥39.9 — SurveyStat</title>
 <style>
 body{margin:0;background:#f4f6f9;color:#1f2933;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",sans-serif;line-height:1.7}
-.card{max-width:520px;margin:0 auto;padding:22px 20px 36px}
+.card{max-width:540px;margin:0 auto;padding:22px 20px 36px}
 h1{font-size:24px;margin:8px 0 4px;line-height:1.35}
-.small{color:#5b6770;font-size:14px;margin:0 0 16px}
-ul{padding-left:20px;margin:14px 0;font-size:15px}
-li{margin:5px 0}
-.qr{background:#fff;border:1px solid #d7dee6;border-radius:14px;padding:16px;text-align:center;margin:16px 0}
-.qr img{width:230px;max-width:80%;height:auto;display:block;margin:0 auto 8px;border-radius:8px}
-.price{font-size:26px;font-weight:800;color:#28557d}
-.steps{background:#fff;border:1px solid #d7dee6;border-radius:12px;padding:14px 16px;font-size:14px}
+h2{font-size:18px;margin:22px 0 8px}
+.small{color:#5b6770;font-size:14px;margin:0 0 14px}
+ul{padding-left:20px;margin:12px 0;font-size:15px}
+li{margin:4px 0}
+.qr{background:#fff;border:1px solid #d7dee6;border-radius:14px;padding:16px;text-align:center;margin:14px 0}
+.qr img{width:220px;max-width:78%;height:auto;display:block;margin:0 auto 8px;border-radius:8px}
+.price{font-size:30px;font-weight:800;color:#28557d}
+.price small{font-size:14px;font-weight:500;color:#5b6770}
+.steps{background:#fff;border:1px solid #d7dee6;border-radius:12px;padding:14px 16px;font-size:14px;margin:12px 0}
 .steps b{color:#28557d}
+.hot{background:#eef6ff;border:1px solid #bcd6ee;border-radius:12px;padding:14px 16px;margin:12px 0;font-size:14px}
 a{color:#28557d;word-break:break-all}
 .note{color:#5b6770;font-size:12.5px;margin-top:14px}
-.btn{display:block;text-align:center;background:#28557d;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:13px 10px;margin:12px 0}
+.btn{display:block;text-align:center;background:#28557d;color:#fff;text-decoration:none;font-weight:700;border-radius:10px;padding:13px 10px;margin:10px 0}
+.btn.ghost{background:#fff;color:#28557d;border:1px solid #28557d}
+.tiny{font-size:12.5px;color:#5b6770}
 </style>
 <meta property="og:type" content="website">
-<meta property="og:title" content="问卷数据体检（免费）— α / KMO / Bartlett / Harman">
-<meta property="og:description" content="上传 CSV/XLSX，10 秒看问卷信度与效度前置；浏览器本地计算，数据不上传。">
+<meta property="og:title" content="问卷数据分析报告，24h 交付 ¥39.9 — SurveyStat">
+<meta property="og:description" content="不想学 SPSS/装环境：把问卷数据+维度说明发来，24h 给你 Word 三线表 + HTML 报告。先免费体检，或免费体验一次完整报告。">
 <meta property="og:image" content="https://11ky-code.github.io/sky-survey-analyst/assets/og.png">
-<meta property="og:url" content="https://11ky-code.github.io/sky-survey-analyst/tool.html">
+<meta property="og:url" content="https://11ky-code.github.io/sky-survey-analyst/buy.html">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <div class="card">
-  <h1>问卷数据分析官 SurveyStat</h1>
-  <p class="small">问卷/量表数据 → 中文统计报告（Word 三线表 + HTML）。本机计算，数据不上传，不编数据。</p>
+  <h1>问卷数据分析，24 小时给你<br>论文能用的报告</h1>
+  <p class="small">不想学 SPSS、不想装 Python/Agent、被数据卡住：把问卷数据 + 维度说明发来，我们跑完整分析，交付 Word 三线表 + 自包含 HTML 报告。数字来自固定引擎（scipy/statsmodels），可复跑、可核对，不编数据、不“调显著”。</p>
+
+  <div class="hot">
+    <b>先免费体验一次完整报告：</b> 把 ①问卷数据文件 ②维度/反向题说明 发到
+    <a href="mailto:25007729+sky@siswa.um.edu.my?subject=SurveyStat%20%E4%BD%93%E9%AA%8C">25007729+sky@siswa.um.edu.my</a>，标题写 <b>SurveyStat 体验</b>（不用付款截图），24 小时内回完整 Word+HTML；觉得有用再买。<br>
+    <b>只想先体检一下？</b> <a href="./tool.html">免费在线体检（α / KMO / Bartlett / Harman，不上传）</a>
+  </div>
+
+  <h2>① 人工代分析：¥39.9</h2>
+  <p class="small">适合：不会装环境 / 没时间学 SPSS / 想要一份能直接交的报告。</p>
   <ul>
     <li>信度 α / ω / CITC、KMO / Bartlett / EFA / Harman</li>
     <li>t 检验、方差分析、卡方（含效应量）</li>
     <li>相关、回归（β / VIF / DW）、简单中介 Bootstrap、调节与简单斜率</li>
-    <li>样例报告：<a href="https://11ky-code.github.io/sky-survey-analyst/demo/report.html" target="_blank" rel="noopener">点这里看</a> · <a href="https://11ky-code.github.io/sky-survey-analyst/" target="_blank" rel="noopener">产品页</a></li>
+    <li>Word 学术三线表 + HTML 报告 + 图表 + 中文结果解读</li>
   </ul>
-  <div class="steps" style="margin:12px 0;background:#eef6ff">
-    <b>先免费体验一次完整报告：</b> 把 ①问卷数据文件 ②维度/反向题说明 发到
-    <a href="mailto:25007729+sky@siswa.um.edu.my?subject=SurveyStat%20%E4%BD%93%E9%AA%8C">25007729+sky@siswa.um.edu.my</a>，标题写 <b>SurveyStat 体验</b>（不用付款截图），24 小时内回 Word + HTML 报告；觉得有用再买。<br>
-    <b>只想先体检一下？</b> <a href="./tool.html">免费在线体检（α / KMO / Bartlett / Harman，不上传）</a>
-  </div>
   <div class="qr">
-    <div class="price">¥9.9 买断</div>
+    <div class="price">¥39.9 <small>一次分析</small></div>
+    <img src="./assets/wxpay-qr.png" alt="微信支付收款码（Gold digger 经营）">
+    <a class="btn" href="https://payapp.wechatpay.cn/sjt/qr/AQEFPeb9TsBx07uYA6XgQy5z" target="_blank" rel="noopener">打开微信支付（金额填 39.90）</a>
+  </div>
+  <div class="steps">
+    <b>代分析步骤：</b><br>
+    1. 微信扫码（或点上面按钮）付款 <b>¥39.9</b>，金额填 <b>39.90</b>。<br>
+    2. 把 ①问卷数据文件（.xlsx/.csv）②维度/反向题说明（如“服务品质=Q1–Q4，Q4 反向；满意度=Q5–Q7”）③付款成功截图，发到
+    <a href="mailto:25007729+sky@siswa.um.edu.my?subject=SurveyStat%20%E6%9C%8D%E5%8A%A1">25007729+sky@siswa.um.edu.my</a>，标题写 <b>SurveyStat 服务</b>。<br>
+    3. 24 小时内回复 Word + HTML 报告与结果要点；解析失败会人工排队，不会丢单。
+  </div>
+  <p class="tiny">只做统计分析与呈现；不代写论文、不改数据、不保证显著。报告仅供研究参考，不替代导师/统计顾问意见。</p>
+
+  <h2>② 想自己反复用？工具买断 ¥9.9</h2>
+  <p class="small">本机 Python 工具：一次买断，可反复跑自己的数据；需要会一点命令行（有安装说明）。同一条款：不编数据、不调显著、附方法参数与局限。</p>
+  <div class="qr">
+    <div class="price">¥9.9 <small>买断</small></div>
     <img src="./assets/wxpay-qr.png" alt="微信支付收款码（Gold digger 经营）">
     <a class="btn" href="https://payapp.wechatpay.cn/sjt/qr/AQEFPeb9TsBx07uYA6XgQy5z" target="_blank" rel="noopener">打开微信支付（金额填 9.90）</a>
   </div>
   <div class="steps">
-    <b>购买步骤：</b><br>
-    1. 微信扫码（或点上面按钮）付款 <b>¥9.9</b>，金额填 <b>9.90</b>。<br>
-    2. 付款后把「付款成功」页截图，发邮件到
-    <a href="mailto:25007729+sky@siswa.um.edu.my?subject=SurveyStat%20%E4%BB%98%E6%AC%BE%E6%88%AA%E5%9B%BE">25007729+sky@siswa.um.edu.my</a>，标题写 <b>SurveyStat</b>。<br>
+    <b>工具购买步骤：</b><br>
+    1. 微信付款 <b>¥9.9</b>，金额填 <b>9.90</b>。<br>
+    2. 把「付款成功」页截图发到 <a href="mailto:25007729+sky@siswa.um.edu.my?subject=SurveyStat%20%E4%BB%98%E6%AC%BE%E6%88%AA%E5%9B%BE">25007729+sky@siswa.um.edu.my</a>，标题写 <b>SurveyStat</b>。<br>
     3. 约 10 分钟内自动回复完整版 zip + 安装说明。
   </div>
-  <div class="steps" style="margin-top:12px">
-    <b>不会装环境 / 想让人代跑？人工代分析 ¥39.9：</b><br>
-    把 ①问卷数据文件 ②维度/反向题说明 ③付款截图 发到同一邮箱，标题写 <b>SurveyStat 服务</b>（金额填 39.90）。
-    24 小时内回复 Word + HTML 报告 + 结果要点。只做统计分析与呈现，不代写论文、不改数据、不保证显著。
-  </div>
-  <p class="note">30 分钟没收到回复？在 <a href="https://github.com/11ky-code/sky-survey-analyst/issues/new" target="_blank" rel="noopener">GitHub 仓库提 issue</a> 并附付款截图。收款方：微信支付商户「Gold digger 经营」。统计报告仅供研究参考，不替代导师/统计顾问；不提供改数据/调显著。免费版已上线 SkillHub：<a href="https://skillhub.cn/skills/user_31151bb5/sky-survey-check" target="_blank" rel="noopener">问卷数据体检 SurveyCheck</a>（α/KMO/Bartlett/Harman 体检；另有「问卷数据分析自查清单」）。</p>
+
+  <p class="note">30 分钟没收到回复？在 <a href="https://github.com/11ky-code/sky-survey-analyst/issues/new" target="_blank" rel="noopener">GitHub 仓库提 issue</a> 并附付款截图。收款方：微信支付商户「Gold digger 经营」。免费版已上线 SkillHub：<a href="https://skillhub.cn/skills/user_31151bb5/sky-survey-check" target="_blank" rel="noopener">问卷数据体检 SurveyCheck</a>；样例报告：<a href="./demo/report.html" target="_blank" rel="noopener">打开</a>。</p>
 </div>
 </body>
 </html>

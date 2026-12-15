@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>问卷数据体检（免费）— Cronbach α / KMO / Bartlett / Harman 在线计算 · SurveyStat</title>
-<meta name="description" content="免费问卷数据体检：上传 CSV / XLSX，自动计算 Cronbach's α、KMO、Bartlett 球形检验、Harman 单因子检验并给中文建议。纯浏览器本地计算，数据不上传、不联网。">
+<title>问卷数据体检（免费）— Cronbach α / KMO / Bartlett / Harman / EFA 在线计算 · SurveyStat</title>
+<meta name="description" content="免费问卷数据体检：上传 CSV / XLSX，自动计算 Cronbach's α、KMO、Bartlett 球形检验、Harman 单因子检验、EFA（PCA + varimax）并给中文建议。纯浏览器本地计算，数据不上传、不联网。">
 <link rel="icon" href="data:,">
 <style>
 *{box-sizing:border-box}
@@ -85,7 +85,8 @@ table.preview th{font-size:13px;max-width:230px;overflow:hidden;text-overflow:el
 .check input{flex:none;width:16px;height:16px;margin:0;accent-color:#28557d}
 .check span.name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .tag{flex:none;font-size:10.5px;line-height:1.5;color:#28557d;background:#eaf1f8;border:1px solid #c9d9e9;border-radius:4px;padding:0 4px;letter-spacing:.2px}
-.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:16px}
+.grid-2,.grid-3{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:16px}
+.grid-3{grid-template-columns:repeat(3,1fr);gap:12px 14px}
 .field label{display:block;font-weight:700;font-size:14px;color:#16222e;margin-bottom:5px}
 .field .hint{margin-top:4px}
 .action-row{margin-top:18px}
@@ -98,6 +99,7 @@ table.preview th{font-size:13px;max-width:230px;overflow:hidden;text-overflow:el
 #resultWarnings:empty{display:none}
 .tbl .metric{white-space:nowrap;font-weight:700;color:#16222e}
 .alpha-val{font-variant-numeric:tabular-nums}
+.efa-strong{font-weight:800;color:#16222e;background:#eaf1f8;border-radius:3px;padding:0 2px}
 .rate-low{color:#9b2c22;font-weight:700}
 .rate-small{color:#6b4a17}
 .suggestions{margin:6px 0 0;padding-left:22px}
@@ -127,7 +129,7 @@ footer p{margin:0 0 4px}
   .hero{padding:18px 16px 16px}
   .card{padding:16px 15px 17px}
   .io-grid{grid-template-columns:1fr}
-  .grid-2{grid-template-columns:1fr}
+  .grid-2,.grid-3{grid-template-columns:1fr}
   .stat-grid{grid-template-columns:repeat(2,1fr)}
   .checks{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));max-height:220px}
   .inp-auto{min-width:168px}
@@ -145,8 +147,8 @@ footer p{margin:0 0 4px}
 }
 </style>
 <meta property="og:type" content="website">
-<meta property="og:title" content="问卷数据体检（免费）— α / KMO / Bartlett / Harman">
-<meta property="og:description" content="上传 CSV/XLSX，10 秒看问卷信度与效度前置；浏览器本地计算，数据不上传。">
+<meta property="og:title" content="问卷数据体检（免费）— α / KMO / Bartlett / Harman / EFA">
+<meta property="og:description" content="上传 CSV/XLSX，10 秒看问卷信度、效度前置与 EFA 载荷；浏览器本地计算，数据不上传。">
 <meta property="og:image" content="https://11ky-code.github.io/sky-survey-analyst/assets/og.png">
 <meta property="og:url" content="https://11ky-code.github.io/sky-survey-analyst/tool.html">
 <meta name="twitter:card" content="summary_large_image">
@@ -164,7 +166,7 @@ footer p{margin:0 0 4px}
 
   <header class="hero">
     <h1>问卷数据体检<span class="free">免费</span></h1>
-    <p class="lead">上传问卷星 / Excel / CSV，一分钟拿到信效度前置结果：Cronbach's α（逐维度）、KMO、Bartlett 球形检验、Harman 单因子检验，附中文建议。不用装 Python，也不用注册。</p>
+    <p class="lead">上传问卷星 / Excel / CSV，一分钟拿到信效度前置结果：Cronbach's α（逐维度）、KMO、Bartlett 球形检验、Harman 单因子检验与 EFA（PCA + varimax），附中文建议。不用装 Python，也不用注册。</p>
     <div class="privacy" role="note">全程在你的浏览器里计算，数据不会上传、不联网。页面只读取本机的 <code>assets/xlsx.full.min.js</code>（用于解析 .xlsx）。</div>
   </header>
 
@@ -232,7 +234,7 @@ footer p{margin:0 0 4px}
         <p class="hint">每行一个维度：<code>维度名: Q1, Q2, Q3</code> 或 <code>维度名: Q1-Q4</code>；支持中英文冒号、逗号、分号和连续编号范围。留空则把上面勾选的列合并为「总量表」。</p>
       </fieldset>
 
-      <div class="grid-2">
+      <div class="grid-3">
         <div class="field">
           <label for="reverseItems">③ 反向题（逗号分隔，可留空）</label>
           <input type="text" id="reverseItems" class="inp" placeholder="例如：Q4 或 Q4, Q9" autocomplete="off" spellcheck="false">
@@ -242,6 +244,19 @@ footer p{margin:0 0 4px}
           <label for="points">量表点数（默认 5）</label>
           <input type="number" id="points" class="inp" value="5" min="2" step="1" inputmode="numeric">
           <p class="hint">有反向题时必须按这里的点数计算（常用 5 或 7），不会用样本最大值猜。</p>
+        </div>
+        <div class="field">
+          <label for="efaFactors">④ EFA 因子数</label>
+          <select id="efaFactors" class="inp">
+            <option value="auto">自动（Kaiser 特征值 &gt; 1）</option>
+            <option value="1">1 个</option>
+            <option value="2">2 个</option>
+            <option value="3">3 个</option>
+            <option value="4">4 个</option>
+            <option value="5">5 个</option>
+            <option value="6">6 个</option>
+          </select>
+          <p class="hint">可手动指定 1–6 个；自动按相关矩阵特征值 &gt; 1 提取（无则按 1 个）。</p>
         </div>
       </div>
 
@@ -288,6 +303,27 @@ footer p{margin:0 0 4px}
         </table>
       </div>
 
+      <h3>EFA 探索性因子分析（PCA + varimax）</h3>
+      <div id="efaBlock">
+        <p class="small" id="efaMeta"></p>
+        <div class="warn" id="efaError" role="status" hidden></div>
+        <div id="efaContent">
+          <div class="table-scroll">
+            <table class="tbl" id="efaVarianceTable">
+              <thead><tr><th>因子</th><th>特征值</th><th>方差解释率</th><th>累计</th></tr></thead>
+              <tbody id="efaVarianceBody"></tbody>
+            </table>
+          </div>
+          <div class="table-scroll" style="margin-top:10px">
+            <table class="tbl" id="efaLoadingsTable">
+              <thead><tr id="efaLoadingsHead"></tr></thead>
+              <tbody id="efaLoadingsBody"></tbody>
+            </table>
+          </div>
+          <p class="hint" id="efaNote"></p>
+        </div>
+      </div>
+
       <h3>建议</h3>
       <ul class="suggestions" id="suggestList"></ul>
       <p class="hint cleaning" id="cleanNote"></p>
@@ -300,12 +336,12 @@ footer p{margin:0 0 4px}
     <section class="cta" id="cta" aria-labelledby="ctaTitle">
       <div class="cta-kicker">需要完整版报告？</div>
       <h2 id="ctaTitle">问卷数据分析官 SurveyStat</h2>
-      <p>免费体检只做信效度前置。完整版继续给你：</p>
+      <p>免费体检只做信效度与 EFA 前置。完整版继续给你：</p>
       <ul>
-        <li>探索性因子分析 EFA：因子载荷、旋转、累计方差解释率</li>
+        <li>EFA 载荷整理成 APA 三线表 + 中文解释（免费版只给探索性载荷表）</li>
         <li>t 检验 / 方差分析 / 卡方检验（含效应量）</li>
         <li>相关、回归（β / VIF / DW）、中介 Bootstrap、调节与简单斜率</li>
-        <li>中文结论与写作建议 + Word 三线表 + 自包含 HTML 报告</li>
+        <li>中文结论与写作建议 + Word / HTML 报告</li>
       </ul>
       <div class="cta-price">¥39.9 人工代分析<span class="sep">/</span>¥9.9 工具买断</div>
       <div class="cta-actions">
@@ -326,6 +362,7 @@ footer p{margin:0 0 4px}
         <li><b>缺失与文本</b>：空单元格、非数字文本按缺失处理（不当作 0）；常见中英文同意度 / 频率 / 评价文本映射为 1–5 后参与计算；其余无法识别的文本按缺失处理。</li>
         <li><b>表头</b>：自动判断普通单行表头或问卷星式的两行表头（第二行全为文本且正文数值占比足够高、首行有空缺/重复/低基数时判 2 行），也可在上方手动指定 1 行或 2 行。</li>
         <li><b>指标</b>：Cronbach's α = k/(k−1) × (1 − Σ题项方差 / 总分方差)；KMO 由相关矩阵逆矩阵的偏相关计算；Bartlett χ² = −(n − 1 − (2k + 5)/6) × ln|R|；Harman 取未旋转相关矩阵第一特征值 / 题数。</li>
+        <li><b>EFA</b>：对全部纳入题项的相关矩阵做 PCA（特征值分解）；Kaiser 特征值 &gt; 1 自动选因子数（无则按 1 个）；取前 m 个主成分载荷做 varimax 正交旋转，|载荷| ≥ 0.40 加粗；方差解释率按旋转后载荷平方和 / 题数计算。</li>
       </ul>
     </section>
   </main>
@@ -337,7 +374,7 @@ footer p{margin:0 0 4px}
       <a href="./buy.html">购买完整版（¥9.9 / ¥39.9 人工代分析）</a>
       <a href="./demo/report.html">样例报告</a>
     </div>
-    <p class="small">本页不加载任何外部资源，无第三方统计或追踪；数据处理与计算全部在你的浏览器内完成。统计结果仅供研究参考，不替代导师或统计顾问的复核。算法与免费版 SurveyCheck 一致。</p>
+    <p class="small">本页不加载任何外部资源，无第三方统计或追踪；数据处理与计算全部在你的浏览器内完成。统计结果仅供研究参考，不替代导师或统计顾问的复核。α / KMO / Bartlett / Harman 与免费版 SurveyCheck 同口径；EFA（PCA + varimax）与 SurveyStat 完整版同口径。</p>
     <p class="small">最后更新：2026-12-15。</p>
   </footer>
 </div>
@@ -780,6 +817,271 @@ footer p{margin:0 0 4px}
     return eig;
   }
 
+  // ---- EFA: PCA (correlation matrix) + varimax, ported from survey_stats.validity ----
+  function jacobiEigenSymmetric(a, tol) {
+    var n = a.length;
+    var m = a.map(function (row) { return row.slice(); });
+    var v = [];
+    for (var i0 = 0; i0 < n; i0++) {
+      var vrow = [];
+      for (var j0 = 0; j0 < n; j0++) vrow.push(i0 === j0 ? 1.0 : 0.0);
+      v.push(vrow);
+    }
+    var threshold = tol || 1e-12;
+    var maxIter = 100 * n * n;
+    for (var it = 0; it < maxIter; it++) {
+      var p = 0, q = 1, mx = 0.0;
+      for (var i = 0; i < n; i++) {
+        for (var j = i + 1; j < n; j++) {
+          var vv = Math.abs(m[i][j]);
+          if (vv > mx) { mx = vv; p = i; q = j; }
+        }
+      }
+      if (mx < threshold) break;
+      var app = m[p][p], aqq = m[q][q], apq = m[p][q];
+      var theta = (aqq - app) / (2 * apq);
+      var t = (theta >= 0 ? 1 : -1) / (Math.abs(theta) + Math.sqrt(theta * theta + 1));
+      var c = 1 / Math.sqrt(t * t + 1);
+      var s = t * c;
+      for (var k = 0; k < n; k++) {
+        var mkp = m[k][p], mkq = m[k][q];
+        m[k][p] = c * mkp - s * mkq;
+        m[k][q] = s * mkp + c * mkq;
+      }
+      for (var k2 = 0; k2 < n; k2++) {
+        var mpk = m[p][k2], mqk = m[q][k2];
+        m[p][k2] = c * mpk - s * mqk;
+        m[q][k2] = s * mpk + c * mqk;
+      }
+      for (var k3 = 0; k3 < n; k3++) {
+        var vkp = v[k3][p], vkq = v[k3][q];
+        v[k3][p] = c * vkp - s * vkq;
+        v[k3][q] = s * vkp + c * vkq;
+      }
+    }
+    var order = [];
+    for (var oi = 0; oi < n; oi++) order.push(oi);
+    order.sort(function (x, y) { return m[y][y] - m[x][x]; });
+    var values = [];
+    var vectors = [];
+    for (var oi2 = 0; oi2 < n; oi2++) values.push(m[order[oi2]][order[oi2]]);
+    for (var ri = 0; ri < n; ri++) {
+      var row = [];
+      for (var ci = 0; ci < n; ci++) row.push(v[ri][order[ci]]);
+      vectors.push(row);
+    }
+    return { values: values, vectors: vectors };
+  }
+
+  function matMul(a, b) {
+    var n = a.length;
+    var p = b.length;
+    var m = p ? b[0].length : 0;
+    var out = [];
+    for (var i = 0; i < n; i++) {
+      var row = [];
+      for (var j = 0; j < m; j++) row.push(0.0);
+      out.push(row);
+    }
+    for (var i2 = 0; i2 < n; i2++) {
+      for (var k = 0; k < p; k++) {
+        var aik = a[i2][k];
+        if (!aik) continue;
+        for (var j2 = 0; j2 < m; j2++) out[i2][j2] += aik * b[k][j2];
+      }
+    }
+    return out;
+  }
+
+  function transpose(a) {
+    var rows = a.length;
+    var cols = rows ? a[0].length : 0;
+    var out = [];
+    for (var j = 0; j < cols; j++) {
+      var row = [];
+      for (var i = 0; i < rows; i++) row.push(a[i][j]);
+      out.push(row);
+    }
+    return out;
+  }
+
+  // Orthogonal polar factor of a square matrix = U V^T from its SVD.
+  // We only need the polar factor (varimax's Procrustes update), so it is
+  // computed from the eigendecomposition of A^T A (avoids external SVD code).
+  function polarRotation(a) {
+    var m = a.length;
+    var g = [];
+    for (var gi = 0; gi < m; gi++) {
+      var grow = [];
+      for (var gj = 0; gj < m; gj++) grow.push(0.0);
+      g.push(grow);
+    }
+    for (var i = 0; i < m; i++) {
+      for (var j = 0; j < m; j++) {
+        var sum = 0.0;
+        for (var k = 0; k < m; k++) sum += a[k][i] * a[k][j];
+        g[i][j] = sum;
+      }
+    }
+    var eig = jacobiEigenSymmetric(g, 1e-14);
+    var sing = [];
+    var maxS = 0.0;
+    for (var si = 0; si < eig.values.length; si++) {
+      var val = Math.sqrt(Math.max(eig.values[si], 0.0));
+      sing.push(val);
+      if (val > maxS) maxS = val;
+    }
+    var av = matMul(a, eig.vectors);
+    var avs = [];
+    for (var ri = 0; ri < m; ri++) {
+      var row = [];
+      for (var ci = 0; ci < m; ci++) row.push(sing[ci] > maxS * 1e-12 ? av[ri][ci] / sing[ci] : 0.0);
+      avs.push(row);
+    }
+    var rot = matMul(avs, transpose(eig.vectors));
+    var singularSum = 0.0;
+    for (var sj = 0; sj < sing.length; sj++) singularSum += sing[sj];
+    return { rotation: rot, singularSum: singularSum };
+  }
+
+  function varimaxLoadings(phi) {
+    var nRows = phi.length;
+    var nCols = nRows ? phi[0].length : 0;
+    if (nCols <= 1) return { loadings: phi.map(function (row) { return row.slice(); }), iterations: 0 };
+    var rotation = [];
+    for (var ri = 0; ri < nCols; ri++) {
+      var row = [];
+      for (var ci = 0; ci < nCols; ci++) row.push(ri === ci ? 1.0 : 0.0);
+      rotation.push(row);
+    }
+    var objective = 0.0;
+    var iterations = 0;
+    for (var it = 0; it < 1000; it++) {
+      iterations = it + 1;
+      var prev = objective;
+      var lam = matMul(phi, rotation);
+      var colSS = [];
+      for (var cj = 0; cj < nCols; cj++) {
+        var ss = 0.0;
+        for (var rr = 0; rr < nRows; rr++) ss += lam[rr][cj] * lam[rr][cj];
+        colSS.push(ss);
+      }
+      var basis = [];
+      for (var bi = 0; bi < nRows; bi++) {
+        var brow = [];
+        for (var bj = 0; bj < nCols; bj++) {
+          var lv = lam[bi][bj];
+          brow.push(lv * lv * lv - (1.0 / nRows) * lv * colSS[bj]);
+        }
+        basis.push(brow);
+      }
+      var polar = polarRotation(matMul(transpose(phi), basis));
+      rotation = polar.rotation;
+      objective = polar.singularSum;
+      if (prev !== 0 && objective / prev < 1.0 + 1e-8) break;
+    }
+    return { loadings: matMul(phi, rotation), iterations: iterations };
+  }
+
+  function computeEfa(corr, n, items, nFactors) {
+    var k = corr.length;
+    if (k < 2 || n < 2) return null;
+    var eig = jacobiEigenSymmetric(corr, 1e-12);
+    var eigenvalues = eig.values;
+    var eigenvectors = eig.vectors;
+    var m;
+    var selection;
+    var manual = nFactors !== null && nFactors !== undefined && nFactors !== '' && nFactors !== 'auto';
+    if (manual) {
+      var requested = Number(nFactors);
+      if (!Number.isFinite(requested) || !Number.isInteger(requested)) {
+        throw new Error('EFA 因子数必须是 1–6 的整数，或选择自动');
+      }
+      m = requested;
+      selection = '指定因子数 (n_factors=' + m + ')';
+      if (m > k) {
+        m = k;
+        selection = '指定因子数超过题项数，已截断为 ' + k;
+      }
+      if (m < 1) m = 1;
+    } else {
+      m = 0;
+      for (var ei = 0; ei < eigenvalues.length; ei++) {
+        if (eigenvalues[ei] > 1.0 + 1e-12) m++;
+      }
+      if (m <= 0) {
+        m = 1;
+        selection = 'Kaiser (eigenvalue > 1)；无特征值大于 1，按 1 个因子提取';
+      } else {
+        selection = 'Kaiser (eigenvalue > 1)';
+      }
+    }
+    m = Math.max(1, Math.min(m, k));
+    var unrotated = [];
+    for (var ur = 0; ur < k; ur++) {
+      var urow = [];
+      for (var uc = 0; uc < m; uc++) {
+        urow.push(eigenvectors[ur][uc] * Math.sqrt(Math.max(eigenvalues[uc], 0.0)));
+      }
+      unrotated.push(urow);
+    }
+    var rotated;
+    if (m > 1) {
+      rotated = varimaxLoadings(unrotated).loadings;
+    } else {
+      rotated = unrotated.map(function (row) { return row.slice(); });
+    }
+    // Same sign convention as the Python reference: the largest absolute
+    // loading in each factor is made positive.
+    for (var sc = 0; sc < m; sc++) {
+      var maxAbs = -1.0;
+      var maxRow = 0;
+      for (var sr = 0; sr < k; sr++) {
+        var absv = Math.abs(rotated[sr][sc]);
+        if (absv > maxAbs) { maxAbs = absv; maxRow = sr; }
+      }
+      if (rotated[maxRow][sc] < 0) {
+        for (var fr = 0; fr < k; fr++) rotated[fr][sc] = -rotated[fr][sc];
+      }
+    }
+    var communalities = [];
+    for (var cr = 0; cr < k; cr++) {
+      var cs = 0.0;
+      for (var cc = 0; cc < m; cc++) cs += rotated[cr][cc] * rotated[cr][cc];
+      communalities.push(cs);
+    }
+    var ssLoadings = [];
+    for (var lc = 0; lc < m; lc++) {
+      var ls = 0.0;
+      for (var lr = 0; lr < k; lr++) ls += rotated[lr][lc] * rotated[lr][lc];
+      ssLoadings.push(ls);
+    }
+    var variance = [];
+    for (var vi = 0; vi < ssLoadings.length; vi++) variance.push(ssLoadings[vi] / k * 100.0);
+    var cumulative = 0.0;
+    for (var ci2 = 0; ci2 < variance.length; ci2++) cumulative += variance[ci2];
+    var rows = [];
+    for (var rowI = 0; rowI < k; rowI++) {
+      rows.push({
+        item: items[rowI],
+        loadings: rotated[rowI].slice(),
+        communality: communalities[rowI]
+      });
+    }
+    return {
+      method: 'principal component analysis + varimax',
+      n: n,
+      n_items: k,
+      n_factors: m,
+      eigenvalues: eigenvalues.slice(),
+      variance_explained: variance,
+      cumulative_variance: cumulative,
+      loadings: rows,
+      rotation: 'varimax',
+      selection: selection
+    };
+  }
+
   var LANCZOS = [
     0.99999999999980993, 676.5203681218851, -1259.1392167224028, 771.32342877765313,
     -176.61502916214059, 12.507343278686905, -0.13857109526572012,
@@ -1102,6 +1404,23 @@ footer p{margin:0 0 4px}
       harman = eig.length ? eig[0] / kItems * 100 : null;
     }
 
+    // EFA on all included items, using the same listwise correlation matrix.
+    var efa = null;
+    var efaError = '';
+    if (kItems < 2) {
+      efaError = '纳入题项少于 2 道，EFA 不适用。';
+    } else if (nVal < 2) {
+      efaError = '题项完整作答的样本不足 2 个，EFA 不适用。';
+    } else if (!rankOk) {
+      efaError = '相关矩阵奇异或近乎奇异，EFA 不适用；请检查重复题或恒定题项。';
+    } else {
+      try {
+        efa = computeEfa(corr, nVal, allItems, opts.efaFactors);
+      } catch (efaErr) {
+        efaError = 'EFA 计算失败：' + (efaErr && efaErr.message ? efaErr.message : String(efaErr));
+      }
+    }
+
     var scalesObj = {};
     for (var so = 0; so < scaleEntries.length; so++) {
       Object.defineProperty(scalesObj, scaleEntries[so].name, {
@@ -1123,6 +1442,8 @@ footer p{margin:0 0 4px}
       kmo: kmo,
       bartlett: bartlett,
       harman: harman,
+      efa: efa,
+      efa_error: efaError,
       columns: names.slice(),
       n_cols: names.length,
       k_items: kItems,
@@ -1204,7 +1525,7 @@ footer p{margin:0 0 4px}
   }
 
   root.SurveyCore = {
-    version: '1.0',
+    version: '1.1',
     parseCSV: parseCSV,
     detectDelimiter: detectDelimiter,
     detectHeader: detectHeader,
@@ -1225,6 +1546,9 @@ footer p{margin:0 0 4px}
       invertMatrix: invertMatrix,
       determinant: determinant,
       jacobiEigenvalues: jacobiEigenvalues,
+      jacobiEigenSymmetric: jacobiEigenSymmetric,
+      varimaxLoadings: varimaxLoadings,
+      computeEfa: computeEfa,
       logGamma: logGamma,
       chi2Sf: chi2Sf
     }
@@ -1256,6 +1580,7 @@ footer p{margin:0 0 4px}
     scaleSpec: $('scaleSpec'),
     reverseItems: $('reverseItems'),
     points: $('points'),
+    efaFactors: $('efaFactors'),
     analyzeBtn: $('analyzeBtn'),
     resetBtn: $('resetBtn'),
     busyMsg: $('busyMsg'),
@@ -1276,6 +1601,13 @@ footer p{margin:0 0 4px}
     valBartlettHint: $('valBartlettHint'),
     valHarman: $('valHarman'),
     valHarmanHint: $('valHarmanHint'),
+    efaMeta: $('efaMeta'),
+    efaError: $('efaError'),
+    efaContent: $('efaContent'),
+    efaVarianceBody: $('efaVarianceBody'),
+    efaLoadingsHead: $('efaLoadingsHead'),
+    efaLoadingsBody: $('efaLoadingsBody'),
+    efaNote: $('efaNote'),
     suggestList: $('suggestList'),
     cleanNote: $('cleanNote')
   };
@@ -1638,7 +1970,8 @@ footer p{margin:0 0 4px}
       selectedItems: Array.from(state.checked),
       scalesArg: els.scaleSpec.value,
       reverseArg: reverseArg,
-      points: points
+      points: points,
+      efaFactors: els.efaFactors.value === 'auto' ? null : Number(els.efaFactors.value)
     };
     state.busy = true;
     state.token++;
@@ -1667,6 +2000,104 @@ footer p{margin:0 0 4px}
       els.busyMsg.hidden = true;
       renderResults(res);
     }, 20);
+  }
+
+  function fmtFixed(value, digits) {
+    if (value === null || value === undefined || !isFinite(value)) return '—';
+    var text = Number(value).toFixed(digits);
+    if (/^-0(?:\.0+)?$/.test(text)) text = text.slice(1);
+    return text;
+  }
+
+  function efaSelectionLabel(efa) {
+    if (efa.selection.indexOf('无特征值') >= 0) return 'Kaiser 未发现特征值 > 1，按 1 个因子提取';
+    if (efa.selection.indexOf('截断') >= 0) return '手动指定超过题项数，已截断为 ' + efa.n_factors + ' 个因子';
+    if (efa.selection.indexOf('指定因子数') === 0) return '手动指定 ' + efa.n_factors + ' 个因子';
+    return 'Kaiser 特征值 > 1，自动';
+  }
+
+  function renderEfa(res) {
+    var efa = res.efa;
+    els.efaVarianceBody.textContent = '';
+    els.efaLoadingsHead.textContent = '';
+    els.efaLoadingsBody.textContent = '';
+    if (!efa) {
+      els.efaMeta.textContent = '不适用';
+      els.efaError.textContent = res.efa_error || 'EFA 不适用。';
+      els.efaError.hidden = false;
+      els.efaContent.hidden = true;
+      return;
+    }
+    els.efaError.hidden = true;
+    els.efaContent.hidden = false;
+    els.efaMeta.textContent = '提取 ' + efa.n_factors + ' 个因子（' + efaSelectionLabel(efa) + '） · n = ' + efa.n +
+      ' · ' + efa.n_items + ' 题 · 累计解释 ' + fmtFixed(efa.cumulative_variance, 2) + '%';
+
+    var cumulative = 0;
+    for (var fj = 0; fj < efa.n_factors; fj++) {
+      cumulative += efa.variance_explained[fj];
+      var tr = document.createElement('tr');
+      var tdF = document.createElement('td');
+      tdF.textContent = '因子 ' + (fj + 1);
+      var tdE = document.createElement('td');
+      tdE.textContent = fmtFixed(efa.eigenvalues[fj], 3);
+      var tdV = document.createElement('td');
+      tdV.textContent = fmtFixed(efa.variance_explained[fj], 2) + '%';
+      var tdC = document.createElement('td');
+      tdC.textContent = fmtFixed(cumulative, 2) + '%';
+      tr.appendChild(tdF);
+      tr.appendChild(tdE);
+      tr.appendChild(tdV);
+      tr.appendChild(tdC);
+      els.efaVarianceBody.appendChild(tr);
+    }
+
+    var thItem = document.createElement('th');
+    thItem.textContent = '题项';
+    els.efaLoadingsHead.appendChild(thItem);
+    for (var hj = 0; hj < efa.n_factors; hj++) {
+      var thFactor = document.createElement('th');
+      thFactor.textContent = '因子 ' + (hj + 1);
+      els.efaLoadingsHead.appendChild(thFactor);
+    }
+    var thCommunality = document.createElement('th');
+    thCommunality.textContent = '共同度';
+    els.efaLoadingsHead.appendChild(thCommunality);
+
+    for (var ri = 0; ri < efa.loadings.length; ri++) {
+      var row = efa.loadings[ri];
+      var trr = document.createElement('tr');
+      var tdItem = document.createElement('td');
+      tdItem.textContent = row.item;
+      trr.appendChild(tdItem);
+      for (var lj = 0; lj < efa.n_factors; lj++) {
+        var tdL = document.createElement('td');
+        var val = row.loadings[lj];
+        var text = fmtFixed(val, 3);
+        if (Math.abs(val) >= 0.4) {
+          var strong = document.createElement('strong');
+          strong.className = 'efa-strong';
+          strong.textContent = text;
+          tdL.appendChild(strong);
+        } else {
+          tdL.textContent = text;
+        }
+        trr.appendChild(tdL);
+      }
+      var tdComm = document.createElement('td');
+      tdComm.textContent = fmtFixed(row.communality, 3);
+      trr.appendChild(tdComm);
+      els.efaLoadingsBody.appendChild(trr);
+    }
+
+    var note = '载荷保留 3 位小数；|载荷| ≥ 0.40 加粗；共同度 = 该题在提取因子上的载荷平方和。因子符号与顺序由旋转算法决定，解释时以绝对值与题项归属为主；Kaiser 自动因子数仅作探索性参考。';
+    if (res.n_valid_items < 5 * res.k_items) {
+      note += ' 当前 listwise n = ' + res.n_valid_items + '，低于题项数的 5 倍（' + (5 * res.k_items) + '），EFA 结果稳定性有限。';
+    }
+    if (efa.selection.indexOf('无特征值') >= 0) {
+      note += ' 本次没有特征值 > 1 的因子，已按 1 个因子提取。';
+    }
+    els.efaNote.textContent = note;
   }
 
   function renderResults(res) {
@@ -1739,6 +2170,8 @@ footer p{margin:0 0 4px}
     els.valHarman.textContent = (res.harman === null || res.harman === undefined) ? '不适用' : res.harman.toFixed(2) + '%';
     els.valHarmanHint.textContent = Core.harmanHint(res.harman);
 
+    renderEfa(res);
+
     els.suggestList.textContent = '';
     var suggestions = Core.buildSuggestions(res);
     for (var si = 0; si < suggestions.length; si++) {
@@ -1748,7 +2181,7 @@ footer p{margin:0 0 4px}
     }
 
     els.cleanNote.textContent = '清洗规则：① 按全部列去除完全重复行；② 去除直线作答行（任一维度 ≥3 题且这些题作答完全相同）；' +
-      '③ 每个维度的 α 只用该维度题项全部有效的样本；④ KMO / Bartlett / Harman 用全部纳入题项均完整的样本（listwise）。' +
+      '③ 每个维度的 α 只用该维度题项全部有效的样本；④ KMO / Bartlett / Harman / EFA 用全部纳入题项均完整的样本（listwise）。' +
       '空单元格和无法识别为数字/Likert 文本的内容按缺失处理。反向计分只使用你填写的量表点数（' +
       (res.points === null || res.points === undefined ? '未使用反向题' : res.points + ' 点：1 + ' + res.points + ' − 原始分') + '）。';
 
@@ -1781,6 +2214,15 @@ footer p{margin:0 0 4px}
     els.scaleSpec.value = '';
     els.reverseItems.value = '';
     els.points.value = '5';
+    els.efaFactors.value = 'auto';
+    els.efaMeta.textContent = '';
+    els.efaError.textContent = '';
+    els.efaError.hidden = true;
+    els.efaContent.hidden = false;
+    els.efaVarianceBody.textContent = '';
+    els.efaLoadingsHead.textContent = '';
+    els.efaLoadingsBody.textContent = '';
+    els.efaNote.textContent = '';
     els.columnChecks.textContent = '';
     els.previewWrap.textContent = '';
     els.headerRows.value = 'auto';
@@ -1849,6 +2291,11 @@ footer p{margin:0 0 4px}
     });
   });
 
+  els.efaFactors.addEventListener('change', function () {
+    clearAnalysisError();
+    invalidateResults();
+  });
+
   els.analyzeBtn.addEventListener('click', runAnalysis);
   els.resetBtn.addEventListener('click', resetAll);
 
@@ -1868,7 +2315,8 @@ footer p{margin:0 0 4px}
     var bart='—';
     if(res.bartlett){ var p=res.bartlett.p; bart='χ²('+res.bartlett.df+')='+res.bartlett.chi2.toFixed(2)+', p'+(p<0.001?'<0.001':'='+p.toFixed(3)); }
     var harman=(res.harman==null)?'—':res.harman.toFixed(2)+'%';
-    var text='我做了个免费问卷数据体检：N='+res.n_used+'（清洗后）；'+alphas+'；KMO='+kmo+'；Bartlett '+bart+'；Harman 第一主成分 '+harman+'。\n免费在线测（不上传数据）：https://11ky-code.github.io/sky-survey-analyst/tool.html';
+    var efa=(res.efa==null)?'；EFA 不适用':('；EFA '+res.efa.n_factors+' 个因子、累计 '+res.efa.cumulative_variance.toFixed(2)+'%');
+    var text='我做了个免费问卷数据体检：N='+res.n_used+'（清洗后）；'+alphas+'；KMO='+kmo+'；Bartlett '+bart+'；Harman 第一主成分 '+harman+efa+'。\n免费在线测（不上传数据）：https://11ky-code.github.io/sky-survey-analyst/tool.html';
     function ok(){ document.getElementById('copySummaryMsg').textContent='已复制，可粘贴到群里'; setTimeout(function(){document.getElementById('copySummaryMsg').textContent='';},3000); }
     if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(ok).catch(function(){ window.prompt('复制下面的摘要：', text); }); }
     else window.prompt('复制下面的摘要：', text);
